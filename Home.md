@@ -1,1 +1,3 @@
-Welcome to the aardvark wiki!
+[Quickstart](Get Started)
+
+[Examples](Examples)
