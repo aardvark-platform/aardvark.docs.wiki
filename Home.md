@@ -1,3 +1,3 @@
-[Quickstart](Get Started)
+[Quickstart](Quickstart)
 
 [Examples](Examples)
