@@ -1,4 +1,4 @@
-Let's start with an obligatory **HelloWorld** example.
+Let's start with the obligatory **HelloWorld** example.
 
 0. Tools
   * git ([download](https://git-scm.com/download/win))
