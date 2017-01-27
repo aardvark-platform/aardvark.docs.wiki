@@ -21,3 +21,7 @@ Let's start with the obligatory **HelloWorld** example.
   > bin\Release\01_HelloWorld.exe
   ```
 
+0. Look at the source code
+  ```
+  > code . src\01_HelloWorld\Program.fs
+  ```
