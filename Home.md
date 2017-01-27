@@ -1,3 +1,3 @@
-[Quickstart](Quickstart)
+[Quickstart](Quickstart-Windows)
 
 [Examples](Examples)
