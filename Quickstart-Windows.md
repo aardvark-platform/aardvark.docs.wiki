@@ -1,11 +1,11 @@
 Let's start with an obligatory **HelloWorld** example.
 
-0. Make sure you have the following tools installed:
+0. Tools
   * git ([download](https://git-scm.com/download/win))
   * F# ([download](https://www.microsoft.com/en-us/download/details.aspx?id=48179), [instructions](http://fsharp.org/use/windows))
   * Visual Studio Code ([download](https://code.visualstudio.com/))
 
-0. Clone the repository
+0. Clone
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
   ```
