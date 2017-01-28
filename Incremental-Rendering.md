@@ -4,7 +4,7 @@ Incremental rendering is based on the idea of [incremental computation](https://
 In Aardvark those *outputs* are mostly pixels on a screen and *data* is input devices, geometry, shaders, and all other static or dynamic data entering the system.
 
 In a way, any application is one giant incremental computation for Aardvark.
-A stream of ever-changing raw input data and user inputs entering the system, which are continuously converted to interactive real-time graphics, using the least amount of computation necessary.
+A stream of ever-changing raw input data and user input entering the system, which is continuously converted to interactive real-time graphics, using the least amount of computation necessary.
 
 # Practice
 What does this mean in practice? Imagine that your game or visualization tool manages an incredibly complex scene consisting of a gazillion different parts, which is implemented using Aardvark's incremental computation primitives. Now imagine further, that the only thing that changes at this very moment is the camera position. What Aardvark will do is to directly rewrite a 4-by-4 view matrix somewhere in GPU memory, nothing else. No costly traversal of scene graph data structures or similar overhead.
