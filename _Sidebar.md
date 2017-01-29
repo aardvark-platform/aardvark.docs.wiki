@@ -1,7 +1,7 @@
 [Home](https://github.com/aardvarkplatform/aardvark.docs/wiki)
 
 ## Cheatsheets
-* [Vectors, Matrices and Transformations](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors,-Matrices-and-Transformations)
+* [Vectors and Matrices](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors-and-Matrices)
 * [Colors and Color Spaces](https://github.com/aardvarkplatform/aardvark.docs/wiki/Colors-and-Color-Spaces)
 * [Incremental Computation](https://github.com/aardvarkplatform/aardvark.docs/wiki/Incremental-Computation)
 * [Scene Graph](https://github.com/aardvarkplatform/aardvark.docs/wiki/Scene-Graph)
