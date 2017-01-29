@@ -4,6 +4,7 @@
 * [Incremental Computation](https://github.com/aardvarkplatform/aardvark.docs/wiki/Incremental-Computation)
 * [Scene Graph](https://github.com/aardvarkplatform/aardvark.docs/wiki/Scene-Graph)
 * [Shaders](https://github.com/aardvarkplatform/aardvark.docs/wiki/Shaders)
+* [Applications](https://github.com/aardvarkplatform/aardvark.docs/wiki/Applications)
 
 ## Tutorials
 * [Hello World](https://github.com/aardvarkplatform/aardvark.docs/wiki/Tutorial:-Hello-World)
