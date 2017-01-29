@@ -62,6 +62,25 @@ example                                | description
 
 # Operations
 
+## Elements
+```fsharp
+let v = V3d(1.0, 2.0, 4.0)
+let m = M33d(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.0, 0.0, 1.0)
+
+v.X     // 2.0
+v.Y     // 4.0
+v.Z     // 8.0
+v.W     // 1.0
+
+m.M01   // 2.0
+m.M12   // 6.0
+
+m.R0  // V3d(1.0, 2.0, 3.0); row0
+m.R1  // V3d(4.0, 5.0, 6.0); row1
+m.C0  // V3d(1.0, 4.0, 0.0); column0
+m.C2  // V3d(3.0, 6.0, 1.0); column1
+```
+
 ## Scalar/Vector
 ```fsharp
 let v = V3d(1.0, 2.0, 4.0)
@@ -85,7 +104,7 @@ u + v           // (15.0, 30.0, 60.0)
 u - v           // (5.0, 10.0, 20.0)
 u * v           // (50.0, 200.0, 800.0)
 u / v           // (2.0, 2.0, 2.0)
-
+```
 ## Dot product
 ```fsharp
 let u = V3d(1.0, 0.0, 0.0)
@@ -123,10 +142,53 @@ v.NormMax         // 4.0; maximum-norm
 v.NormMin         // 3.0; minimum-norm
 ```
 
+## Abs, Floor, Ceil
+```fsharp
+let v = V3d(1.6, -2.3, 3.1)
+
+v.Abs    // (1.6, 2.3, 3.1)
+v.Floor  // (1.0, -3.0, 3.0)
+v.Ceil   // (2.0, -2.0, 4.0)
+```
+
 ## Swizzle
 ```fsharp
 let v = V3d(3.0, 4.0, 5.0)
 
 v.YX              // V2d(4.0, 3.0))
 v.XZIY            // V4d(3.0, 5.0, 1.0, 4.0)
+```
+
+## Various
+```fsharp
+let v = V4d(2.0, 4.0, 8.0, 1.0)
+let m = M33d(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.0, 0.0, 1.0)
+
+m.Adjoint           // [[5, -2, -3], [-4, 1, 6], [0, 0, -3]]
+m.Det               // -3.0
+m.InvTransformDir   
+m.InvTransformPos
+m.InvTransformPosProj
+m.Inverse           // [[-1.66..., 0.66..., 1], [1.33..., -0.33..., -2], [0, 0, 1]]
+m.Invertible        // true
+m.IsIdentity
+m.IsOrthogonal
+m.IsOrthonormal
+m.LuInverse() 
+m.QrInverse()
+m.Norm1             // 22.0
+m.Norm2             // 9.5916630466254382
+m.NormMax           // 6.0
+m.NormMin           // 0.0
+m.Singular          // false
+m.Trace             // 7.0
+m.Transform
+m.TransformDir
+m.TransformPos
+m.TransformPosProj
+m.TransformPosProjFull
+m.Transposed        // [[1, 4, 0], [2, 5, 0], [3, 6, 1]]
+m.TransposedTransform
+m.TransposedTransformDir
+m.TransposedTransformPos
 ```
