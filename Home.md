@@ -1,5 +1,6 @@
 This Wiki is work-in-progress!
-The goal for 2017 is to make this a one-stop landing page for open-source Aardvark.
+
+The goal for 2017 is to make this the comprehensive landing page for Aardvark users.
 
 ## Cheatsheets
 * [Vectors and Matrices](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors-and-Matrices)
