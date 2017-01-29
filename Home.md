@@ -1,6 +1,7 @@
 ## Cheatsheets
 * [Vectors and Matrices](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors-and-Matrices)
 * [Colors and Color Spaces](https://github.com/aardvarkplatform/aardvark.docs/wiki/Colors-and-Color-Spaces)
+* [Geometry](https://github.com/aardvarkplatform/aardvark.docs/wiki/Geometry)
 * [Incremental Computation](https://github.com/aardvarkplatform/aardvark.docs/wiki/Incremental-Computation)
 * [Scene Graph](https://github.com/aardvarkplatform/aardvark.docs/wiki/Scene-Graph)
 * [Shaders](https://github.com/aardvarkplatform/aardvark.docs/wiki/Shaders)
