@@ -14,5 +14,5 @@
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
-* [What is Incremental Rendering?](Incremental-Rendering)
+* [Incremental Rendering?](Incremental-Rendering)
 
