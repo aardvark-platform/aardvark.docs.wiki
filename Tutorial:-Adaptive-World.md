@@ -1,4 +1,4 @@
-# Get the Code
+## Get the code
   
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
