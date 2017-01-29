@@ -1,4 +1,4 @@
-* [Home](https://github.com/aardvarkplatform/aardvark.docs/wiki)
+[Home](https://github.com/aardvarkplatform/aardvark.docs/wiki)
 
 ## Building Blocks
 * [Vectors, Matrices and Transformations](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors,-Matrices-and-Transformations)
