@@ -18,10 +18,10 @@ Let's start with the obligatory **HelloWorld** example.
   
 0. Run
   ```
-  > bin\Release\01_HelloWorld.exe
+  > bin\Release\HelloWorld.exe
   ```
 
 0. Look at the source code
   ```
-  > code . src\01_HelloWorld\Program.fs
+  > code . src\HelloWorld\Program.fs
   ```
