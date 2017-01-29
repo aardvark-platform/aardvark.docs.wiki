@@ -1,4 +1,4 @@
-# Install
+# Get the Code
   
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
