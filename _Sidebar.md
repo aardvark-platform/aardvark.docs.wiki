@@ -1,5 +1,6 @@
 ## Primitives
 * [Vectors, Matrices and Transformations](https://github.com/aardvarkplatform/aardvark.docs/wiki/Vectors,-Matrices-and-Transformations)
+* [Colors](https://github.com/aardvarkplatform/aardvark.docs/wiki/Colors)
 
 ## Tutorials
 * [Hello World](https://github.com/aardvarkplatform/aardvark.docs/wiki/Tutorial:-Hello-World)
