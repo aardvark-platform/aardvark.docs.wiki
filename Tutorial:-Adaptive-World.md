@@ -1,4 +1,4 @@
-# Prerequisites
+# Install
   
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
