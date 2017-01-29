@@ -1,28 +1,40 @@
 # Shapes
 
-## Line3d
+## 2D
+### Line2d
+### Ray2d
+### Plane2d
+### Box2d
+### Polygon2d
+### Triangle2d
+### Quad2d
 
-## Ray3d
-
-## Box3d
-
-## Plane3d
-
-## Polygon3d
-
-## Hull3d
-
-## Triangle3d
-
-## Quad3d
-
-## Sphere3d
-
-## Cylinder3d
+## 3D
+### Line3d
+### Ray3d
+### Plane3d
+### Box3d
+### Polygon3d
+### Triangle3d
+### Hull3d
+### Quad3d
+### Sphere3d
+### Cylinder3d
 
 # Intersection Tests
-&#x2717;
 
+## 2D
+           | Line2d | Ray2d  | Box2d  | Plane2d | Polygon2d |Triangle2d | Quad2d
+-----------|--------|--------|--------|---------|-----------|-----------|--------
+Line2d     |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Ray2d      |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Box2d      |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Plane2d    |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Polygon2d  |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Triangle2d |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+Quad2d     |&#x2713;|&#x2713;|&#x2713;|&#x2713; |&#x2713;   |&#x2713;   |&#x2713;
+
+## 3D
            | Line3d | Ray3d  | Box3d  | Plane3d | Polygon3d | Hull3d | Triangle3d | Quad3d | Sphere3d | Cylinder3d
 -----------|--------|--------|--------|---------|-----------|--------|------------|--------|----------|------------
 Line3d     |&#x2713;|&#x2713;|&#x2713;|&#x2713; |           |&#x2713;|&#x2713;    |&#x2713;|          |
