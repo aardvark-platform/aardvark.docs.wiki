@@ -1,6 +1,6 @@
-## Vectors
+# Vectors
 
-### Types
+## Types
 Built-in vector types have a simple naming pattern: `V[dim][elementtype]`
 
           | float64 | float32 | int64 | int32 
@@ -9,7 +9,7 @@ Built-in vector types have a simple naming pattern: `V[dim][elementtype]`
 **3-dim** | `V3d`   | `V3f`   | `V3l` | `V3i` 
 **4-dim** | `V4d`   | `V4f`   | `V4l` | `V4i` 
 
-### Constants
+## Constants
 
  V[234][dfli]. |                         | example            | value
 ---------------|-------------------------|--------------------|-----------------
@@ -23,33 +23,52 @@ Built-in vector types have a simple naming pattern: `V[dim][elementtype]`
                |                         | `V3d.POP`          | `(1.0, 0.0, 1.0)`
                |                         | `V3d.NIO`          | `(-1.0, 1.0, 0.0)`
 
-### Construction
+## Construction
 
 example | value
 --------|---------
-V3d()   | `(0.0, 0.0, 0.0)`
-V3d(3.5)   | `(3.5, 3.5, 3.5)`
-V2d(1.2, 3.4)   | `(1.2, 3.4)`
-V3d(V2d(1.2, 3.4), 5.6) | (1.2, 3.4, 5.6)
+`V3d()`   | `(0.0, 0.0, 0.0)`
+`V3d(3.5)`   | `(3.5, 3.5, 3.5)`
+`V2d(1.2, 3.4)`   | `(1.2, 3.4)`
+`V3d(V2d(1.2, 3.4), 5.6)` | `(1.2, 3.4, 5.6)`
 
 
-### Operators
+## Operators and Properties
 
-operator                  | example            | result
---------------------------|--------------------|-------------------
-+ (element-wise)          | `V3d(1,2,3) + 5.0` | `(6.0, 7.0, 8.0)`
-- (element-wise)          | `V3d(1,2,3) - 5.0` | `(-4.0, -3.0, -2.0)`
-* (element-wise)          | `V3d(1,2,3) * 2.0` | `(2.0, 4.0, 6.0)`
-/ (element-wise)          | `V3d(1,2,3) / 2.0` | `(0.5, 1.0, 1.5)`
+```fsharp
+let a = V3d(10.0, 20.0, 40.0)
+let b = V3d(2.5, 5.0, 7.5)
 
-## Matrices
+// arithmetic operators (+,-,*,/) always perform element-wise calculations
+-a              // (-10.0, -20.0, -40.0)
+0.2 * a         // (2.0, 4.0, 8.0)
+a + b           // (12.5, 25.0, 47.5)
+b - 0.5         // (2.0, 4.5, 7.0)
+1.0 / a         // (0.1, 0.05, 0.025)
 
-### Creation
+// dot product
+a.Dot(b)        // 425.0
+V3d.Dot(a, b)   // alternative syntax
 
-### Math
+// cross product
+a.Cross(b)        // (-50.0, 25.0, 0.0)
+V3d.Cross(a, b)   // alternative syntax
 
-## Transformations
+// normalization
+a.Normalized      // normalized vector (length 1.0)
 
-### Creation
+// length and norms
+a.Length          // 45.8257569495584
+a.LengthSquared   // 2100.0
+a.Norm1           // 1-norm or Manhattan-norm; 70.0
+a.Norm2           // 2-norm or Euclidean-norm; same as a.Length
+a.NormMax         // maximum-norm; 40.0
+a.NormMin         // minimum-norm; 10.0
 
-### Math
+// swizzle
+a.YX              // V2d(20.0, 10.0)
+a.XZYI            // V4d(10.0, 40.0, 20.0, 1.0)
+
+```
+
+# Matrices
