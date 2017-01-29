@@ -1,4 +1,4 @@
-## Get started
+## Getting started
   
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
