@@ -3,19 +3,19 @@ This Wiki is work-in-progress!
 The goal for 2017 is to make this the default landing page for all Aardvark users, containing comprehensive documentation and tutorials.
 
 ## Cheatsheets
-* [Vectors and Matrices](../Vectors-and-Matrices)
-* [Transformations](../Transformations)
-* [Colors and Color Spaces](../Colors-and-Color-Spaces)
-* [Geometry](../Geometry)
-* [Incremental Computation](../Incremental-Computation)
-* [Scene Graph](../Scene-Graph)
-* [Shaders](../Shaders)
-* [Applications](../Applications)
+* [Vectors and Matrices](Vectors-and-Matrices)
+* [Transformations](Transformations)
+* [Colors and Color Spaces](Colors-and-Color-Spaces)
+* [Geometry](Geometry)
+* [Incremental Computation](Incremental-Computation)
+* [Scene Graph](Scene-Graph)
+* [Shaders](Shaders)
+* [Applications](Applications)
 
 ## Tutorials
-* [Hello World](../Tutorial---Hello-World)
-* [Adaptive World](../Tutorial---Adaptive-World)
+* [Hello World](Tutorial---Hello-World)
+* [Adaptive World](Tutorial---Adaptive-World)
 
 ## Resources
-* [Quickstart (Windows)](../Quickstart-Windows)
-* [Incremental Rendering?](../Incremental-Rendering)
+* [Quickstart (Windows)](Quickstart-Windows)
+* [Incremental Rendering?](Incremental-Rendering)
