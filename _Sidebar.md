@@ -1,5 +1,7 @@
 [Home]()
 
+[Gallery](Gallery)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
