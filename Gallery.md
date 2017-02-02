@@ -8,6 +8,13 @@
     </td>
   </tr>
   <tr valign="top">
+    <td width="50%">Gravity (Tutorial)<br>
+      <a href="Tutorial---Gravity"><img width="256" src="gallery/Gravity.jpg"></a>
+    </td>
+    <td width="50%">
+    </td>
+  </tr>
+  <tr valign="top">
     <td width="50%">Samy the Salmon<br>
       <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
