@@ -12,10 +12,21 @@ In this tutorial we use [Visual Studio Code](Visual-Studio-Code):
 ```
 > code . src\HelloWorld\Program.fs
 ```
+## Idea
+Render colored cubes arranged in a three-dimensional grid and add simple mouse navigation.
+This will teach us how to 
+* setup a render application
+* deal with colors 
+* create geometric primitives
+* specify a scene graph
+* use default shaders
+* use default camera controllers
 
-## Tutorial
+and how to put everything together.
 
-### Init
+## Implementation
+
+### Runtime system and render application
 Always initialize Aardvark's runtime system before doing anything else!!!
 
 ```fsharp
