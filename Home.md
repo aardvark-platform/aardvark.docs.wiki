@@ -15,9 +15,9 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 * [Applications](Applications)
 
 ## Tutorials
-* [Hello World](Tutorial---Hello-World)
-* [Adaptive World](Tutorial---Adaptive-World)
-* [Gravity](Tutorial---Gravity)
+* [Hello World](Hello-World-Tutorial)
+* [Adaptive World](Adaptive-World-Tutorial)
+* [Gravity](Gravity-Tutorial)
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
