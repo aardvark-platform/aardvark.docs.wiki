@@ -19,5 +19,6 @@
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
+* [Visual Studio Code](VisualStudioCode)
 * [Incremental Rendering?](Incremental-Rendering)
 
