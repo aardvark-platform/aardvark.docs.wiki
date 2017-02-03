@@ -1,6 +1,9 @@
+## Install
+https://code.visualstudio.com
+
 ## Extensions
 
-You should have the following extensions installed:
+Please install the following extensions:
 * Ionide-fsharp
 * Ionide-FAKE
 * Ionide-Paket
