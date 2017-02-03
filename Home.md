@@ -21,4 +21,5 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
+* [Visual Studio Code](VisualStudioCode)
 * [Incremental Rendering?](Incremental-Rendering)
