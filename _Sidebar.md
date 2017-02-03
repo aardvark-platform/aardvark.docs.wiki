@@ -15,6 +15,7 @@
 ## Tutorials
 * [Hello World](Tutorial---Hello-World)
 * [Adaptive World](Tutorial---Adaptive-World)
+* [Gravity](Tutorial---Gravity)
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
