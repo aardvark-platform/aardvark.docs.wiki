@@ -36,7 +36,7 @@ Next, we create an OpenGL-based application and a simple render window.
 ```fsharp
 use app = new OpenGlApplication()
 let win = app.CreateSimpleRenderWindow()
-win.Text <- "HelloWorld (aardvark.docs)"
+win.Text <- "Hello World (aardvark.docs)"
 ```
 
 ### Colors and boxes
