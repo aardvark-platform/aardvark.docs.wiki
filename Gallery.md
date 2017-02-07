@@ -1,17 +1,17 @@
 <table>
   <tr valign="top">
-    <td width="33%">Hello World (Tutorial)<br>
+    <td width="33%">Hello World<br>
       <a href="Tutorial---Hello-World"><img width="256" src="gallery/HelloWorld.jpg"></a>
     </td>
-    <td width="33%">Adaptive World (Tutorial)<br>
+    <td width="33%">Adaptive World<br>
       <a href="Tutorial---Adaptive-World"><img width="256" src="gallery/AdaptiveWorld.jpg"></a>
     </td>
-    <td width="50%">Background Color (Tutorial)<br>
+    <td width="50%">Background Color<br>
       <a href="Tutorial---Background-Color"><img width="256" src="gallery/BackgroundColor.jpg"></a>
     </td>
   </tr>
   <tr valign="top">
-    <td width="33%">Gravity (Tutorial)<br>
+    <td width="33%">Gravity<br>
       <a href="Tutorial---Gravity"><img width="256" src="gallery/Gravity.jpg"></a>
     </td>
     <td width="33%"><br>
