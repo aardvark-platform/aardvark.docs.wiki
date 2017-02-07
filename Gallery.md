@@ -8,10 +8,11 @@
     </td>
   </tr>
   <tr valign="top">
+    <td width="50%">Background Color (Tutorial)<br>
+      <a href="Tutorial---Background-Color"><img width="256" src="gallery/BackgroundColor.jpg"></a>
+    </td>
     <td width="50%">Gravity (Tutorial)<br>
       <a href="Tutorial---Gravity"><img width="256" src="gallery/Gravity.jpg"></a>
-    </td>
-    <td width="50%">
     </td>
   </tr>
   <tr valign="top">
