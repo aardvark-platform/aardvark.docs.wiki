@@ -12,6 +12,7 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 * [Incremental Computation](Incremental-Computation)
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
+* [Physics](Physics)
 * [Applications](Applications)
 
 ## Tutorials
