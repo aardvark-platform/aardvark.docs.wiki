@@ -2,6 +2,11 @@
 
 [Gallery](Gallery)
 
+## Install
+* [Quickstart (Windows)](Quickstart-Windows)
+* [Quickstart (Linux)](Quickstart-Linux)
+* [Visual Studio Code](Visual-Studio-Code)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
@@ -19,8 +24,5 @@
 * [Gravity](Gravity-Tutorial)
 
 ## Resources
-* [Quickstart (Windows)](Quickstart-Windows)
-* [Quickstart (Linux)](Quickstart-Linux)
-* [Visual Studio Code](Visual-Studio-Code)
 * [Incremental Rendering?](Incremental-Rendering)
 
