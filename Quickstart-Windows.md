@@ -6,23 +6,23 @@ Let's start with the list of required tools, before cloning, building and runnin
   * Visual Studio Code ([download](https://code.visualstudio.com/))
     * extensions: Ionide-fsharp, Ionide-FAKE, Ionide-Paket
 
-0. Clone
+1. Clone
   ```
   > git clone https://github.com/aardvarkplatform/aardvark.docs.git
   ```
   
-0. Build
+2. Build
   ```
   > cd aardvark.docs
   > build
   ```
   
-0. Run
+3. Run
   ```
   > bin\Release\HelloWorld.exe
   ```
 
-0. Look at the source code
+4. Look at the source code
   ```
   > code . src\HelloWorld\Program.fs
   ```
