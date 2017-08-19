@@ -20,6 +20,7 @@
 
 ## Resources
 * [Quickstart (Windows)](Quickstart-Windows)
+* [Quickstart (Linux)](Quickstart-Linux)
 * [Visual Studio Code](Visual-Studio-Code)
 * [Incremental Rendering?](Incremental-Rendering)
 
