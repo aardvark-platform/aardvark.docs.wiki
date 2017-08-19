@@ -20,7 +20,8 @@ Let's start with the list of required tools, before cloning, building and runnin
   
 3. Run
   ```
-  > bin/Release/HelloWorld.exe
+  > cd bin/Debug
+  > mono HelloWorld.exe
   ```
 
 4. Look at the source code
