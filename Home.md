@@ -24,6 +24,7 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 * [Hello World](Hello-World-Tutorial)
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
+* [Learning Aardvark](Learning Aardvark !?)
 
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
