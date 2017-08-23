@@ -8,3 +8,40 @@ Good starting points are the following two talks [functional design principles](
 
 For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI] (https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
 
+# Unidirectional Data Flow (wip)
+
+## ELM Architecture
+
+[ELM Architecture](https://guide.elm-lang.org/architecture/)
+
+## 'Model-Update-View': Apps in Aardvark
+
+## Views with 'Virtual Dom'
+
+[Virtual DOM](https://github.com/Matt-Esch/virtual-dom) is a side project of Facebook's [React](https://facebook.github.io/react/), which is basically an ELM implementation. Virtual DOM is responsible for spawning DOM (Document Object Model) elements from code like headers, divs, etc. For Aardvark.UI and our ELM implementation we took a similar approach to concisely create DOM elements within our view functions. All available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html).
+
+(Example View Functions)
+
+## The Mod System (wip)
+
+* mods
+* adaptive
+* MModels for 3D view
+* adaptive pendants of datastructures (alist, aset, amap, ...)
+
+# Setting up Aardvark
+
+## Aardvark Architecture/ Repositories (not all, just renderer, media/UI, applications)
+
+* Hands On with Aardvark
+* Development Environment
+* Development Tools
+
+## Tools / Concepts
+
+* Git
+* Paket
+  * build
+  * build -install
+  * build -addsource
+* myGet
