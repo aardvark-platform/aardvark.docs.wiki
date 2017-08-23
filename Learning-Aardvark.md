@@ -8,7 +8,7 @@ Good starting points are the following two talks [functional design principles](
 
 For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI] (https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
 
-# Unidirectional Data Flow (wip)
+# Unidirectional Data Flow
 
 ## ELM Architecture
 
@@ -22,7 +22,7 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 (Example View Functions)
 
-## The Mod System (wip)
+## The Mod System
 
 * mods
 * adaptive
