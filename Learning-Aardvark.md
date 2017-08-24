@@ -16,9 +16,31 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 ## 'Model-Update-View': Apps in Aardvark
 
-## Views with 'Virtual Dom'
+## Views in Aardvark
 
-[Virtual DOM](https://github.com/Matt-Esch/virtual-dom) is a side project of Facebook's [React](https://facebook.github.io/react/), which is basically an ELM implementation. Virtual DOM is responsible for spawning DOM (Document Object Model) elements from code like headers, divs, etc. For Aardvark.UI and our ELM implementation we took a similar approach to concisely create DOM elements within our view functions. All available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html).
+Besides the architecture of ELM we were also inspired by ELMs way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists.
+
+Compare ELM
+
+```
+div [class "ui"]
+    [ button [ onClick Decrement ] [ text "-" ],
+      button [ onClick Increment ] [ text "+" ],
+      div [] [ text (toString model) ]
+    ]
+```
+
+to Aardvark.UI
+
+```
+div [attribute "class" "ui"]
+    [ button [ onClick Decrement ] [ text "-" ];
+      button [ onClick Increment ] [ text "+" ];
+      div [] [ text (toString model) ]
+    ]
+```
+
+This allows us to emit HTML code for our views directly from F# code. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html).
 
 (Example View Functions)
 
