@@ -1,4 +1,4 @@
-```
+```cs
 module LittleConfigTest =
    
     type Action = SetArrowSize of double
