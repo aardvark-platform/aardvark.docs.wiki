@@ -13,7 +13,6 @@ module LittleConfigTest =
             getArrow : 'ma -> IMod<double>
         }
     
-    // only returns bigconfig. realworld inner apps often have their own model and return an outer model.
     let update<'a> (bigConfig : 'a) (innerConfig : InnerConfig<'a>) (a : Action) : 'a =
         match a with
             | SetArrowSize d -> innerConfig.arrowSize.Set(bigConfig, d)
