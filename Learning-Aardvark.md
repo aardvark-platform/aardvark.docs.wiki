@@ -36,7 +36,7 @@ to Aardvark.UI
 div [attribute "class" "ui"]
     [ button [ onClick Decrement ] [ text "-" ];
       button [ onClick Increment ] [ text "+" ];
-      div [] [ text (toString model) ]
+      div [] [ text (sprintf "%A" model) ]
     ]
 ```
 
