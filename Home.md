@@ -31,4 +31,4 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 * [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
 * [Discriminated Unions in FShade](Discriminated-Unions-in-FShade)
 * [Vertex Indexing in FShade Geometry shader](Vertex-Indexing-in-FShade-Geometry-shader)
-* [Using FsPickler]Using-FsPickler
+* [Using FsPickler](Using-FsPickler)
