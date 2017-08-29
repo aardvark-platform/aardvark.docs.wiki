@@ -29,3 +29,4 @@ The goal for 2017 is to make this the default landing page for all Aardvark user
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
 * [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
+* [Discriminated Unions in FShade](Discriminated-Unions-in-FShade)
