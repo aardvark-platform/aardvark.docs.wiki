@@ -19,7 +19,7 @@ Matrix types start with a capital **M**, followed by the number of rows (**2**, 
 
 # Construction
 
-**vectors**
+**Vectors**
 
 example                   | value
 --------------------------|------------------
@@ -36,7 +36,7 @@ example                   | value
 `V2d(1.2, 3.4)`           | `(1.2, 3.4)`
 `V3d(V2d(1.2, 3.4), 5.6)` | `(1.2, 3.4, 5.6)`
 
-**matrices**
+**Matrices**
 
 example                                | description
 ---------------------------------------|-----------------------
@@ -44,7 +44,7 @@ example                                | description
 `M44d.Identity`                        | identity matrix
 `M44d()`                               | all elements zero
 
-**transformation matrices**
+**Transformation matrices**
 
 example                                | description
 ---------------------------------------|-----------------------
