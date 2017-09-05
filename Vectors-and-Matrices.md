@@ -80,7 +80,43 @@ m.R1  // V3d(4.0, 5.0, 6.0); row1
 m.C0  // V3d(1.0, 4.0, 0.0); column0
 m.C2  // V3d(3.0, 6.0, 1.0); column1
 ```
+## Arithmetic Operators
+```fsharp
+a + b        // component-wise addition
+a - b        // component-wise subtraction
+a * b        // component-wise multiplication
+a / b        // component-wise division
+a % b        // component-wise modulo
+```
+## Relational Operators
+```fsharp
+a == b               // component-wise comparison
+a != b
+a.AllSmaller(b)      // component-wise smaller-than (true if all comparisons are true)
+a.AnySmaller(b)      // component-wise smaller-than (true if at least one comparison is true)
+...                  // Smaller, SmallerEqual, Greater, GreaterEqual
+```
+## Properties vs Methods
 
+Properties by default DO NOT change the underlying data (vector), whereas methods usually DO.
+E.g. v.Normalized returns a normalized copy of v but does not touch v itself, and v.Normalize() normalizes v itself (and returns this so one can chain method calls).
+ATTENTION: since all vector and matrix types are value types returning this returns a copy and DOES NOT reference the original struct.
+
+### Properties
+```
+v.Length
+v.LengthSquared
+v.Negated
+v.Normalized
+v.Reciprocal   // returns component-wise reciprocal (1/x)
+```
+### Methods
+```
+v.Negate()
+v.Normalize()
+V3d.DotProduct(a, b)
+V3d.CrossProduct(a, b)
+```
 ## Scalar/Vector
 ```fsharp
 let v = V3d(1.0, 2.0, 4.0)
