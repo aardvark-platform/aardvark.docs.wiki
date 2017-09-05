@@ -2,9 +2,9 @@ Let's start with the list of required tools, before cloning, building and runnin
 
 0. Tools
   * git
-  * mono (http://www.mono-project.com/download/#download-lin)
-  * F# (http://fsharp.org/use/linux/)
-  * (optional) Visual Studio Code (https://code.visualstudio.com/Download)
+  * mono ([download](http://www.mono-project.com/download/#download-lin))
+  * F# ([download](http://fsharp.org/use/linux/))
+  * (optional) Visual Studio Code ([download](https://code.visualstudio.com/Download))
     * extensions: Ionide-fsharp, Ionide-FAKE, Ionide-Paket
 
 1. Clone
