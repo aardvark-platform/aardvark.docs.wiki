@@ -2,7 +2,7 @@ This Wiki is work-in-progress!
 
 The goal for 2017 is to make this the default landing page for all Aardvark users, containing comprehensive documentation and tutorials.
 
-* [Gallery](Gallery)
+* [Gallery](Gallery) | [Status](Status)
 
 ## Install
 * [Quickstart (Windows)](Quickstart-Windows)
