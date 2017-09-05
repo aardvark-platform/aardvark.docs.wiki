@@ -3,19 +3,19 @@ Vector types start with a capital **V**, followed by the dimension (**2**, **3**
 
 dim | float64 | float32 | int64 | int32
 ----------|---------|---------|-------|-------
-**2-dim** | `V2d`   | `V2f`   | `V2l` | `V2i` 
-**3-dim** | `V3d`   | `V3f`   | `V3l` | `V3i` 
-**4-dim** | `V4d`   | `V4f`   | `V4l` | `V4i`
+2 | `V2d`   | `V2f`   | `V2l` | `V2i` 
+3 | `V3d`   | `V3f`   | `V3l` | `V3i` 
+4 | `V4d`   | `V4f`   | `V4l` | `V4i`
 
 Matrix types start with a capital **M**, followed by the number of rows (**2**, **3**, or **4**), the number of columns (**2**, **3**, or **4**) and the element type (**d**, **f**, **l**, or **i**). See the following table for all available types.
 
 dim | float64 | float32 | int64 | int32
 ----------|---------|---------|-------|-------
-**2x2** | `M22d`   | `M22f`   | `M22l` | `M22i` 
-**2x3** | `M23d`   | `M23f`   | `M23l` | `M23i` 
-**3x3** | `M33d`   | `M33f`   | `M33l` | `M33i`  
-**3x4** | `M34d`   | `M34f`   | `M34l` | `M34i` 
-**4x4** | `M44d`   | `M44f`   | `M44l` | `M44i`
+2x2 | `M22d`   | `M22f`   | `M22l` | `M22i` 
+2x3 | `M23d`   | `M23f`   | `M23l` | `M23i` 
+3x3 | `M33d`   | `M33f`   | `M33l` | `M33i`  
+3x4 | `M34d`   | `M34f`   | `M34l` | `M34i` 
+4x4 | `M44d`   | `M44f`   | `M44l` | `M44i`
 
 # Construction
 
