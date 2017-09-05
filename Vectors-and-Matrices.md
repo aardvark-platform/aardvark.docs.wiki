@@ -44,7 +44,7 @@ example                                | description
 `M44d.Identity`                        | identity matrix
 `M44d()`                               | all elements zero
 
-**Transformation matrices**
+**Transformation Matrices**
 
 example                                | description
 ---------------------------------------|-----------------------
