@@ -60,6 +60,28 @@ example                                | description
 `M44d.ShearXZ(factorX, factorZ)`       | shear along x and z
 `M44d.ShearYZ(factorY, factorZ)`       | shear along y and z
 
+# Accessors
+
+elements
+```
+M00 M01 M02 M03
+M10 M11 M12 M13
+M20 M21 M22 M23
+M30 M31 M32 M33
+```
+
+columns
+```
+C0 C1 C2 C3
+```
+rows
+```
+R0
+R1
+R2
+R3
+```
+
 # Operations
 
 ## Elements
