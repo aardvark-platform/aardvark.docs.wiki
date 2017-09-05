@@ -2,10 +2,10 @@
 
 Repository | Windows | Linux
 -----------|---------|------
-[aardvark.docs](https://github.com/aardvark-platform/aardvark.docs) | [![Build status](https://ci.appveyor.com/api/projects/status/atfxw731hk4bt4xd?svg=true)](https://ci.appveyor.com/project/stefanmaierhofer/aardvark-docs) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.docs.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.docs)
 [aardvark.base](https://github.com/aardvark-platform/aardvark.base) | [![Build status](https://ci.appveyor.com/api/projects/status/px8242ird5aa6svs/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark/branch/master) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.base.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.base)
-[aardvark.rendering](https://github.com/aardvark-platform/aardvark.rendering) | [![Build status](https://ci.appveyor.com/api/projects/status/oqg1tw2ax1jl8qjx/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark-rendering/branch/master) | [![Build Status](https://api.travis-ci.org/aardvark-platform/aardvark.rendering.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.rendering)
+[aardvark.docs](https://github.com/aardvark-platform/aardvark.docs) | [![Build status](https://ci.appveyor.com/api/projects/status/atfxw731hk4bt4xd?svg=true)](https://ci.appveyor.com/project/stefanmaierhofer/aardvark-docs) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.docs.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.docs)
 [aardvark.media](https://github.com/aardvark-platform/aardvark.media) | [![Build status](https://ci.appveyor.com/api/projects/status/qgpb8dtjjxdwqjv2/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark-media/branch/master) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.media.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.media)
+[aardvark.rendering](https://github.com/aardvark-platform/aardvark.rendering) | [![Build status](https://ci.appveyor.com/api/projects/status/oqg1tw2ax1jl8qjx/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark-rendering/branch/master) | [![Build Status](https://api.travis-ci.org/aardvark-platform/aardvark.rendering.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.rendering)
 
 ## NuGet
 
