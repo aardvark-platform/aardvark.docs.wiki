@@ -1,0 +1,32 @@
+## Continuous Integration
+
+Repository | Version  | Windows | Linux | NuGet
+-----------|----------|---------|-------|------
+[aardvark.docs](https://github.com/aardvark-platform/aardvark.docs) | - | [![Build status](https://ci.appveyor.com/api/projects/status/atfxw731hk4bt4xd?svg=true)](https://ci.appveyor.com/project/stefanmaierhofer/aardvark-docs) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.docs.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.docs) | -
+[aardvark.base](https://github.com/aardvark-platform/aardvark.base) | [3.0.35](https://github.com/aardvark-platform/aardvark.base/releases) | [![Build status](https://ci.appveyor.com/api/projects/status/px8242ird5aa6svs/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark/branch/master) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.base.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.base) | [Aardvark.Base](https://www.nuget.org/packages/Aardvark.Base/)
+ | | | | | [Aardvark.Base.Essentials](https://www.nuget.org/packages/Aardvark.Base.Essentials)
+ | | | | | [Aardvark.Base.FSharp](https://www.nuget.org/packages/Aardvark.Base.FSharp/)
+ | | | | | [Aardvark.Base.Incremental](https://www.nuget.org/packages/Aardvark.Base.Incremental/)
+ | | | | | [Aardvark.Base.IO](https://www.nuget.org/packages/Aardvark.Base.IO/)
+ | | | | | [Aardvark.Base.Runtime](https://www.nuget.org/packages/Aardvark.Base.Runtime/)
+ | | | | | [Aardvark.Data.Vrml97](https://www.nuget.org/packages/Aardvark.Data.Vrml97/)
+ | | | | | [Aardvark.Geometry](https://www.nuget.org/packages/Aardvark.Geometry/)
+[aardvark.rendering](https://github.com/aardvark-platform/aardvark.rendering) | [3.3.6](https://github.com/aardvark-platform/aardvark.rendering/releases) | [![Build status](https://ci.appveyor.com/api/projects/status/oqg1tw2ax1jl8qjx/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark-rendering/branch/master) | [![Build Status](https://api.travis-ci.org/aardvark-platform/aardvark.rendering.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.rendering) | [Aardvark.Base.Rendering](https://www.nuget.org/packages/Aardvark.Base.Rendering/)
+ | | | | | [Aardvark.Rendering.GL](https://www.nuget.org/packages/Aardvark.Rendering.GL/)
+ | | | | | [Aardvark.Rendering.Interactive](https://www.nuget.org/packages/Aardvark.Rendering.Interactive/)
+ | | | | | [Aardvark.Rendering.NanoVg](https://www.nuget.org/packages/Aardvark.Rendering.NanoVg/)
+ | | | | | [Aardvark.Rendering.Text](https://www.nuget.org/packages/Aardvark.Rendering.Text/)
+ | | | | | [Aardvark.Rendering.Vulkan](https://www.nuget.org/packages/Aardvark.Rendering.Vulkan/)
+ | | | | | [Aardvark.SceneGraph.IO](https://www.nuget.org/packages/Aardvark.SceneGraph.IO/)
+ | | | | | [Aardvark.SceneGraph](https://www.nuget.org/packages/Aardvark.SceneGraph/)
+ | | | | | [Aardvark.Application.WPF.GL](https://www.nuget.org/packages/Aardvark.Application.WPF.GL/)
+ | | | | | [Aardvark.Application.WPF](https://www.nuget.org/packages/Aardvark.Application.WPF/)
+ | | | | | [Aardvark.Application.WinForms.GL](https://www.nuget.org/packages/Aardvark.Application.WinForms.GL/)
+ | | | | | [Aardvark.Application.WinForms.Vulkan](https://www.nuget.org/packages/Aardvark.Application.WinForms.Vulkan/)
+ | | | | | [Aardvark.Application.WinForms](https://www.nuget.org/packages/Aardvark.Application.WinForms/)
+ | | | | | [Aardvark.Application](https://www.nuget.org/packages/Aardvark.Application/)
+[aardvark.media](https://github.com/aardvark-platform/aardvark.media) | [3.3.34](https://github.com/aardvark-platform/aardvark.media/releases) | [![Build status](https://ci.appveyor.com/api/projects/status/qgpb8dtjjxdwqjv2/branch/master?svg=true)](https://ci.appveyor.com/project/haraldsteinlechner/aardvark-media/branch/master) | [![Build Status](https://travis-ci.org/aardvark-platform/aardvark.media.svg?branch=master)](https://travis-ci.org/aardvark-platform/aardvark.media) | [Aardvark.Cef.WinForms](https://www.nuget.org/packages/Aardvark.Cef.WinForms/)
+ | | | | | [Aardvark.Cef](https://www.nuget.org/packages/Aardvark.Cef/)
+ | | | | | [Aardvark.Service](https://www.nuget.org/packages/Aardvark.Service/)
+ | | | | | [Aardvark.UI.Primitives](https://www.nuget.org/packages/Aardvark.UI.Primitives/)
+ | | | | | [Aardvark.UI](https://www.nuget.org/packages/Aardvark.UI/)
