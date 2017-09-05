@@ -1,5 +1,5 @@
 # Data types
-Vector types start with a capital **V**, followed by the dimension (**2**, **3**, or **4**) and the element type (**d**...float64, **f**...float32, **l**...int64, **i**...int32).
+Vector types start with a capital **V**, followed by the dimension (**2**, **3**, or **4**) and the element type (**d**, **f**, **l**, or **i**).
 
 *Vector types* | float64 | float32 | int64 | int32
 ----------|---------|---------|-------|-------
