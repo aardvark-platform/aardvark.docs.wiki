@@ -41,6 +41,11 @@ example                   | value
 `V3d(3.5)`                | `(3.5, 3.5, 3.5)`
 `V2d(1.2, 3.4)`           | `(1.2, 3.4)`
 `V3d(V2d(1.2, 3.4), 5.6)` | `(1.2, 3.4, 5.6)`
+`V3d.MaxValue`            | `(double.MaxValue, double.MaxValue, double.MaxValue)`
+`V3d.MinValue`            | `(double.MinValue, double.MinValue, double.MinValue)`
+`V3d.NegativeInfinity`    | `(double.NegativeInfinity, double.NegativeInfinity, double.NegativeInfinity)`
+`V3d.PositiveInfinity`    | `(double.PositiveInfinity, double.PositiveInfinity, double.PositiveInfinity)`
+`V3d.NaN`                 | `(double.NaN, double.NaN, double.NaN)`
 
 ## Matrices
 
@@ -229,6 +234,8 @@ let v = V3d(3.0, 4.0, 5.0)
 
 v.YX              // V2d(4.0, 3.0))
 v.XZIY            // V4d(3.0, 5.0, 1.0, 4.0)
+v.XXX             // V3d(3.0, 3.0, 3.0)
+v.XYO             // V3d(3.0, 4.0, 0.0)
 ```
 
 ## Various
