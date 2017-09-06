@@ -31,6 +31,7 @@ This repository is our base library (Aardvark.Base).
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
 * [Learning Aardvark](Learning-Aardvark)
+* [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
 
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
