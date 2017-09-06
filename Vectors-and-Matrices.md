@@ -1,3 +1,9 @@
+# Overview
+  * [DataTypes](#data-types)
+  * [Construction](#construction)
+  * [Accessors](#accessors)
+  * [Operations](#operations)
+
 # Data types
 Vector types start with a capital **V**, followed by the dimension (**2**, **3**, or **4**) and the element type (**d**, **f**, **l**, or **i**).
 
@@ -19,7 +25,7 @@ dim     | float64 | float32 | int64 | int32
 
 # Construction
 
-**Vectors**
+## Vectors
 
 example                   | value
 --------------------------|------------------
@@ -36,7 +42,7 @@ example                   | value
 `V2d(1.2, 3.4)`           | `(1.2, 3.4)`
 `V3d(V2d(1.2, 3.4), 5.6)` | `(1.2, 3.4, 5.6)`
 
-**Matrices**
+## Matrices
 
 example                                | description
 ---------------------------------------|-----------------------
@@ -44,7 +50,7 @@ example                                | description
 `M44d.Identity`                        | identity matrix
 `M44d()`                               | all elements zero
 
-**Transformation Matrices**
+## Transformation Matrices
 
 example                                | description
 ---------------------------------------|-----------------------
@@ -62,7 +68,18 @@ example                                | description
 
 # Accessors
 
-elements
+## Vectors
+```fsharp
+let v = V4d(2.0, 4.0, 8.0, 1.0)
+
+v.X     // 2.0
+v.Y     // 4.0
+v.Z     // 8.0
+v.W     // 1.0
+```
+## Matrices
+
+### Elements
 ```
 M00 M01 M02 M03
 M10 M11 M12 M13
@@ -70,29 +87,23 @@ M20 M21 M22 M23
 M30 M31 M32 M33
 ```
 
-columns
+### Columns
 ```
 C0 C1 C2 C3
 ```
-rows
+
+### Rows
 ```
 R0
 R1
 R2
 R3
 ```
-
-# Operations
-
-## Elements
+### Examples
 ```fsharp
-let v = V3d(1.0, 2.0, 4.0)
-let m = M33d(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.0, 0.0, 1.0)
-
-v.X     // 2.0
-v.Y     // 4.0
-v.Z     // 8.0
-v.W     // 1.0
+let m = M33d(1.0, 2.0, 3.0,
+             4.0, 5.0, 6.0,
+             0.0, 0.0, 1.0)
 
 m.M01   // 2.0
 m.M12   // 6.0
@@ -102,6 +113,9 @@ m.R1  // V3d(4.0, 5.0, 6.0); row1
 m.C0  // V3d(1.0, 4.0, 0.0); column0
 m.C2  // V3d(3.0, 6.0, 1.0); column1
 ```
+
+# Operations
+
 ## Arithmetic Operators
 ```fsharp
 a + b        // component-wise addition
