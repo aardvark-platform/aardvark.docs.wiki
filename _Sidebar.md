@@ -1,4 +1,4 @@
-[Home](Home) | [Gallery](Gallery) | [Status](Status)
+[Home](Home) | [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
 
 ## Install
 * [Quickstart (Windows)](Quickstart-Windows)

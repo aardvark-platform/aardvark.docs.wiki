@@ -8,7 +8,7 @@ Since parts of our framework might be helpful for other visualization projects w
 This repository is our base library (Aardvark.Base).
 
 
-* [Gallery](Gallery) | [Status](Status)
+* [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
 
 ## Install
 * [Quickstart (Windows)](Quickstart-Windows)
