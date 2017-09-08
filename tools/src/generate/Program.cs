@@ -16,7 +16,7 @@ namespace generate
 
             var client = new GitHubClient(new ProductHeaderValue("aardvark.docs-generate"))
             {
-                Credentials = new Credentials("76ee5d92c18dbbb68c2d2e624f1a1c69f049b0ab")
+                Credentials = new Credentials("3_513f7cd91e0294769651f74ace7bc77c1dd065f")
             };
 
             var AARDVARK_BASE_VERSION_LATEST = GetLatestTag(client, "aardvark.base");
