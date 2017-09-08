@@ -24,7 +24,7 @@ namespace generate
             
             var client = new GitHubClient(new ProductHeaderValue("aardvark.docs-generate"))
             {
-                Credentials = new Credentials("3513f7cd91e0294769651f74ace7bc77c1dd065f")
+                Credentials = new Credentials("b_575c5c64600a8d9717de79e31d1edbf7cafa36c")
             };
 
             var s = GeneratePakete(client);
@@ -64,7 +64,7 @@ namespace generate
                 Console.WriteLine(first);
                 foreach (var x in nugets.Skip(1))
                 {
-                    var line = $" | [{x}](https://www.nuget.org/packages/{x})\n";
+                    var line = $"| | [{x}](https://www.nuget.org/packages/{x})\n";
                     result += line;
                     Console.WriteLine(line);
                 }
