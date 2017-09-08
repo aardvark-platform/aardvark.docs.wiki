@@ -11,9 +11,4 @@ Repository | Windows | Linux
 
 Repository | NuGet | Version  
 -----------|-------|--------
-[aardvark.base](https://github.com/aardvark-platform/aardvark.base) | [Aardvark.Base](https://www.nuget.org/packages/Aardvark.Base/) | [$AARDVARK.BASE.VERSION.LATEST](https://github.com/aardvark-platform/aardvark.base/releases)
-$AARDVARK.BASE.PAKETE
-[aardvark.media](https://github.com/aardvark-platform/aardvark.media) | [Aardvark.Cef.WinForms](https://www.nuget.org/packages/Aardvark.Cef.WinForms/) | [$AARDVARK.MEDIA.VERSION.LATEST](https://github.com/aardvark-platform/aardvark.media/releases)
-$AARDVARK.MEDIA.PAKETE
-[aardvark.rendering](https://github.com/aardvark-platform/aardvark.rendering) | [Aardvark.Base.Rendering](https://www.nuget.org/packages/Aardvark.Base.Rendering/) | [$AARDVARK.RENDERING.VERSION.LATEST](https://github.com/aardvark-platform/aardvark.rendering/releases)
-$AARDVARK.RENDERING.PAKETE
+$PAKETE
