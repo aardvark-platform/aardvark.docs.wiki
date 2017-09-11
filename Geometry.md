@@ -1,27 +1,5 @@
 # Shapes
 
-## 2D
-### Line2d
-### Ray2d
-### Plane2d
-### Box2d[ilfd]
-### Polygon2d
-### Triangle2d
-### Quad2d
-### Circle2d
-
-## 3D
-### Line3d
-### Ray3d
-### Plane3d
-### Box3d[ilfd]
-### Polygon3d
-### Triangle3d
-### Hull3d
-### Quad3d
-### Sphere3d
-### Cylinder3d
-
 # Intersection Tests
 
 ## 2D
@@ -48,3 +26,25 @@
 |Quad3d     |&#x2713;|&#x2713;|&#x2713;|         |           |        |&#x2713;    |&#x2713;|          |            |
 |Sphere3d   |        |        |&#x2713;|&#x2713; |           |&#x2713;|            |        |          |            |
 |Cylinder3d |        |        |        |&#x2713; |           |        |            |        |          |            |
+
+## 2D
+### Line2d
+### Ray2d
+### Plane2d
+### Box2d[ilfd]
+### Polygon2d
+### Triangle2d
+### Quad2d
+### Circle2d
+
+## 3D
+### Line3d
+### Ray3d
+### Plane3d
+### Box3d[ilfd]
+### Polygon3d
+### Triangle3d
+### Hull3d
+### Quad3d
+### Sphere3d
+### Cylinder3d
