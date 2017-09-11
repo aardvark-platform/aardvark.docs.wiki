@@ -8,6 +8,7 @@
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
+* [Images](Images)
 * [Colors and Color Spaces](Colors-and-Color-Spaces)
 * [Geometry](Geometry)
 * [Incremental Computation](Incremental-Computation)
