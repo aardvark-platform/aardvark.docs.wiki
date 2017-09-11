@@ -1,5 +1,3 @@
-# Shapes
-
 # Intersection Tests
 
 ## 2D
@@ -26,6 +24,8 @@
 |Quad3d     |&#x2713;|&#x2713;|&#x2713;|         |           |        |&#x2713;    |&#x2713;|          |            |
 |Sphere3d   |        |        |&#x2713;|&#x2713; |           |&#x2713;|            |        |          |            |
 |Cylinder3d |        |        |        |&#x2713; |           |        |            |        |          |            |
+
+# Shapes
 
 ## 2D
 ### Line2d
