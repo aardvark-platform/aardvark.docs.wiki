@@ -18,6 +18,7 @@ This repository is our base library (Aardvark.Base).
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
+* [Images](Images)
 * [Colors and Color Spaces](Colors-and-Color-Spaces)
 * [Geometry](Geometry)
 * [Incremental Computation](Incremental-Computation)
