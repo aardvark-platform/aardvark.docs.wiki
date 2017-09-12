@@ -21,7 +21,7 @@
 * [Hello World](Hello-World-Tutorial)
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
-* [Learning Aardvark](Learning-Aardvark)
+* [Learning Aardvark.Media](Learning-Aardvark)
 
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
