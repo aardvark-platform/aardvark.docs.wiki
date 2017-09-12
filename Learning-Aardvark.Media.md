@@ -1,4 +1,3 @@
-# Learning Aardvark.Media
 This page is a central hub linking to all information necessary to program within the Aardvark platform, e.g. language resources, tutorials, and installation guides.
 
 # Functional Programming and F#
