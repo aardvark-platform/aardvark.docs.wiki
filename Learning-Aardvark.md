@@ -51,13 +51,13 @@ button [clazz "ui button"; onClick (fun _ -> Increment)] [text "+"]
 button [clazz "ui button"; onClick (fun _ -> Decrement)] [text "-"]
 ```
 
-The syntax is quite similar to how ELM specifies view and translates directly to html elements, which roughly equivalents to:
+Besides the architecture of ELM we were also inspired by ELMs way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists. This allows us to emit HTML code for our views directly from F# code. The code above roughly equivalents to:
 
 ```html
 <button class="ui button" onClick=Increment()>+</button>
 <button class="ui button" onClick=Decrement()>-</button>
 ```
-Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. The finished view function, also containing a visualization for our model, looks like the following:
+Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html). The finished view function, also containing a visualization for our model, looks like the following:
 
 ```fsharp
 let view (m : MModel) =
@@ -77,33 +77,9 @@ let view (m : MModel) =
     )
 ```
 For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
-
-
 ## Views in Aardvark
 
-Besides the architecture of ELM we were also inspired by ELMs way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists.
 
-Compare ELM
-
-```
-div [class "ui"]
-    [ button [ onClick Decrement ] [ text "-" ],
-      button [ onClick Increment ] [ text "+" ],
-      div [] [ text (toString model) ]
-    ]
-```
-
-to Aardvark.UI
-
-```
-div [attribute "class" "ui"]
-    [ button [ onClick Decrement ] [ text "-" ];
-      button [ onClick Increment ] [ text "+" ];
-      div [] [ Increment.text model ]
-    ]
-```
-
-This allows us to emit HTML code for our views directly from F# code. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html).
 
 (Example View Functions)
 
