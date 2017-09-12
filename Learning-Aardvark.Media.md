@@ -1,3 +1,4 @@
+# Learning Aardvark.Media
 This page is a central hub linking to all information necessary to program within the Aardvark platform, e.g. language resources, tutorials, and installation guides.
 
 # Functional Programming and F#
@@ -6,7 +7,7 @@ Aardvark is mainly programmed in F#, a functional programming language. Hence, i
 
 Good starting points are the following two talks [functional design principles](https://fsharpforfunandprofit.com/fppatterns/) and [a functional approach to domain driven design](https://fsharpforfunandprofit.com/ddd/). After getting an idea about the functional paradigms we can dive more into the syntax and language functions covered in the written series.
 
-For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI] (https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
+For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI](https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
 
 # Unidirectional Data Flow
 
@@ -14,11 +15,10 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 [ELM Architecture](https://guide.elm-lang.org/architecture/)
 
-## 'Model-Update-View': Apps in Aardvark
+# 'Model-Update-View': Apps in Aardvark.Media
 
-### Step1 - Building a Numeric Control
-
-Similar to the ELM examples we will start out with a very simple app: we will build numeric control, which lets the user increment and decrement an integer value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
+## Step1 - Building a Numeric Control
+We will start out with a very simple app: we will build numeric control, which lets the user increment and decrement an integer value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
 
 We simply build a record type holding our int value. For future use we also attribute it with 'DomainType'.
 
@@ -59,7 +59,7 @@ Besides the architecture of ELM we were also inspired by ELMs way of constructin
 <button class="ui button" onClick=Increment()>+</button>
 <button class="ui button" onClick=Decrement()>-</button>
 ```
-Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html). The finished view function, also containing a visualization for our model, looks like the following:
+You may notice that we write the 'class' attribute as 'clazz'. This is not because we are the cool kids, but naturally 'class' is a reserved keyword in F#. Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html). The finished view function, also containing a visualization for our model, looks like the following:
 
 ```fsharp
 let view (m : MModel) =
@@ -78,6 +78,7 @@ let view (m : MModel) =
         )
     )
 ```
+'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript library. In this case we emit a script reference for our the UI styling library [Semantic UI](https://semantic-ui.com/). 
 For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
 
 ## Composing apps
@@ -90,8 +91,6 @@ For now we ignore MModel, Incremental.text, and Mod.map which will be discussed 
 * MModels for 3D view
 * MModels for GUI views (AttributeMaps)
 * adaptive pendants of datastructures (alist, aset, amap, ...)
-
-
 
 # Setting up Aardvark
 
@@ -107,5 +106,3 @@ For now we ignore MModel, Incremental.text, and Mod.map which will be discussed 
 * Paket
   * build
   * build -install
-  * build -addsource
-* myGet
