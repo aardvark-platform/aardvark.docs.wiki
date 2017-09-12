@@ -16,6 +16,8 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 ## 'Model-Update-View': Apps in Aardvark
 
+### Step1 - Building a Numeric Control
+
 Similar to the ELM examples we will start out with a very simple app: we will build numeric control, which lets the user increment and decrement an integer value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
 
 We simply build a record type holding our int value. For future use we also attribute it with 'DomainType'.
@@ -77,11 +79,6 @@ let view (m : MModel) =
     )
 ```
 For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
-## Views in Aardvark
-
-
-
-(Example View Functions)
 
 ## Composing apps
 
