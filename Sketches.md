@@ -14,15 +14,10 @@ This library contains data types and algorithms commonly used in computer graphi
 
 Aardvark.Base is also distributed as a binary package via [NuGet](https://www.nuget.org/packages/Aardvark.Base/)!
 
-## Aardvark Platform (sketch 1)
+## Aardvark Platform (sketch)
 Our **quickstart** for [Windows](https://github.com/aardvark-platform/aardvark.docs/wiki/Quickstart-Windows) and [Linux](https://github.com/aardvark-platform/aardvark.docs/wiki/Quickstart-Linux) smoothes the path for your Aardvark experience! 
 
 Do not forget to checkout our [wiki](https://github.com/aardvarkplatform/aardvark.docs/wiki) and various [examples](https://github.com/aardvark-platform/aardvark.docs), where your contriubtion is very welcomed!
-
-## Aardvark Platform (sketch 2)
-Our **quickstart** for [Windows](https://github.com/aardvark-platform/aardvark.docs/wiki/Quickstart-Windows) and [Linux](https://github.com/aardvark-platform/aardvark.docs/wiki/Quickstart-Linux) smoothes the path for your Aardvark experience! 
-
-Do not forget to check out our [wiki](https://github.com/aardvarkplatform/aardvark.docs/wiki) and various [examples](https://github.com/aardvark-platform/aardvark.docs/wiki/Gallery), where your contributions are very welcome!
 
 # Aardvark.Rendering
 
