@@ -16,6 +16,69 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 ## 'Model-Update-View': Apps in Aardvark
 
+Similar to the ELM examples we will start out with a very simple app: we will build numeric control, which lets the user increment and decrement an integer value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
+
+We simply build a record type holding our int value. For future use we also attribute it with 'DomainType'.
+
+```fsharp
+[<DomainType>]
+type Model = { value : int }
+```
+
+Specifying update is a two-fold effort of first defining actions of what does our app do with the model ...
+
+```fsharp
+type Action = 
+    | Increment
+    | Decrement
+```
+
+... and second defining how do these actions actually affect our model.
+
+```fsharp
+let update (m : Model) (a : Action) =
+    match a with 
+        | Increment -> { m with value = m.value + 1 }
+        | Decrement -> { m with value = m.value - 1 }                
+```
+
+The typical signature of update is Model->Action->Model, taking the current model and an action return an updated version of our model. Although, actions  can in principle come from anywhere our actions for now will originate from our app's UI, which we specify in the view function. Consequently, the view function defines how our model is visualized and how the user can manipulate the model via UI elements. 
+
+First, we make two buttons using Aardvark.UI, one for decrementing and one for incrementing our model value.
+
+```fsharp
+button [clazz "ui button"; onClick (fun _ -> Increment)] [text "+"]
+button [clazz "ui button"; onClick (fun _ -> Decrement)] [text "-"]
+```
+
+The syntax is quite similar to how ELM specifies view and translates directly to html elements, which roughly equivalents to:
+
+```html
+<button class="ui button" onClick=Increment()>+</button>
+<button class="ui button" onClick=Decrement()>-</button>
+```
+Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. The finished view function, also containing a visualization for our model, looks like the following:
+
+```fsharp
+let view (m : MModel) =
+    require Html.semui ( 
+        body [] (        
+            [
+                div [] [
+                        button [clazz "ui button"; onClick (fun _ -> Increment)] [text "+"]
+                        button [clazz "ui button"; onClick (fun _ -> Decrement)] [text "-"]
+                        br []
+                        text "my value:"
+                        br []
+                        Incremental.text (m.value |> Mod.map(fun x -> x.ToString()))
+                    ]
+            ]
+        )
+    )
+```
+For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
+
+
 ## Views in Aardvark
 
 Besides the architecture of ELM we were also inspired by ELMs way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists.
