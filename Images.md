@@ -3,11 +3,12 @@
 ### Load from file
 
 ```csharp
-TODO
+var image = new PixImage<byte>(pathToImage);
 ```
 
 ### Load from memory
 
 ```csharp
-TODO
+var stream = new MemoryStream(byteArray);
+var image = new PixImage<byte>(stream);
 ```
