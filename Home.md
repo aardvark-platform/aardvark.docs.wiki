@@ -1,14 +1,15 @@
-This Wiki is work-in-progress!
+[Gallery](Gallery) | [Status](Status)
 
-The goal for 2017 is to make this the default landing page for all Aardvark users, containing comprehensive documentation and tutorials.
+**Aardvark is an open-source platform for visual computing, real-time graphics and visualization.**
 
-# Aardvark
-Aardvark is a collection of libraries for real-time rendering and visualization developed at the [VRVis Research Center](http://www.vrvis.at) since 2006.
-Since parts of our framework might be helpful for other visualization projects we decided to make them open source. Of course we would also be very happy to see other people contributing to the project.
-This repository is our base library (Aardvark.Base).
+As a research platform, Aardvark has a very strong emphasis on advancing the state-of-the-art in visual computing systems. Some unique features include
+* a fully [incremental rendering](https://github.com/aardvarkplatform/aardvark.docs/wiki/Incremental-Rendering) VM,
+* semantic composition of language-integrated shaders, and
+* elm-style application development.
 
+Based on a functional-first programming paradigm, Aardvark is one of the most efficient platforms in terms of raw rendering performance, throughput, resource consumption, and rapid prototyping of complex visual computing applications.
 
-* [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
+Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
 ## Install
 * [Quickstart (Windows)](Quickstart-Windows)
