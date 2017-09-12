@@ -36,7 +36,7 @@ to Aardvark.UI
 div [attribute "class" "ui"]
     [ button [ onClick Decrement ] [ text "-" ];
       button [ onClick Increment ] [ text "+" ];
-      div [] [ text (sprintf "%A" model) ]
+      div [] [ Increment.text model ]
     ]
 ```
 
@@ -44,12 +44,18 @@ This allows us to emit HTML code for our views directly from F# code. A list of 
 
 (Example View Functions)
 
+## Composing apps
+
 ## The Mod System
 
 * mods
 * adaptive
+
 * MModels for 3D view
+* MModels for GUI views (AttributeMaps)
 * adaptive pendants of datastructures (alist, aset, amap, ...)
+
+
 
 # Setting up Aardvark
 
