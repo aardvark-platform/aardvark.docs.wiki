@@ -34,4 +34,4 @@ Solution:
 ```F#
     static member inline setShow b a = {a with show = b}
 ```
-The problem seems to be that in the case of the non-inlined static version, the function is considered in a global scope, and hence cannot be resolved in the scope of the class MModel. Through inlining the static function, it will be resolved locally, where the code is copied to.
+The problem seems to be that in the case of the non-inlined static version, the function is considered in a global scope, and hence cannot be resolved in the scope of the class MModel. Through inlining the static function, it can be resolved locally.
