@@ -30,24 +30,6 @@ namespace generate
             var s = GeneratePakete(client);
             template = template.Replace("$PAKETE", s);
 
-            //var AARDVARK_BASE_VERSION_LATEST = GetLatestTag(client, "aardvark.base");
-            //var AARDVARK_RENDERING_VERSION_LATEST = GetLatestTag(client, "aardvark.rendering");
-            //var AARDVARK_MEDIA_VERSION_LATEST = GetLatestTag(client, "aardvark.media");
-            //Console.WriteLine($"max: {AARDVARK_BASE_VERSION_LATEST}");
-            //Console.WriteLine($"max: {AARDVARK_RENDERING_VERSION_LATEST}");
-            //Console.WriteLine($"max: {AARDVARK_MEDIA_VERSION_LATEST}");
-            //template = template.Replace("$AARDVARK.BASE.VERSION.LATEST", AARDVARK_BASE_VERSION_LATEST);
-            //template = template.Replace("$AARDVARK.RENDERING.VERSION.LATEST", AARDVARK_RENDERING_VERSION_LATEST);
-            //template = template.Replace("$AARDVARK.MEDIA.VERSION.LATEST", AARDVARK_MEDIA_VERSION_LATEST);
-
-            //var AARDVARK_BASE_PAKETE = string.Join('\n', GetNugetPaketIds(client, "aardvark-platform", "aardvark.base").Select(x => $" | | [{x}](https://www.nuget.org/packages/{x})"));
-            //var AARDVARK_RENDERING_PAKETE = string.Join('\n', GetNugetPaketIds(client, "aardvark-platform", "aardvark.rendering").Select(x => $" | | [{x}](https://www.nuget.org/packages/{x})"));
-            //var AARDVARK_MEDIA_PAKETE = string.Join('\n', GetNugetPaketIds(client, "aardvark-platform", "aardvark.media").Select(x => $" | | [{x}](https://www.nuget.org/packages/{x})"));
-            //var FSHADE_PAKETE = string.Join('\n', GetNugetPaketIds(client, "krauthaufen", "fshade").Select(x => $" | | [{x}](https://www.nuget.org/packages/{x})"));
-            //template = template.Replace("$AARDVARK.BASE.PAKETE", AARDVARK_BASE_PAKETE);
-            //template = template.Replace("$AARDVARK.RENDERING.PAKETE", AARDVARK_RENDERING_PAKETE);
-            //template = template.Replace("$AARDVARK.MEDIA.PAKETE", AARDVARK_MEDIA_PAKETE);
-
             File.WriteAllText("Status.md", template);
         }
 
@@ -69,12 +51,12 @@ namespace generate
                 var nugets = GetNugetPaketIds(client, c.owner, c.repo);
                 var license = LicenseBadge(c.owner, c.repo);
 
-                var first = $"[{c.repo}](https://github.com/{c.owner}/{c.repo}) | {nugets.First()} | {NugetBadge(nugets.First())} | {license}\n";
+                var first = $"[{c.repo}](https://github.com/{c.owner}/{c.repo}) | `{nugets.First()}` | {NugetBadge(nugets.First())} | {license}\n";
                 result += first;
                 Console.WriteLine(first);
                 foreach (var x in nugets.Skip(1))
                 {
-                    var line = $"| | {x} | {NugetBadge(x)}\n";
+                    var line = $"| | `{x}` | {NugetBadge(x)}\n";
                     result += line;
                     Console.WriteLine(line);
                 }
