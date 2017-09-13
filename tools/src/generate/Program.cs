@@ -51,6 +51,15 @@ namespace generate
             File.WriteAllText("Status.md", template);
         }
 
+        private static string NugetBadge(string package)
+        {
+            return $"[![NuGet version](https://img.shields.io/nuget/v/{package}.svg)](https://www.nuget.org/packages/{package})";
+        }
+        private static string LicenseBadge(string owner, string repo)
+        {
+            return $"[![license](https://img.shields.io/github/license/{owner}/{repo}.svg)](https://github.com/{owner}/{repo}/blob/master/LICENSE)";
+        }
+
         private static string GeneratePakete(GitHubClient client)
         {
             var result = "";
@@ -58,13 +67,14 @@ namespace generate
             {
                 var latestTag = GetLatestTag(client, c.owner, c.repo);
                 var nugets = GetNugetPaketIds(client, c.owner, c.repo);
+                var license = LicenseBadge(c.owner, c.repo);
 
-                var first = $"[{c.repo}](https://github.com/{c.owner}/{c.repo}) | [{nugets.First()}](https://www.nuget.org/packages/{nugets.First()}/) | [{latestTag}](https://github.com/{c.owner}/{c.repo}/releases)\n";
+                var first = $"[{c.repo}](https://github.com/{c.owner}/{c.repo}) | {nugets.First()} | {NugetBadge(nugets.First())} | {license}\n";
                 result += first;
                 Console.WriteLine(first);
                 foreach (var x in nugets.Skip(1))
                 {
-                    var line = $"| | [{x}](https://www.nuget.org/packages/{x})\n";
+                    var line = $"| | {x} | {NugetBadge(x)}\n";
                     result += line;
                     Console.WriteLine(line);
                 }
