@@ -13,11 +13,17 @@ Good starting points are the following two talks [functional design principles](
 For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI](https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
 
 
-# ELM Architecture
+# Unidirectional Data Flow
 
-[ELM Architecture](https://guide.elm-lang.org/architecture/)
-
+## ELM architecture
 ![ELM Architecture](https://image.ibb.co/jvYbzQ/architecture_ELM.png)
+
+The execution model of every App in Aardvark.Media follows the same pattern of unidirectional data flow, known as the ELM architecture (also see [ELM](https://guide.elm-lang.org/architecture/)). It is most natural to start with the Model, which holds our data. The View describes how this data is visualized. In Aardvark.Media this either a DomNode (part of an html page) or a SceneGraph node (Sg) for 3D real-time rendering. The user can interact with what the view produces, e.g. clicking buttons or 3D objects, which in turn can generate an actions. These actions strive to change our data, e.g. the color of an object. Update specifies how these Actions change our data and generate a new model (immutable data). What we call an App is simply a combination of Model-Update-View and typically actions.
+
+## Composition
+![ELM Architecture](http://image.ibb.co/djsKKQ/nested.png)
+
+The smallest GUI element in Aardvark.Media can be an app. Larger, more complex apps are simply composed together from smaller apps. It is quite natural that complex model types consist of more primitive models and acutally primitive datatypes on the lowest level. In later sections we will see how views, actions and update functions can easily be composed together to build powerful and maintainable Apps.
 
 # 'Model-Update-View': Apps in Aardvark.Media
 
@@ -84,7 +90,23 @@ let view (m : MModel) =
         )
     )
 ```
-'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript library. In this case we emit a script reference for our the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections. This is the result of Step1:
+'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript library. In this case we emit a script reference for our the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
+
+At the bottom of our App code we put the individual parts together...
+```fsharp
+let app =
+    {
+        unpersist = Unpersist.instance        //ignore for now
+        threads   = fun _ -> ThreadPool.empty //ignore for now
+        initial   = { value = 0.0 }
+        update    = update
+        view      = view
+    }
+
+let start() = App.start app
+```
+
+...resulting in the following output:
 
 ![numeric control output](https://image.ibb.co/f3mH3a/Step1.png)
 
@@ -208,11 +230,15 @@ Html.SemUi.accordion "Scale" "Expand" true [
 
 In this chapter we covered how the meaning of model-update-view and how apps look in Aardvark.Media. We built a small app from scratch and compose a more powerful app from that. We further illustrated how to use domnodes which ultimately emit html and javascript code for our GUI.
 
-# The Mod System
+# Incremental Evaluation
 
-![incremental elm loop](https://image.ibb.co/hKOem5/Incremental.png)
+When naively implementing the ELM architecture illustrated above we redraw execute the whole view function on every update of the model. This does not scale well with larger DOM trees, larger SceneGraphs, nor high frequency updates, such as camera movement. We actually want to only update those parts of the scene which have actually changed - incremental updates.
 
-![incremental elm loop with code](https://image.ibb.co/fr5yeQ/Incremental2.png)
+![incremental elm loop](http://image.ibb.co/cTDUm5/Incremental.png)
+
+Aardvark.Rendering is a powerful rendering engine which supports incremental updates of 3D scenes, while Aardvark.Media does the same thing for DomNodes. We will not go into details here (refer to publications) but at the heart of all this is the Mod System. Instead of specifying on how to react to change explicitly a dependency can be create between the a data field in the model and a visual representation, e.g. a color : C4b and the rendering color of an Sg.Cube.
+
+![incremental elm loop with code](http://image.ibb.co/npvgzQ/Incremental2.png)
 
 * mods
 * adaptive
