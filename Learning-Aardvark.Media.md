@@ -8,9 +8,9 @@ This page is a central hub linking to all information necessary to program withi
 
 Aardvark is mainly programmed in F#, a functional programming language. Hence, it is often said one has to 'unlearn' imperative programming styles and object oriented thinking. [F# for Fun and Profit](https://fsharpforfunandprofit.com/) gives a great and complete overview of F# and also elaborates on [why](https://fsharpforfunandprofit.com/why-use-fsharp/) to use it. This is not about learning a new language, this is about evolving a new way to think, a new way to approach problems, and only ultimately expressing this in a new programming language.
 
-Good starting points are the following two talks [functional design principles](https://fsharpforfunandprofit.com/fppatterns/) and [a functional approach to domain driven design](https://fsharpforfunandprofit.com/ddd/). After getting an idea about the functional paradigms we can dive more into the syntax and language functions covered in the written series.
+Good starting points are the following two talks [functional design principles](https://fsharpforfunandprofit.com/fppatterns/) and [a functional approach to domain driven design](https://fsharpforfunandprofit.com/ddd/). After getting an idea about the functional paradigms you can dive more into the syntax and language functions covered in the written series.
 
-For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI](https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.
+For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI](https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.Media.
 
 
 # Unidirectional Data Flow
@@ -18,28 +18,28 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 ## ELM architecture
 ![ELM Architecture](https://image.ibb.co/jvYbzQ/architecture_ELM.png)
 
-The execution model of every App in Aardvark.Media follows the same pattern of unidirectional data flow, known as the ELM architecture (also see [ELM](https://guide.elm-lang.org/architecture/)). It is most natural to start with the Model, which holds our data. The View describes how this data is visualized. In Aardvark.Media this either a DomNode (part of an html page) or a SceneGraph node (Sg) for 3D real-time rendering. The user can interact with what the view produces, e.g. clicking buttons or 3D objects, which in turn can generate an actions. These actions strive to change our data, e.g. the color of an object. Update specifies how these Actions change our data and generate a new model (immutable data). What we call an App is simply a combination of Model-Update-View and typically actions.
+The execution model of every App in Aardvark.Media follows the same pattern of unidirectional data flow, known as the ELM architecture (see [ELM](https://guide.elm-lang.org/architecture/)). It is most natural to start with the **Model**, which shall hold our data. The **View** describes how this data is visualized. In Aardvark.Media this is either a DomNode (part of an HTML page) or a SceneGraph node for 3D real-time rendering. The user can interact with what the view produces, e.g. clicking on a button or picking a 3D object, which in turn can generate actions. These actions strive to change our data, e.g. the color of an object the user selects in a colorpicker. The **Update** logic specifies how these actions change our data and generate a new model (immutable data). What we call an App is simply a combination of **Model-Update-View** and its **Actions**.
 
 ## Composition
 ![ELM Architecture](http://image.ibb.co/djsKKQ/nested.png)
 
-The smallest GUI element in Aardvark.Media can be an app. Larger, more complex apps are simply composed together from smaller apps. It is quite natural that complex model types consist of more primitive models and acutally primitive datatypes on the lowest level. In later sections we will see how views, actions and update functions can easily be composed together to build powerful and maintainable Apps.
+Apps exist at different **granularities**. There is an app for a numeric data field while a whole project is also just and app. Larger, more complex apps are simply **composed** together from smaller apps. It is quite natural that complex model types consist of more primitive model types and ultimately primitive datatypes on the lowest level. In later sections we will see how views, actions and update functions can easily be composed together to build powerful and maintainable apps.
 
 # 'Model-Update-View': Apps in Aardvark.Media
 
-The following example shall lead us to all relevant topics to build powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a declarative and functional way. We will render a couple of 3D objects and transform them with controls we write from scratch. This example demonstrates how the Model-Update-View paradigma works for generating web and 3D views and how to build powerful apps by composition. In the later chapters we we will demonstrate how our mod system and adaptive data structures handle change and are essential to tame complexity in larger apps.
+The following example shall lead us through all topics relevant to building powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a **declarative and functional** way. We will render a couple of 3D objects and transform them with controls we write from scratch. We demonstrate how the Model-Update-View paradigma works for generating **GUI and 3D views** and how to build powerful apps by **composition**. In the later chapters we we will demonstrate how our **mod system and adaptive data structures** handle change and are essential to tame complexity in larger apps.
 
 ## Building a Numeric Control
-We will start out with a very simple app: we will build numeric control, which lets the user increment and decrement an integer value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
+First, we will build a numeric control, which lets the users increment and decrement an float value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
 
-We simply build a record type holding our int value. For future use we also attribute it with 'DomainType'.
+We simply build a record type holding our float value. For future use, we also attribute it with 'DomainType'.
 
 ```fsharp
 [<DomainType>]
-type Model = { value : int }
+type Model = { value : float }
 ```
 
-Specifying update is a two-fold effort of first defining actions of what does our app do with the model ...
+Specifying update is a two-fold effort of first defining actions of what does our app do to the model ...
 
 ```fsharp
 type Action = 
@@ -47,18 +47,18 @@ type Action =
     | Decrement
 ```
 
-... and second defining how do these actions actually affect our model.
+... and second of defining how do these actions affect our model.
 
 ```fsharp
 let update (m : Model) (a : Action) =
     match a with 
-        | Increment -> { m with value = m.value + 1 }
-        | Decrement -> { m with value = m.value - 1 }                
+        | Increment -> { m with value = m.value + 0.1 }
+        | Decrement -> { m with value = m.value - 0.1 }                
 ```
 
-The typical signature of update is Model->Action->Model, taking the current model and an action return an updated version of our model. Although, actions  can in principle come from anywhere our actions for now will originate from our app's UI, which we specify in the view function. Consequently, the view function defines how our model is visualized and how the user can manipulate the model via UI elements. 
+The typical signature of update is Model->Action->Model, taking the current model and an action and returning an updated version of our model. Although, actions can in principle come from anywhere our actions for now will originate from our app's UI, which we specify in the view function. Consequently, the view function defines how our model is visualized and how the user can manipulate the model via UI elements.
 
-First, we make two buttons using Aardvark.UI, one for decrementing and one for incrementing our model value.
+First, we create two buttons , one for incrementing and one for decrementing  our model's value.
 
 ```fsharp
 button [clazz "ui button"; onClick (fun _ -> Increment)] [text "+"]
@@ -84,15 +84,15 @@ let view (m : MModel) =
                         br []
                         text "my value:"
                         br []
-                        Incremental.text (m.value |> Mod.map(fun x -> x.ToString()))
+                        Incremental.text (m.value |> Mod.map(fun x -> sprintf "%.1f" x))
                     ]
             ]
         )
     )
 ```
-'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript library. In this case we emit a script reference for our the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
+'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript libraries. In this case we emit a script reference for the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
 
-At the bottom of our App code we put the individual parts together...
+The final lines of every app is putting the individual parts together...
 ```fsharp
 let app =
     {
@@ -112,7 +112,7 @@ let start() = App.start app
 
 ## Building a Vector Control
 
-Our vector control shall allow us to manipulate XYZ of a 3D vector. Naturally, we want to reuse our previous example and just combine three numeric controls via composition. First, we build a composed VectorModel by using a record consisting of individual NumericModels for XY and Z. 
+Our vector control shall allow us to manipulate XYZ of a 3D vector. Naturally, we want to reuse our previous example and just combine three numeric controls via **composition**. First, we create a composed VectorModel by using a record type consisting of individual NumericModels for X,Y and Z. 
 
 ```fsharp
 [<DomainType>]
@@ -123,7 +123,7 @@ type VectorModel = {
 }
 ```
 
-Our composed app now has a composed model and of course needs a composed action describing what our VectorControl can do. If we come accross an action in this control either xy or z is incremented or decremented. However, increment and decrement are already captured in the NumericControl.Action, so we don't need to specify that again. Since an action is either an update on x or on y or on z we our composed action is a union type. 
+Our composed app now has a composed model and of course needs a composed action describing what our VectorControl can do. If we come accross an action in this control either X,Y or Z is incremented or decremented. However, increment and decrement are already captured in the NumericControl.Action, so we don't want to specify that again. Since an action is either an update on x or on y or on z our composed action is a union type.
 
 ```fsharp
 type Action = 
@@ -132,7 +132,7 @@ type Action =
     | UpdateZ of NumericControl.Action
 ```
 
-Looking at Model and Action, our VectorControl is quite stupid, it can't do anything by itself really. So unsurprisingly, our update method also just simply composes the update methods from NumericControl.
+Looking at Model and Action, our VectorControl is quite limited, it can't do anything by itself really. Therefore, our update funciton just simply calls update functions from the NumericControl.
 
 ```fsharp
 let update (m : VectorModel) (a : Action) =
@@ -141,9 +141,9 @@ let update (m : VectorModel) (a : Action) =
         | UpdateY a -> { m with y = NumericControl.update m.y a }
         | UpdateZ a -> { m with z = NumericControl.update m.z a }
 ```
-We call update of the numeric control and hand it the relevant part of our composed model, e.g. the X coordinate. The match on UpdateX unpacks the composed action a and we can directly pass a NumericControl.Action to update. Update return a new NumericModel which we then use to update the VectorModel.
+The results are handed to the relevant part of our composed model, e.g. the X coordinate. The match on UpdateX unpacks the composed action a and we can directly pass a NumericControl.Action to update. Update returns a new NumericModel which we then use to update the VectorModel.
 
-Such pure composition apps are quite frequent, for instance when making a property control consisting of numeric, bool, and string values, or when making a sidebar app consisting of multiple property apps. But often apps also add their own Actions, in this case we could add Normalize or Reset to our VectorControl.
+Such pure composition apps are quite frequent, for instance when making a property control consisting of numeric, bool, and string values, or when making a sidebar app consisting of multiple property apps. But more often composing apps add their own actions. In this case we could add Normalize and Reset to our VectorControl.
 ```fsharp
 type Action = 
     | UpdateX of NumericControl.Action
@@ -163,7 +163,7 @@ let update (m : VectorModel) (a : Action) =
         | Reset -> VectorModel.initial
 ```
 
-Before starting with the view we will adapt the viewing code of the NumericControl. In the way we programmed it above it is not very suitable to be stacked together into a VectorControl. That being said, a composing app is responsible for how the composed parts should be viewed together.
+Before starting with the view, we will adapt the viewing code of the NumericControl a bit. In the way we programmed it above it is not very suitable to be stacked together into a VectorControl. That being said, a composing app is responsible for how the composed parts should be viewed together.
 
 ```fsharp
 let view' (m : MNumericModel) =
@@ -228,17 +228,23 @@ Html.SemUi.accordion "Scale" "Expand" true [
 
 ![nice vector control](https://i.imgur.com/kb9yfB2.png)
 
-In this chapter we covered how the meaning of model-update-view and how apps look in Aardvark.Media. We built a small app from scratch and compose a more powerful app from that. We further illustrated how to use domnodes which ultimately emit html and javascript code for our GUI.
+In this chapter we covered how the meaning of model-update-view and what apps look like in Aardvark.Media. We built a small app from scratch and composed a more powerful app from that. We further illustrated how to use domnodes which ultimately emit html and javascript code for our GUI.
+
+Before expanding our example with a 3D view we will revisit the ELM architecture and cover incremental evaluation.
 
 # Incremental Evaluation
 
-When naively implementing the ELM architecture illustrated above we redraw execute the whole view function on every update of the model. This does not scale well with larger DOM trees, larger SceneGraphs, nor high frequency updates, such as camera movement. We actually want to only update those parts of the scene which have actually changed - incremental updates.
+When naively implementing the ELM architecture illustrated above we execute the whole view function on every update of the model. This does not scale well with larger DOM trees, larger SceneGraphs, nor high frequency updates, such as camera movement. We actually want to only update those parts of the scene which have actually changed - so we want **incremental updates**.
 
 ![incremental elm loop](http://image.ibb.co/cTDUm5/Incremental.png)
 
-Aardvark.Rendering is a powerful rendering engine which supports incremental updates of 3D scenes, while Aardvark.Media does the same thing for DomNodes. We will not go into details here (refer to publications) but at the heart of all this is the Mod System. Instead of specifying on how to react to change explicitly a dependency can be create between the a data field in the model and a visual representation, e.g. a color : C4b and the rendering color of an Sg.Cube.
+Aardvark.Rendering is a powerful rendering engine which supports incremental updates of 3D scenes, while Aardvark.Media does the same thing for DomNodes. We will not go into details here (refer to publications) but at the heart of all this is the **Mod System**. Instead of specifying on how to react to change explicitly a dependency is created between a data field in the model and a visual representation, e.g. a color : C4b and the rendering color of an Sg.Cube.
 
-![incremental elm loop with code](http://image.ibb.co/npvgzQ/Incremental2.png)
+Within our nice unidirectional dataflow we don't want to use the mod system directly. Therefore, a compile step generates an MModel from our Model, translating every data field to a mod field which is aware of being changed. Most Sg nodes take mod version and for GUI elements there are incremental tags, such as Incremental.Text taking an IMod<string>.
+
+![incremental elm loop with code](https://image.ibb.co/gGvqtk/Incremental2.png)
+
+Here the incremental loop is illustrated with actual code. Our model contains a 3D vector (V3d) specifying a scale. Our compiler, **the diff generator**, generates an MModel wrapping the V3d into a mod. Our 3D view shows a cube which is transformed and further triggers a reset action on double click. Sg.trafo takes Mod<Trafo3d>. To generate a Mod<Trafo3d> we use Mod.map and speficy a mapping Mod<V3d> -> Mod<Trafo3d>. The Sg view and the domnode view can both trigger a reset action which changes our model. This change is reflected in an update of MModel.value which only triggers a reevaluation of Sg.trafo.
 
 * mods
 * adaptive
