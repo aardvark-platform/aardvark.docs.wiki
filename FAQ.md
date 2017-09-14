@@ -13,25 +13,21 @@ Required dependencies cannot be resolved if both paket.dependencies and packages
 e.g move `<package id="xyz" version="1.0.0" targetFramework="net45" />` from the packages.config to `nuget xyz ~> 1.0.0` in the paket.dependencies
 
 # FSharp
-## Error: This code is not sufficiently generic. The type variable 'a when 'a : equality could not be generalized because it would escape its scope
+## Error: This code is not sufficiently generic. The type variable 'a could not be generalized because it would escape its scope.
 
-Error can occur when a generic class depends on a Typ that contains a static member function, and that static function is used in the generic class.
+In rare cases, especially when using generic types with phantom types functions accidentally become 'too' generic.
+In F# 4.1 compiler the following code does not compile.
 
 Example:
 ```#F
-type Model<'a when 'a : equality> =
+type Model<'a> =
     {
         show : bool
     }
-    static member setShow b a = {a with show = b}
+    static member setShow b a = {a with show = b} // setShow<'a0> :: bool -> Model<a0> -> Model<a0> // a0 <> a
 
-type MModel<'a when 'a : equality> (initial : Model<'a>) = 
-    let mutable model = intial
+type MModel<'a> () = 
+    member x.SetShow(value) = model |> Model<'a>.setShow value // what is the return type? what happened to a0?
+```
 
-    member x.SetShow(value) = model <- model |> Model<'a>.setShow value
-```
-Solution:
-```F#
-    static member inline setShow b a = {a with show = b}
-```
-The problem seems to be that in the case of the non-inlined static version, the function is considered in a global scope, and hence cannot be resolved in the scope of the class MModel. Through inlining the static function, it can be resolved locally.
+Solution: do the necessary annotations in order to find too generic definitions
