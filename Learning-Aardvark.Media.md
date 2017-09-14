@@ -17,6 +17,8 @@ For programming web-based GUI elements within the Aardvark platform, it is impor
 
 [ELM Architecture](https://guide.elm-lang.org/architecture/)
 
+![ELM Architecture](https://image.ibb.co/jvYbzQ/architecture_ELM.png)
+
 # 'Model-Update-View': Apps in Aardvark.Media
 
 The following example shall lead us to all relevant topics to build powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a declarative and functional way. We will render a couple of 3D objects and transform them with controls we write from scratch. This example demonstrates how the Model-Update-View paradigma works for generating web and 3D views and how to build powerful apps by composition. In the later chapters we we will demonstrate how our mod system and adaptive data structures handle change and are essential to tame complexity in larger apps.
@@ -117,6 +119,8 @@ let update (m : VectorModel) (a : Action) =
         | UpdateY a -> { m with y = NumericControl.update m.y a }
         | UpdateZ a -> { m with z = NumericControl.update m.z a }
 ```
+We call update of the numeric control and hand it the relevant part of our composed model, e.g. the X coordinate. The match on UpdateX unpacks the composed action a and we can directly pass a NumericControl.Action to update. Update return a new NumericModel which we then use to update the VectorModel.
+
 Such pure composition apps are quite frequent, for instance when making a property control consisting of numeric, bool, and string values, or when making a sidebar app consisting of multiple property apps. But often apps also add their own Actions, in this case we could add Normalize or Reset to our VectorControl.
 ```fsharp
 type Action = 
@@ -157,10 +161,58 @@ This is our updated view function view', which uses an html table to align thing
 
 ![improved numeric control](https://image.ibb.co/gXKwG5/Step1_impr.png)
 
+Our VectorControl's view function should now call the individual NumericControl view functions and put them in a nice table layout.
 
-## Scaling 3D Objects
+```fsharp
+let view (m : MVectorModel) =
+    require Html.semui (             
+        div[][
+            table [] [
+                tr[][
+                    td[][a [clazz "ui label circular Big"][text "X:"]]
+                    td[][NumericControl.view' m.x |> UI.map UpdateX]
+                ]
+                tr[][
+                    td[][a [clazz "ui label circular Big"][text "Y:"]]
+                    td[][NumericControl.view' m.y |> UI.map UpdateY]
+                ]
+                tr[][
+                    td[][a [clazz "ui label circular Big"][text "Z:"]]
+                    td[][NumericControl.view' m.z |> UI.map UpdateZ]
+                ]              
+                tr[][
+                    td[attribute "colspan" "2"][
+                        div[clazz "ui buttons small"][
+                            button [clazz "ui button"; onClick (fun _ -> Normalize)] [text "Norm"]
+                            button [clazz "ui button"; onClick (fun _ -> Reset)] [text "Reset"]
+                        ]
+                    ]
+                ]
+            ]               
+        ]
+    )
+```
+Everything looks quite familiar, except for UI.map. The view function of the VectorControl is supposed to return DomNode<Action>, while NumericControl.view' returns a DomNode<NumericControl.Action> resulting in a type mismatch. UI.map resolves this problem by lifting the action type of the subapp to the action type of the composing app by simply mapping it to the respective composing action.
+    
+![VectorControl](http://image.ibb.co/c3MFR5/vectorcontrol.png)
+
+The deep nesting of domnodes results from the quite cumbersome way to specify tables in html. Further, the vector control is probably not the most elegant control you have ever seen. However, we will stick to the this level of verbosity for explanatory reasons. Using the UI primitives of Aardvark.Media results in something more like this:
+
+```fsharp
+Html.SemUi.accordion "Scale" "Expand" true [
+    div [] [Vector3d.view model.scale |> UI.map V3dMessage]
+]
+```
+
+![nice vector control](https://i.imgur.com/kb9yfB2.png)
+
+In this chapter we covered how the meaning of model-update-view and how apps look in Aardvark.Media. We built a small app from scratch and compose a more powerful app from that. We further illustrated how to use domnodes which ultimately emit html and javascript code for our GUI.
 
 # The Mod System
+
+![incremental elm loop](https://image.ibb.co/hKOem5/Incremental.png)
+
+![incremental elm loop with code](https://image.ibb.co/fr5yeQ/Incremental2.png)
 
 * mods
 * adaptive
@@ -168,6 +220,8 @@ This is our updated view function view', which uses an html table to align thing
 * MModels for 3D view
 * MModels for GUI views (AttributeMaps)
 * adaptive pendants of datastructures (alist, aset, amap, ...)
+
+## Scaling 3D Objects
 
 # Setting up Aardvark
 
