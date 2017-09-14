@@ -15,7 +15,7 @@ e.g move `<package id="xyz" version="1.0.0" targetFramework="net45" />` from the
 
 # FSharp
 
-## Ag.initialize fails to load f# 
+## Ag.initialize (or something else) fails to load FSharp.Core dll
 
 ``FileLoadException: Could not load file or assembly 'FSharp.Core, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)``
 
