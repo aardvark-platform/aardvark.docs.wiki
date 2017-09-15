@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!--
+      The Attribute Grammar SceneGraph
+ parameters will be replaced with the
+      document title extracted from the <h1> element or
+      file name, if there is no <h1> heading
+    -->
+    <title>Purely functional scene graphs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="http://code.jquery.com/jquery-1.8.0.js"></script>
+    <script src="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link href="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/css/bootstrap-combined.min.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="content/style.css" />
+    <script src="content/tips.js" type="text/javascript"></script>
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+</head>
+<body>
+    <div class="container">
+        <div class="row" style="margin-top:30px">
+            <div class="span1"></div>
+            <div class="span10" id="main">
+                <h1>Attribute Grammar SceneGraph</h1>
+<p>Attribute Grammars represent a formal way of defining attributes on recursive data structures (such as lists, trees, etc.).</p>
+<h2>Problem</h2>
+<p>Suppose you need to compute the sum of all values in a tree like:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">type</span> <span onmouseout="hideTip(event, 'fs1', 1)" onmouseover="showTip(event, 'fs1', 1)" class="t">ITree</span> <span class="o">=</span> <span class="k">interface</span> <span class="k">end</span>
+
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs2', 2)" onmouseover="showTip(event, 'fs2', 2)" class="t">Node</span>(<span onmouseout="hideTip(event, 'fs3', 3)" onmouseover="showTip(event, 'fs3', 3)" class="i">l</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 4)" onmouseover="showTip(event, 'fs1', 4)" class="t">ITree</span>, <span onmouseout="hideTip(event, 'fs4', 5)" onmouseover="showTip(event, 'fs4', 5)" class="i">value</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 6)" onmouseover="showTip(event, 'fs5', 6)" class="t">int</span>, <span onmouseout="hideTip(event, 'fs6', 7)" onmouseover="showTip(event, 'fs6', 7)" class="i">r</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 8)" onmouseover="showTip(event, 'fs1', 8)" class="t">ITree</span>) <span class="o">=</span>
+    <span class="k">interface</span> <span onmouseout="hideTip(event, 'fs1', 9)" onmouseover="showTip(event, 'fs1', 9)" class="t">ITree</span>
+    <span class="k">member</span> <span onmouseout="hideTip(event, 'fs7', 10)" onmouseover="showTip(event, 'fs7', 10)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs8', 11)" onmouseover="showTip(event, 'fs8', 11)" class="i">Left</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs3', 12)" onmouseover="showTip(event, 'fs3', 12)" class="i">l</span>
+    <span class="k">member</span> <span onmouseout="hideTip(event, 'fs7', 13)" onmouseover="showTip(event, 'fs7', 13)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs9', 14)" onmouseover="showTip(event, 'fs9', 14)" class="i">Right</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs6', 15)" onmouseover="showTip(event, 'fs6', 15)" class="i">r</span>
+    <span class="k">member</span> <span onmouseout="hideTip(event, 'fs7', 16)" onmouseover="showTip(event, 'fs7', 16)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs10', 17)" onmouseover="showTip(event, 'fs10', 17)" class="i">Value</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs4', 18)" onmouseover="showTip(event, 'fs4', 18)" class="i">value</span>
+
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs11', 19)" onmouseover="showTip(event, 'fs11', 19)" class="t">Leaf</span>(<span onmouseout="hideTip(event, 'fs4', 20)" onmouseover="showTip(event, 'fs4', 20)" class="i">value</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 21)" onmouseover="showTip(event, 'fs5', 21)" class="t">int</span>) <span class="o">=</span>
+    <span class="k">interface</span> <span onmouseout="hideTip(event, 'fs1', 22)" onmouseover="showTip(event, 'fs1', 22)" class="t">ITree</span>
+    <span class="k">member</span> <span onmouseout="hideTip(event, 'fs12', 23)" onmouseover="showTip(event, 'fs12', 23)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs13', 24)" onmouseover="showTip(event, 'fs13', 24)" class="i">Value</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs4', 25)" onmouseover="showTip(event, 'fs4', 25)" class="i">value</span>
+</code></pre></td>
+</tr>
+</table>
+<p>The standard OOP approach here is to extend the interface adding a method sum which needs to be implemented
+by all types.</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">type</span> <span onmouseout="hideTip(event, 'fs1', 26)" onmouseover="showTip(event, 'fs1', 26)" class="i">ITree</span> <span class="o">=</span>
+	<span class="k">abstract</span> <span class="k">member</span> <span class="i">Sum</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs14', 27)" onmouseover="showTip(event, 'fs14', 27)" class="i">unit</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs5', 28)" onmouseover="showTip(event, 'fs5', 28)" class="i">int</span>
+	
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs2', 29)" onmouseover="showTip(event, 'fs2', 29)" class="i">Node</span>(<span class="i">l</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 30)" onmouseover="showTip(event, 'fs1', 30)" class="i">ITree</span>, <span onmouseout="hideTip(event, 'fs4', 31)" onmouseover="showTip(event, 'fs4', 31)" class="i">value</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 32)" onmouseover="showTip(event, 'fs5', 32)" class="i">int</span>, <span class="i">r</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 33)" onmouseover="showTip(event, 'fs1', 33)" class="i">ITree</span>) <span class="o">=</span>
+    <span class="k">interface</span> <span onmouseout="hideTip(event, 'fs1', 34)" onmouseover="showTip(event, 'fs1', 34)" class="i">ITree</span> <span class="k">with</span>
+		<span class="k">member</span> <span onmouseout="hideTip(event, 'fs12', 35)" onmouseover="showTip(event, 'fs12', 35)" class="i">x</span><span class="o">.</span><span class="i">Sum</span>() <span class="o">=</span> <span class="i">l</span><span class="o">.</span><span class="i">Sum</span>() <span class="o">+</span> <span onmouseout="hideTip(event, 'fs4', 36)" onmouseover="showTip(event, 'fs4', 36)" class="i">value</span> <span class="o">+</span> <span class="i">r</span><span class="o">.</span><span class="i">Sum</span>()
+		<span class="c">//...</span>
+
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs11', 37)" onmouseover="showTip(event, 'fs11', 37)" class="i">Leaf</span>(<span onmouseout="hideTip(event, 'fs4', 38)" onmouseover="showTip(event, 'fs4', 38)" class="i">value</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 39)" onmouseover="showTip(event, 'fs5', 39)" class="i">int</span>) <span class="o">=</span>
+    <span class="k">interface</span> <span onmouseout="hideTip(event, 'fs1', 40)" onmouseover="showTip(event, 'fs1', 40)" class="i">ITree</span> <span class="k">with</span>
+		<span class="k">member</span> <span onmouseout="hideTip(event, 'fs12', 41)" onmouseover="showTip(event, 'fs12', 41)" class="i">x</span><span class="o">.</span><span class="i">Sum</span>() <span class="o">=</span> <span onmouseout="hideTip(event, 'fs4', 42)" onmouseover="showTip(event, 'fs4', 42)" class="i">value</span>
+		<span class="c">//...</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Whenever a new functionality is needed the interface and all implementations need to be
+changed appropriately.</p>
+<p><strong>Therefore the OOP approach is not extensible in terms of functionality.</strong></p>
+<p>The functional approach would be to define a function sum which performs the type-dispatch directly (in contrast to inheritance).</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+<span class="l">7: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span class="k">rec</span> <span onmouseout="hideTip(event, 'fs15', 43)" onmouseover="showTip(event, 'fs15', 43)" class="f">sum</span> (<span onmouseout="hideTip(event, 'fs16', 44)" onmouseover="showTip(event, 'fs16', 44)" class="i">t</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 45)" onmouseover="showTip(event, 'fs1', 45)" class="t">ITree</span>) <span class="o">=</span>
+    <span class="k">match</span> <span onmouseout="hideTip(event, 'fs16', 46)" onmouseover="showTip(event, 'fs16', 46)" class="i">t</span> <span class="k">with</span>
+        | <span class="o">:?</span> <span onmouseout="hideTip(event, 'fs2', 47)" onmouseover="showTip(event, 'fs2', 47)" class="t">Node</span> <span class="k">as</span> <span onmouseout="hideTip(event, 'fs17', 48)" onmouseover="showTip(event, 'fs17', 48)" class="i">n</span> <span class="k">-&gt;</span> 
+            <span onmouseout="hideTip(event, 'fs15', 49)" onmouseover="showTip(event, 'fs15', 49)" class="f">sum</span> <span onmouseout="hideTip(event, 'fs17', 50)" onmouseover="showTip(event, 'fs17', 50)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs18', 51)" onmouseover="showTip(event, 'fs18', 51)" class="i">Left</span> <span class="o">+</span> <span onmouseout="hideTip(event, 'fs17', 52)" onmouseover="showTip(event, 'fs17', 52)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs19', 53)" onmouseover="showTip(event, 'fs19', 53)" class="i">Value</span> <span class="o">+</span> <span onmouseout="hideTip(event, 'fs17', 54)" onmouseover="showTip(event, 'fs17', 54)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs20', 55)" onmouseover="showTip(event, 'fs20', 55)" class="i">Right</span>
+        | <span class="o">:?</span> <span onmouseout="hideTip(event, 'fs11', 56)" onmouseover="showTip(event, 'fs11', 56)" class="t">Leaf</span> <span class="k">as</span> <span onmouseout="hideTip(event, 'fs21', 57)" onmouseover="showTip(event, 'fs21', 57)" class="i">n</span> <span class="k">-&gt;</span>
+            <span onmouseout="hideTip(event, 'fs21', 58)" onmouseover="showTip(event, 'fs21', 58)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs22', 59)" onmouseover="showTip(event, 'fs22', 59)" class="i">Value</span>
+		<span class="c">// needs to be extended for additional types</span>
+</code></pre></td>
+</tr>
+</table>
+<p>As the example illustrates every functionality must include a list of all valid types.
+Whenever a new type is added all existing functions need to be changed (including a case for the new type).</p>
+<p><strong>Therefore the functional approach is not extensible in terms of types.</strong></p>
+<p>This is commonly known as the <em>Expression Problem</em></p>
+<h2>Attribute grammars to the rescue</h2>
+<p>Let's look at the OOP implementation again and elaborate its underlying problem. Suppose you want to add a function computing the
+number of values in the tree (a simple count) and the list-types are defined in some place you don't have access to (maybe a 3rd-party library). <br />
+The fundamental problem is that you would actually need to <strong>extend</strong> the interface and all concrete types with a new method.</p>
+<p>This requirement sounds a lot like extension-methods but in fact it's a much harder problem since the
+functions cannot be resolved at compile-time but instead should follow typical overloading/inheritance rules.</p>
+<p>Our attribute grammar basically allows you to define something like extension-methods and provides dynamic
+dispatch on these. Here's a little example defining an attribute <strong>Count</strong></p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// all attribute functions must be placed in a </span>
+<span class="c">// semantic type so they can be found efficiently.</span>
+[&lt;<span class="i">Semantic</span>&gt;]
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs23', 60)" onmouseover="showTip(event, 'fs23', 60)" class="t">Sem</span>() <span class="o">=</span>
+	<span class="c">// Note that the definition looks nearly identical</span>
+	<span class="c">// to the member in the OOP example</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs24', 61)" onmouseover="showTip(event, 'fs24', 61)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs25', 62)" onmouseover="showTip(event, 'fs25', 62)" class="f">Count</span>(<span onmouseout="hideTip(event, 'fs17', 63)" onmouseover="showTip(event, 'fs17', 63)" class="i">n</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs2', 64)" onmouseover="showTip(event, 'fs2', 64)" class="t">Node</span>) <span class="o">=</span>
+		<span onmouseout="hideTip(event, 'fs17', 65)" onmouseover="showTip(event, 'fs17', 65)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs18', 66)" onmouseover="showTip(event, 'fs18', 66)" class="i">Left</span><span class="o">?</span><span class="i">Count</span>() <span class="o">+</span> <span class="n">1</span> <span class="o">+</span> <span onmouseout="hideTip(event, 'fs17', 67)" onmouseover="showTip(event, 'fs17', 67)" class="i">n</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs20', 68)" onmouseover="showTip(event, 'fs20', 68)" class="i">Right</span><span class="o">?</span><span class="i">Count</span>() 
+
+	<span class="k">member</span> <span class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs26', 69)" onmouseover="showTip(event, 'fs26', 69)" class="f">Count</span>(<span class="i">l</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs11', 70)" onmouseover="showTip(event, 'fs11', 70)" class="t">Leaf</span>) <span class="o">=</span>
+		<span class="n">1</span>
+
+	<span class="c">// semantic functions can also be implemented </span>
+	<span class="c">// for interfaces/base-classes. The Ag-system always </span>
+	<span class="c">// looks for the most specific overload given a concrete type.</span>
+	<span class="c">// Therefore this function represents a default implementation.</span>
+	<span class="k">member</span> <span class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs27', 71)" onmouseover="showTip(event, 'fs27', 71)" class="f">Count</span>(<span class="i">t</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 72)" onmouseover="showTip(event, 'fs1', 72)" class="t">ITree</span>) <span class="o">=</span>
+		<span class="n">0</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Attributes can be queried using the <strong>?</strong> operator in F#</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs28', 73)" onmouseover="showTip(event, 'fs28', 73)" class="f">getCount</span> (<span onmouseout="hideTip(event, 'fs16', 74)" onmouseover="showTip(event, 'fs16', 74)" class="i">t</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs1', 75)" onmouseover="showTip(event, 'fs1', 75)" class="t">ITree</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 76)" onmouseover="showTip(event, 'fs5', 76)" class="t">int</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs16', 77)" onmouseover="showTip(event, 'fs16', 77)" class="i">t</span><span class="o">?</span><span class="i">Count</span>()
+</code></pre></td>
+</tr>
+</table>
+<p>There are two fundamental things to note here:</p>
+<ul>
+<li>The system cannot statically infer the attribute's type and we must therefore annotate it.</li>
+<li>Attribute lookups work on all types (to be specific they work on <em>Object</em>) and the system cannot guarantee that the lookup will succeed.</li>
+</ul>
+<p>We decided to accept these caveats as they are necessary for the attribute grammar to be that extensible.</p>
+<p>A common workaround (e.g. used by the SceneGraph implementation) is to add extension-methods for types which are known to define a specific attribute like</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+<span class="l">7: </span>
+<span class="l">8: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// The attribute Count is defined for all ITrees</span>
+<span class="c">// and its type is int</span>
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs1', 78)" onmouseover="showTip(event, 'fs1', 78)" class="t">ITree</span> <span class="k">with</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs29', 79)" onmouseover="showTip(event, 'fs29', 79)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs30', 80)" onmouseover="showTip(event, 'fs30', 80)" class="f">Count</span>() <span class="o">:</span> <span onmouseout="hideTip(event, 'fs5', 81)" onmouseover="showTip(event, 'fs5', 81)" class="t">int</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs29', 82)" onmouseover="showTip(event, 'fs29', 82)" class="i">x</span><span class="o">?</span><span class="i">Count</span>()
+
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs31', 83)" onmouseover="showTip(event, 'fs31', 83)" class="f">test</span>() <span class="o">=</span>
+	<span class="k">let</span> <span onmouseout="hideTip(event, 'fs32', 84)" onmouseover="showTip(event, 'fs32', 84)" class="i">myTree</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs2', 85)" onmouseover="showTip(event, 'fs2', 85)" class="t">Node</span>(<span onmouseout="hideTip(event, 'fs11', 86)" onmouseover="showTip(event, 'fs11', 86)" class="t">Leaf</span>(<span class="n">1</span>), <span class="n">2</span>, <span onmouseout="hideTip(event, 'fs11', 87)" onmouseover="showTip(event, 'fs11', 87)" class="t">Leaf</span>(<span class="n">3</span>))
+	<span class="k">let</span> <span onmouseout="hideTip(event, 'fs33', 88)" onmouseover="showTip(event, 'fs33', 88)" class="i">cnt</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs32', 89)" onmouseover="showTip(event, 'fs32', 89)" class="i">myTree</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs34', 90)" onmouseover="showTip(event, 'fs34', 90)" class="f">Count</span>()
+</code></pre></td>
+</tr>
+</table>
+<h2>States and Extensibility</h2>
+<p>Since we now know how we can compute the Sum, Length, etc. for datastructures we will extend the system to SceneGraphs.
+A thing we haven't talked about yet is state.</p>
+<p>Typically state is modelled explicitly</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">type</span> <span onmouseout="hideTip(event, 'fs35', 91)" onmouseover="showTip(event, 'fs35', 91)" class="t">TraversalState</span> <span class="o">=</span> { <span class="i">shader</span> <span class="o">:</span> <span class="i">Shader</span>; <span class="i">trafo</span> <span class="o">:</span> <span class="i">Trafo3d</span>; <span class="o">..</span><span class="o">.</span> }
+</code></pre></td>
+</tr>
+</table>
+<p>and all functions on the SceneGraph take this TraversalState as an argument. Since it is not possible to list all kinds of
+states here the state is typically implemented using HashTables and names (like in Aardvark 2010).
+Furthermore one has to define how states propagate through the tree (e.g. trafos are changed by TrafoApplicators and are multiplied, etc.)</p>
+<p>Attribute Grammars however are capable of expressing these things in a very clean way using so called <strong>inherited attributes</strong>.
+All attributes defined so far are called <strong>synthesized attributes</strong>.</p>
+<p>So let's define a simple inherited attribute and define its semantics</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp">[&lt;<span class="i">Semanic</span>&gt;]
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs36', 92)" onmouseover="showTip(event, 'fs36', 92)" class="t">TrafoSem</span>() <span class="o">=</span>
+	<span class="c">// the ag defines an artificial root-node which</span>
+	<span class="c">// is virtually placed on top of all things.</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 93)" onmouseover="showTip(event, 'fs37', 93)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs38', 94)" onmouseover="showTip(event, 'fs38', 94)" class="f">ModelTrafo</span>(<span onmouseout="hideTip(event, 'fs39', 95)" onmouseover="showTip(event, 'fs39', 95)" class="i">r</span> <span class="o">:</span> <span class="i">Root</span>) <span class="o">=</span>
+		<span class="c">// for all children of Root the ModelTrafo shall be identity</span>
+		<span onmouseout="hideTip(event, 'fs39', 96)" onmouseover="showTip(event, 'fs39', 96)" class="i">r</span><span class="o">.</span><span class="i">Child</span><span class="o">?</span><span class="i">ModelTrafo</span> <span class="o">&lt;-</span> <span class="i">Trafo3d</span><span class="o">.</span><span class="i">Identity</span>
+
+	<span class="c">// TrafoApplicators change the trafo accordingly</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 97)" onmouseover="showTip(event, 'fs37', 97)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs40', 98)" onmouseover="showTip(event, 'fs40', 98)" class="f">ModelTrafo</span>(<span onmouseout="hideTip(event, 'fs41', 99)" onmouseover="showTip(event, 'fs41', 99)" class="i">t</span> <span class="o">:</span> <span class="i">TrafoApplicator</span>) <span class="o">=</span>
+		<span class="c">// note the missing &quot;()&quot; in the query here which</span>
+		<span class="c">// denotes that the attribute is inherited</span>
+		<span class="i">r</span><span class="o">.</span><span class="i">Child</span><span class="o">?</span><span class="i">ModelTrafo</span> <span class="o">&lt;-</span> <span onmouseout="hideTip(event, 'fs41', 100)" onmouseover="showTip(event, 'fs41', 100)" class="i">t</span><span class="o">.</span><span class="i">Trafo</span> <span class="o">*</span> <span onmouseout="hideTip(event, 'fs41', 101)" onmouseover="showTip(event, 'fs41', 101)" class="i">t</span><span class="o">?</span><span class="i">ModelTrafo</span>
+
+	<span class="c">// a simple synthesized attribute using the inherited one.</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 102)" onmouseover="showTip(event, 'fs37', 102)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs42', 103)" onmouseover="showTip(event, 'fs42', 103)" class="f">BoundingBox</span>(<span onmouseout="hideTip(event, 'fs43', 104)" onmouseover="showTip(event, 'fs43', 104)" class="i">l</span> <span class="o">:</span> <span class="i">GeometryLeaf</span>) <span class="o">=</span>
+		<span class="k">let</span> <span onmouseout="hideTip(event, 'fs44', 105)" onmouseover="showTip(event, 'fs44', 105)" class="i">trafo</span> <span class="o">:</span> <span class="i">Trafo3d</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 106)" onmouseover="showTip(event, 'fs43', 106)" class="i">l</span><span class="o">?</span><span class="i">ModelTrafo</span>
+		<span onmouseout="hideTip(event, 'fs43', 107)" onmouseover="showTip(event, 'fs43', 107)" class="i">l</span><span class="o">.</span><span class="i">Box</span><span class="o">.</span><span class="i">Transformed</span>(<span onmouseout="hideTip(event, 'fs44', 108)" onmouseover="showTip(event, 'fs44', 108)" class="i">trafo</span>)
+</code></pre></td>
+</tr>
+</table>
+<p>Note that inherited attriubtes are only valid "inside" the tree which means that the (mostly) do not have a meaning outside the attriubte system.
+(e.g. outside the system a shader-attribute does not have a proper value). <br />
+This leads to the conclusion that only synthesized attributes can be "pulled out" of a datastructure but they may internally use inherited attributes for managing state.</p>
+<p>A thing to note is that inherited attriubtes are automatically <em>passed through</em> nodes which are not associated with any rule for the attribute.</p>
+<h2>SceneGraph</h2>
+<p>In the following I'll give a short overview of the SceneGraph (as defined in <a href="http://burrow.ra1.vrvis.lan/vrvis/aardvark-rendering/tree/master">Aardvark.Rendering</a>).</p>
+<h3>Concept</h3>
+<p>The SceneGraph (Sg) is mainly designed to produce <strong>RenderJobs</strong> which represent draw-calls with all needed arguments. <br />
+Since the Sg might be dynamic this set of RenderJobs may change as the Sg is modified. <br />
+Therefore the Sg uses incremental datastructures (see <a href="????">????</a>) for its own structure and all attributes.</p>
+<p>All Sg nodes implement the interface <strong>ISg</strong> which just serves as marker for all of the attribute-extensions, etc. <br />
+Another important class defined is <strong>AbstractApplicator</strong> which defines a constructor taking a single child-graph.
+This type is very useful when extending the Sg since all synthesized attributes are (by default) passed through it.</p>
+<h3>Nodes</h3>
+<p>Here's a list of all types currently defined in the Sg with their primary contstructors indicating their respective intent</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+<span class="l">30: </span>
+<span class="l">31: </span>
+<span class="l">32: </span>
+<span class="l">33: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// the only leaf-node in the Sg</span>
+<span class="k">type</span> <span class="i">RenderNode</span>(<span class="i">call</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">DrawCallInfo</span><span class="o">&gt;</span>)
+
+<span class="c">// Vertex-/InstanceAttriubtes and VertexIndices</span>
+<span class="k">type</span> <span class="i">VertexAttributeApplicator</span>(<span class="i">values</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs45', 109)" onmouseover="showTip(event, 'fs45', 109)" class="i">Map</span><span class="o">&lt;</span><span class="i">Symbol</span>, <span class="i">BufferView</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">VertexIndexApplicator</span>(<span class="i">value</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs46', 110)" onmouseover="showTip(event, 'fs46', 110)" class="i">Array</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">InstanceAttributeApplicator</span>(<span class="i">values</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs45', 111)" onmouseover="showTip(event, 'fs45', 111)" class="i">Map</span><span class="o">&lt;</span><span class="i">Symbol</span>, <span class="i">BufferView</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+
+
+<span class="c">// Uniforms/Surfaces/Trafos</span>
+<span class="k">type</span> <span class="i">UniformApplicator</span>(<span class="i">uniformHolder</span> <span class="o">:</span> <span class="i">IUniformProvider</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">SurfaceApplicator</span>(<span class="i">surface</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISurface</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">TextureApplicator</span>(<span class="i">semantic</span> <span class="o">:</span> <span class="i">Symbol</span>, <span class="i">texture</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ITexture</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">TrafoApplicator</span>(<span onmouseout="hideTip(event, 'fs44', 112)" onmouseover="showTip(event, 'fs44', 112)" class="i">trafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">ViewTrafoApplicator</span>(<span onmouseout="hideTip(event, 'fs44', 113)" onmouseover="showTip(event, 'fs44', 113)" class="i">trafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">ProjectionTrafoApplicator</span>(<span onmouseout="hideTip(event, 'fs44', 114)" onmouseover="showTip(event, 'fs44', 114)" class="i">trafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+
+<span class="c">// Render Modes</span>
+<span class="k">type</span> <span class="i">DepthTestModeApplicator</span>(<span class="i">mode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">DepthTestMode</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">CullModeApplicator</span>(<span class="i">mode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">CullMode</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">FillModeApplicator</span>(<span class="i">mode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">FillMode</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">StencilModeApplicator</span>(<span class="i">mode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">StencilMode</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">BlendModeApplicator</span>(<span class="i">mode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">BlendMode</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+
+<span class="c">// Grouping</span>
+<span class="k">type</span> <span class="i">Group</span>(<span class="i">elements</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs47', 115)" onmouseover="showTip(event, 'fs47', 115)" class="i">seq</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span onmouseout="hideTip(event, 'fs48', 116)" onmouseover="showTip(event, 'fs48', 116)" class="i">Set</span>(<span class="i">content</span> <span class="o">:</span> <span class="i">aset</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+
+<span class="c">// Special Nodes</span>
+<span class="k">type</span> <span class="i">AdapterNode</span>(<span class="i">node</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs49', 117)" onmouseover="showTip(event, 'fs49', 117)" class="i">obj</span>)
+<span class="k">type</span> <span class="i">DynamicNode</span>(<span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">OnOffNode</span>(<span class="i">on</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs50', 118)" onmouseover="showTip(event, 'fs50', 118)" class="i">bool</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+<span class="k">type</span> <span class="i">PassApplicator</span>(<span class="i">pass</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs51', 119)" onmouseover="showTip(event, 'fs51', 119)" class="i">uint64</span><span class="o">&gt;</span>, <span class="i">child</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISg</span><span class="o">&gt;</span>)
+</code></pre></td>
+</tr>
+</table>
+<h3>Default Semantics</h3>
+<p>Some synthesized attributes are defined for all Nodes:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">type</span> <span class="i">ISg</span> <span class="k">with</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 120)" onmouseover="showTip(event, 'fs37', 120)" class="i">x</span><span class="o">.</span><span class="i">RenderJobs</span>() <span class="o">:</span> <span class="i">aset</span><span class="o">&lt;</span><span class="i">RenderJob</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 121)" onmouseover="showTip(event, 'fs37', 121)" class="i">x</span><span class="o">.</span><span class="i">GlobalBoundingBox</span>() <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Box3d</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 122)" onmouseover="showTip(event, 'fs37', 122)" class="i">x</span><span class="o">.</span><span class="i">LocalBoundingBox</span>() <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Box3d</span><span class="o">&gt;</span>
+</code></pre></td>
+</tr>
+</table>
+<p>And a lot more inherited attriubtes:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">type</span> <span class="i">ISg</span> <span class="k">with</span>
+	<span class="c">// Trafos</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 123)" onmouseover="showTip(event, 'fs37', 123)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs52', 124)" onmouseover="showTip(event, 'fs52', 124)" class="i">ModelTrafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 125)" onmouseover="showTip(event, 'fs37', 125)" class="i">x</span><span class="o">.</span><span class="i">ViewTrafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 126)" onmouseover="showTip(event, 'fs37', 126)" class="i">x</span><span class="o">.</span><span class="i">ProjTrafo</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">Trafo3d</span><span class="o">&gt;</span>
+	
+	<span class="c">// Uniforms</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 127)" onmouseover="showTip(event, 'fs37', 127)" class="i">x</span><span class="o">.</span><span class="i">Uniforms</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs53', 128)" onmouseover="showTip(event, 'fs53', 128)" class="i">list</span><span class="o">&lt;</span><span class="i">IUniformProvider</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 129)" onmouseover="showTip(event, 'fs37', 129)" class="i">x</span><span class="o">.</span><span class="i">HasDiffuseColorTexture</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs50', 130)" onmouseover="showTip(event, 'fs50', 130)" class="i">bool</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 131)" onmouseover="showTip(event, 'fs37', 131)" class="i">x</span><span class="o">.</span><span class="i">DiffuseColorTexture</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ITexture</span><span class="o">&gt;</span>
+	<span class="c">//...</span>
+
+	<span class="c">// Surface and modes</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 132)" onmouseover="showTip(event, 'fs37', 132)" class="i">x</span><span class="o">.</span><span class="i">Surface</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">ISurface</span><span class="o">&gt;</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 133)" onmouseover="showTip(event, 'fs37', 133)" class="i">x</span><span class="o">.</span><span class="i">FillMode</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="i">FillMode</span><span class="o">&gt;</span>
+	<span class="c">//...</span>
+
+	<span class="c">// Vertex-/InstanceAttriubtes</span>
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 134)" onmouseover="showTip(event, 'fs37', 134)" class="i">x</span><span class="o">.</span><span class="i">VertexAttributes</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs45', 135)" onmouseover="showTip(event, 'fs45', 135)" class="i">Map</span><span class="o">&lt;</span><span class="i">Symbol</span>, <span class="i">BufferView</span><span class="o">&gt;</span> 
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 136)" onmouseover="showTip(event, 'fs37', 136)" class="i">x</span><span class="o">.</span><span class="i">InstanceAttributes</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs45', 137)" onmouseover="showTip(event, 'fs45', 137)" class="i">Map</span><span class="o">&lt;</span><span class="i">Symbol</span>, <span class="i">BufferView</span><span class="o">&gt;</span> 
+	<span class="k">member</span> <span onmouseout="hideTip(event, 'fs37', 138)" onmouseover="showTip(event, 'fs37', 138)" class="i">x</span><span class="o">.</span><span class="i">VertexIndexArray</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs46', 139)" onmouseover="showTip(event, 'fs46', 139)" class="i">Array</span><span class="o">&gt;</span>
+</code></pre></td>
+</tr>
+</table>
+<p>An important thing to note is that the backend searches for uniforms in the following order</p>
+<ul>
+<li>Search the IUniformHolders given in the attribute Uniforms</li>
+<li>Search the set of uniforms defined in the surface itself (if any)</li>
+<li>Search for an Attriubte having the desired name</li>
+</ul>
+<p>Vertex attributes etc. are queried in a similar way.</p>
+<h2>Further Reading</h2>
+<ul>
+<li><a href="https://wiki.haskell.org/The_Monad.Reader/Issue4/Why_Attribute_Grammars_Matter">Why Attriubte Grammars Matter</a></li>
+<li><a href="https://github.com/haraldsteinlechner/research/blob/master/papers/AttributeGrammarsForSceneGraphs.pdf">Harald's Master's Thesis</a></li>
+</ul>
+
+                <div class="tip" id="fs1">type ITree<br /><br />Full name: ag.ITree</div>
+<div class="tip" id="fs2">Multiple items<br />type Node =<br />&#160;&#160;interface ITree<br />&#160;&#160;new : l:ITree * value:int * r:ITree -&gt; Node<br />&#160;&#160;member Left : ITree<br />&#160;&#160;member Right : ITree<br />&#160;&#160;member Value : int<br /><br />Full name: ag.Node<br /><br />--------------------<br />new : l:ITree * value:int * r:ITree -&gt; Node</div>
+<div class="tip" id="fs3">val l : ITree</div>
+<div class="tip" id="fs4">val value : int</div>
+<div class="tip" id="fs5">Multiple items<br />val int : value:&#39;T -&gt; int (requires member op_Explicit)<br /><br />Full name: Microsoft.FSharp.Core.Operators.int<br /><br />--------------------<br />type int = int32<br /><br />Full name: Microsoft.FSharp.Core.int<br /><br />--------------------<br />type int&lt;&#39;Measure&gt; = int<br /><br />Full name: Microsoft.FSharp.Core.int&lt;_&gt;</div>
+<div class="tip" id="fs6">val r : ITree</div>
+<div class="tip" id="fs7">val x : Node</div>
+<div class="tip" id="fs8">member Node.Left : ITree<br /><br />Full name: ag.Node.Left</div>
+<div class="tip" id="fs9">member Node.Right : ITree<br /><br />Full name: ag.Node.Right</div>
+<div class="tip" id="fs10">member Node.Value : int<br /><br />Full name: ag.Node.Value</div>
+<div class="tip" id="fs11">Multiple items<br />type Leaf =<br />&#160;&#160;interface ITree<br />&#160;&#160;new : value:int -&gt; Leaf<br />&#160;&#160;member Value : int<br /><br />Full name: ag.Leaf<br /><br />--------------------<br />new : value:int -&gt; Leaf</div>
+<div class="tip" id="fs12">val x : Leaf</div>
+<div class="tip" id="fs13">member Leaf.Value : int<br /><br />Full name: ag.Leaf.Value</div>
+<div class="tip" id="fs14">type unit = Unit<br /><br />Full name: Microsoft.FSharp.Core.unit</div>
+<div class="tip" id="fs15">val sum : t:ITree -&gt; int<br /><br />Full name: ag.sum</div>
+<div class="tip" id="fs16">val t : ITree</div>
+<div class="tip" id="fs17">val n : Node</div>
+<div class="tip" id="fs18">property Node.Left: ITree</div>
+<div class="tip" id="fs19">property Node.Value: int</div>
+<div class="tip" id="fs20">property Node.Right: ITree</div>
+<div class="tip" id="fs21">val n : Leaf</div>
+<div class="tip" id="fs22">property Leaf.Value: int</div>
+<div class="tip" id="fs23">Multiple items<br />type Sem =<br />&#160;&#160;new : unit -&gt; Sem<br />&#160;&#160;member Count : n:Node -&gt; &#39;a (requires member ( + ))<br />&#160;&#160;member Count : l:Leaf -&gt; &#39;a<br />&#160;&#160;member Count : t:ITree -&gt; &#39;a<br /><br />Full name: ag.Sem<br /><br />--------------------<br />new : unit -&gt; Sem</div>
+<div class="tip" id="fs24">val x : Sem</div>
+<div class="tip" id="fs25">member Sem.Count : n:Node -&gt; &#39;a (requires member ( + ))<br /><br />Full name: ag.Sem.Count</div>
+<div class="tip" id="fs26">member Sem.Count : l:Leaf -&gt; &#39;a<br /><br />Full name: ag.Sem.Count</div>
+<div class="tip" id="fs27">member Sem.Count : t:ITree -&gt; &#39;a<br /><br />Full name: ag.Sem.Count</div>
+<div class="tip" id="fs28">val getCount : t:ITree -&gt; int<br /><br />Full name: ag.getCount</div>
+<div class="tip" id="fs29">val x : ITree</div>
+<div class="tip" id="fs30">member ITree.Count : unit -&gt; int<br /><br />Full name: ag.Count</div>
+<div class="tip" id="fs31">val test : unit -&gt; &#39;a<br /><br />Full name: ag.test</div>
+<div class="tip" id="fs32">val myTree : Node</div>
+<div class="tip" id="fs33">val cnt : int</div>
+<div class="tip" id="fs34">member ITree.Count : unit -&gt; int</div>
+<div class="tip" id="fs35">type TraversalState =<br />&#160;&#160;{}<br /><br />Full name: ag.TraversalState</div>
+<div class="tip" id="fs36">Multiple items<br />type TrafoSem =<br />&#160;&#160;new : unit -&gt; TrafoSem<br />&#160;&#160;member BoundingBox : l:obj -&gt; &#39;a<br />&#160;&#160;member ModelTrafo : r:&#39;b -&gt; obj<br />&#160;&#160;member ModelTrafo : t:obj -&gt; obj<br /><br />Full name: ag.TrafoSem<br /><br />--------------------<br />new : unit -&gt; TrafoSem</div>
+<div class="tip" id="fs37">val x : TrafoSem</div>
+<div class="tip" id="fs38">member TrafoSem.ModelTrafo : r:&#39;b -&gt; obj<br /><br />Full name: ag.TrafoSem.ModelTrafo</div>
+<div class="tip" id="fs39">val r : &#39;b</div>
+<div class="tip" id="fs40">member TrafoSem.ModelTrafo : t:obj -&gt; obj<br /><br />Full name: ag.TrafoSem.ModelTrafo</div>
+<div class="tip" id="fs41">val t : obj</div>
+<div class="tip" id="fs42">member TrafoSem.BoundingBox : l:obj -&gt; &#39;a<br /><br />Full name: ag.TrafoSem.BoundingBox</div>
+<div class="tip" id="fs43">val l : obj</div>
+<div class="tip" id="fs44">val trafo : obj</div>
+<div class="tip" id="fs45">Multiple items<br />module Map<br /><br />from Microsoft.FSharp.Collections<br /><br />--------------------<br />type Map&lt;&#39;Key,&#39;Value (requires comparison)&gt; =<br />&#160;&#160;interface IEnumerable<br />&#160;&#160;interface IComparable<br />&#160;&#160;interface IEnumerable&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface ICollection&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface IDictionary&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member Add : key:&#39;Key * value:&#39;Value -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member ContainsKey : key:&#39;Key -&gt; bool<br />&#160;&#160;override Equals : obj -&gt; bool<br />&#160;&#160;member Remove : key:&#39;Key -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;...<br /><br />Full name: Microsoft.FSharp.Collections.Map&lt;_,_&gt;<br /><br />--------------------<br />new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;</div>
+<div class="tip" id="fs46">module Array<br /><br />from Microsoft.FSharp.Collections</div>
+<div class="tip" id="fs47">Multiple items<br />val seq : sequence:seq&lt;&#39;T&gt; -&gt; seq&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Core.Operators.seq<br /><br />--------------------<br />type seq&lt;&#39;T&gt; = System.Collections.Generic.IEnumerable&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Collections.seq&lt;_&gt;</div>
+<div class="tip" id="fs48">Multiple items<br />module Set<br /><br />from Microsoft.FSharp.Collections<br /><br />--------------------<br />type Set&lt;&#39;T (requires comparison)&gt; =<br />&#160;&#160;interface IComparable<br />&#160;&#160;interface IEnumerable<br />&#160;&#160;interface IEnumerable&lt;&#39;T&gt;<br />&#160;&#160;interface ICollection&lt;&#39;T&gt;<br />&#160;&#160;new : elements:seq&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt;<br />&#160;&#160;member Add : value:&#39;T -&gt; Set&lt;&#39;T&gt;<br />&#160;&#160;member Contains : value:&#39;T -&gt; bool<br />&#160;&#160;override Equals : obj -&gt; bool<br />&#160;&#160;member IsProperSubsetOf : otherSet:Set&lt;&#39;T&gt; -&gt; bool<br />&#160;&#160;member IsProperSupersetOf : otherSet:Set&lt;&#39;T&gt; -&gt; bool<br />&#160;&#160;...<br /><br />Full name: Microsoft.FSharp.Collections.Set&lt;_&gt;<br /><br />--------------------<br />new : elements:seq&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt;</div>
+<div class="tip" id="fs49">type obj = System.Object<br /><br />Full name: Microsoft.FSharp.Core.obj</div>
+<div class="tip" id="fs50">type bool = System.Boolean<br /><br />Full name: Microsoft.FSharp.Core.bool</div>
+<div class="tip" id="fs51">Multiple items<br />val uint64 : value:&#39;T -&gt; uint64 (requires member op_Explicit)<br /><br />Full name: Microsoft.FSharp.Core.Operators.uint64<br /><br />--------------------<br />type uint64 = System.UInt64<br /><br />Full name: Microsoft.FSharp.Core.uint64</div>
+<div class="tip" id="fs52">member TrafoSem.ModelTrafo : r:&#39;b -&gt; obj<br />member TrafoSem.ModelTrafo : t:obj -&gt; obj</div>
+<div class="tip" id="fs53">type &#39;T list = List&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Collections.list&lt;_&gt;</div>
+
+            </div>
+            <div class="span1"></div>
+        </div>
+    </div>
+</body>
+</html>

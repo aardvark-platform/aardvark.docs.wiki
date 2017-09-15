@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!--
+      The Abstract
+ parameters will be replaced with the
+      document title extracted from the <h1> element or
+      file name, if there is no <h1> heading
+    -->
+    <title>Purely functional scene graphs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="http://code.jquery.com/jquery-1.8.0.js"></script>
+    <script src="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link href="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/css/bootstrap-combined.min.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="content/style.css" />
+    <script src="content/tips.js" type="text/javascript"></script>
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+</head>
+<body>
+    <div class="container">
+        <div class="row" style="margin-top:30px">
+            <div class="span1"></div>
+            <div class="span10" id="main">
+                <h1>Abstract</h1>
+<p>Immutable often seems like a golden bullet in terms of complexity and programmability.
+Since purely functional programming computes a fresh computer after each operation,
+mixing mutablity and immutablity seems a nice idea (to get efficiency as well).
+This article demonstrates the tension between mutable and immutable design and explores
+the design space in the context of an editing application.</p>
+<h1>Use case</h1>
+<p>Implement procedures for changing domain data and display the domain data.
+Crucially the examples require 2 levels of change in order to validate the solutions
+in terms of functionality and extensibility.
+An example is:</p>
+<ul>
+<li>There is a set of point clouds</li>
+<li>Point clouds can be added to the scene</li>
+<li>Point clouds can be modified (e.g. union with another cloud)</li>
+<li>The set of point clouds needs to be rendered.</li>
+</ul>
+<p>Our analogous toy example uses sets of <code>char</code> instead of point cloud data strctures.</p>
+<h1>Methodology</h1>
+<p>We start by modelling our domain and present a mutable implementation (just for reference).
+Given this we derive a purely functional implementation.
+After this we 'enrich' the functional implementation with a single mutable operation and
+analyze its effects.
+At the end we demonstrate how to the problem can be solved by using 'adaptive functional programming'.</p>
+<h1>Implementations</h1>
+<h2>The imperative way is the right way</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">Imperative</span> <span class="o">=</span> 
+
+    <span class="k">open</span> <span onmouseout="hideTip(event, 'fs1', 36)" onmouseover="showTip(event, 'fs1', 36)" class="i">System</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs18', 37)" onmouseover="showTip(event, 'fs18', 37)" class="i">Linq</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs19', 38)" onmouseover="showTip(event, 'fs19', 38)" class="t">PointSet</span>() <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs20', 39)" onmouseover="showTip(event, 'fs20', 39)" class="i">content</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs21', 40)" onmouseover="showTip(event, 'fs21', 40)" class="t">List</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 41)" onmouseover="showTip(event, 'fs22', 41)" class="t">char</span><span class="o">&gt;</span>()
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs23', 42)" onmouseover="showTip(event, 'fs23', 42)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs24', 43)" onmouseover="showTip(event, 'fs24', 43)" class="f">AddPoint</span>(<span onmouseout="hideTip(event, 'fs25', 44)" onmouseover="showTip(event, 'fs25', 44)" class="i">c</span>) <span class="o">=</span> <span onmouseout="hideTip(event, 'fs20', 45)" onmouseover="showTip(event, 'fs20', 45)" class="i">content</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs26', 46)" onmouseover="showTip(event, 'fs26', 46)" class="f">Add</span> <span onmouseout="hideTip(event, 'fs25', 47)" onmouseover="showTip(event, 'fs25', 47)" class="i">c</span>
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs23', 48)" onmouseover="showTip(event, 'fs23', 48)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs27', 49)" onmouseover="showTip(event, 'fs27', 49)" class="f">RemovePoint</span>(<span onmouseout="hideTip(event, 'fs25', 50)" onmouseover="showTip(event, 'fs25', 50)" class="i">c</span>) <span class="o">=</span> <span onmouseout="hideTip(event, 'fs20', 51)" onmouseover="showTip(event, 'fs20', 51)" class="i">content</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs28', 52)" onmouseover="showTip(event, 'fs28', 52)" class="f">Remove</span> <span onmouseout="hideTip(event, 'fs25', 53)" onmouseover="showTip(event, 'fs25', 53)" class="i">c</span>
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs23', 54)" onmouseover="showTip(event, 'fs23', 54)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs29', 55)" onmouseover="showTip(event, 'fs29', 55)" class="f">Render</span>() <span class="o">=</span>
+            [ <span class="k">for</span> <span onmouseout="hideTip(event, 'fs25', 56)" onmouseover="showTip(event, 'fs25', 56)" class="i">c</span> <span class="k">in</span> <span onmouseout="hideTip(event, 'fs20', 57)" onmouseover="showTip(event, 'fs20', 57)" class="i">content</span> <span class="k">do</span> <span class="k">yield</span> <span onmouseout="hideTip(event, 'fs25', 58)" onmouseover="showTip(event, 'fs25', 58)" class="i">c</span> ]
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs30', 59)" onmouseover="showTip(event, 'fs30', 59)" class="t">PointSets</span>() <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs31', 60)" onmouseover="showTip(event, 'fs31', 60)" class="i">content</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs21', 61)" onmouseover="showTip(event, 'fs21', 61)" class="t">List</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs19', 62)" onmouseover="showTip(event, 'fs19', 62)" class="t">PointSet</span><span class="o">&gt;</span>()
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs32', 63)" onmouseover="showTip(event, 'fs32', 63)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs33', 64)" onmouseover="showTip(event, 'fs33', 64)" class="f">AddPointSet</span>(<span onmouseout="hideTip(event, 'fs34', 65)" onmouseover="showTip(event, 'fs34', 65)" class="i">ps</span>) <span class="o">=</span> <span onmouseout="hideTip(event, 'fs31', 66)" onmouseover="showTip(event, 'fs31', 66)" class="i">content</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs35', 67)" onmouseover="showTip(event, 'fs35', 67)" class="f">Add</span> <span onmouseout="hideTip(event, 'fs34', 68)" onmouseover="showTip(event, 'fs34', 68)" class="i">ps</span>
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs32', 69)" onmouseover="showTip(event, 'fs32', 69)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs36', 70)" onmouseover="showTip(event, 'fs36', 70)" class="f">RemovePointSet</span>(<span onmouseout="hideTip(event, 'fs34', 71)" onmouseover="showTip(event, 'fs34', 71)" class="i">ps</span>) <span class="o">=</span> <span onmouseout="hideTip(event, 'fs31', 72)" onmouseover="showTip(event, 'fs31', 72)" class="i">content</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs37', 73)" onmouseover="showTip(event, 'fs37', 73)" class="f">Remove</span> <span onmouseout="hideTip(event, 'fs34', 74)" onmouseover="showTip(event, 'fs34', 74)" class="i">ps</span>
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs32', 75)" onmouseover="showTip(event, 'fs32', 75)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs38', 76)" onmouseover="showTip(event, 'fs38', 76)" class="i">PointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs31', 77)" onmouseover="showTip(event, 'fs31', 77)" class="i">content</span> 
+        <span class="k">member</span> <span onmouseout="hideTip(event, 'fs32', 78)" onmouseover="showTip(event, 'fs32', 78)" class="i">x</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs39', 79)" onmouseover="showTip(event, 'fs39', 79)" class="f">Render</span>() <span class="o">=</span>
+            [ <span class="k">for</span> <span onmouseout="hideTip(event, 'fs34', 80)" onmouseover="showTip(event, 'fs34', 80)" class="i">ps</span> <span class="k">in</span> <span onmouseout="hideTip(event, 'fs31', 81)" onmouseover="showTip(event, 'fs31', 81)" class="i">content</span> <span class="k">do</span>
+                <span class="k">yield!</span> <span onmouseout="hideTip(event, 'fs34', 82)" onmouseover="showTip(event, 'fs34', 82)" class="i">ps</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs40', 83)" onmouseover="showTip(event, 'fs40', 83)" class="f">Render</span>() ]
+
+    <span class="c">// ..... here comes trivial but long code...</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Clearly this implementation does not provide undo/redo and is inefficient,
+since the rendering result needs to be recomputed converatively each frame
+since we don't know if something was modified by the program logic.</p>
+<h2>The functional way is the right way</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+<span class="l">30: </span>
+<span class="l">31: </span>
+<span class="l">32: </span>
+<span class="l">33: </span>
+<span class="l">34: </span>
+<span class="l">35: </span>
+<span class="l">36: </span>
+<span class="l">37: </span>
+<span class="l">38: </span>
+<span class="l">39: </span>
+<span class="l">40: </span>
+<span class="l">41: </span>
+<span class="l">42: </span>
+<span class="l">43: </span>
+<span class="l">44: </span>
+<span class="l">45: </span>
+<span class="l">46: </span>
+<span class="l">47: </span>
+<span class="l">48: </span>
+<span class="l">49: </span>
+<span class="l">50: </span>
+<span class="l">51: </span>
+<span class="l">52: </span>
+<span class="l">53: </span>
+<span class="l">54: </span>
+<span class="l">55: </span>
+<span class="l">56: </span>
+<span class="l">57: </span>
+<span class="l">58: </span>
+<span class="l">59: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">Functional</span> <span class="o">=</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs41', 84)" onmouseover="showTip(event, 'fs41', 84)" class="t">PointSet</span>  <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs42', 85)" onmouseover="showTip(event, 'fs42', 85)" class="i">points</span>    <span class="o">:</span> <span onmouseout="hideTip(event, 'fs43', 86)" onmouseover="showTip(event, 'fs43', 86)" class="t">Set</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 87)" onmouseover="showTip(event, 'fs22', 87)" class="t">char</span><span class="o">&gt;</span> } <span class="c">// Immatable set of F#.Core</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs44', 88)" onmouseover="showTip(event, 'fs44', 88)" class="t">PointSets</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs45', 89)" onmouseover="showTip(event, 'fs45', 89)" class="i">pointSets</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs46', 90)" onmouseover="showTip(event, 'fs46', 90)" class="t">Map</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs47', 91)" onmouseover="showTip(event, 'fs47', 91)" class="t">string</span>, <span onmouseout="hideTip(event, 'fs41', 92)" onmouseover="showTip(event, 'fs41', 92)" class="t">PointSet</span><span class="o">&gt;</span> } <span class="c">// Immutable Map!</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs48', 93)" onmouseover="showTip(event, 'fs48', 93)" class="t">Scene</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs49', 94)" onmouseover="showTip(event, 'fs49', 94)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs44', 95)" onmouseover="showTip(event, 'fs44', 95)" class="t">PointSets</span><span class="o">&gt;</span>  <span class="c">// the program contains one single mutable variable </span>
+
+    <span class="c">// adds a point to a given point set</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs50', 96)" onmouseover="showTip(event, 'fs50', 96)" class="f">addPoint</span> <span onmouseout="hideTip(event, 'fs51', 97)" onmouseover="showTip(event, 'fs51', 97)" class="i">p</span> { <span onmouseout="hideTip(event, 'fs52', 98)" onmouseover="showTip(event, 'fs52', 98)" class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs52', 99)" onmouseover="showTip(event, 'fs52', 99)" class="i">points</span> } <span class="o">=</span> { <span class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 100)" onmouseover="showTip(event, 'fs43', 100)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs53', 101)" onmouseover="showTip(event, 'fs53', 101)" class="f">add</span> <span onmouseout="hideTip(event, 'fs51', 102)" onmouseover="showTip(event, 'fs51', 102)" class="i">p</span> <span class="i">points</span>}
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs54', 103)" onmouseover="showTip(event, 'fs54', 103)" class="f">render</span> (<span onmouseout="hideTip(event, 'fs55', 104)" onmouseover="showTip(event, 'fs55', 104)" class="i">p</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs41', 105)" onmouseover="showTip(event, 'fs41', 105)" class="t">PointSet</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs56', 106)" onmouseover="showTip(event, 'fs56', 106)" class="t">list</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 107)" onmouseover="showTip(event, 'fs22', 107)" class="t">char</span><span class="o">&gt;</span> <span class="o">=</span>
+        <span onmouseout="hideTip(event, 'fs43', 108)" onmouseover="showTip(event, 'fs43', 108)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs57', 109)" onmouseover="showTip(event, 'fs57', 109)" class="f">foldBack</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs58', 110)" onmouseover="showTip(event, 'fs58', 110)" class="i">s</span> <span onmouseout="hideTip(event, 'fs59', 111)" onmouseover="showTip(event, 'fs59', 111)" class="i">xs</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs58', 112)" onmouseover="showTip(event, 'fs58', 112)" class="i">s</span><span class="o">::</span><span onmouseout="hideTip(event, 'fs59', 113)" onmouseover="showTip(event, 'fs59', 113)" class="i">xs</span>) <span onmouseout="hideTip(event, 'fs55', 114)" onmouseover="showTip(event, 'fs55', 114)" class="i">p</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs42', 115)" onmouseover="showTip(event, 'fs42', 115)" class="i">points</span> []
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs60', 116)" onmouseover="showTip(event, 'fs60', 116)" class="f">renderAll</span> (<span onmouseout="hideTip(event, 'fs61', 117)" onmouseover="showTip(event, 'fs61', 117)" class="i">ps</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs44', 118)" onmouseover="showTip(event, 'fs44', 118)" class="t">PointSets</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs56', 119)" onmouseover="showTip(event, 'fs56', 119)" class="t">list</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 120)" onmouseover="showTip(event, 'fs22', 120)" class="t">char</span><span class="o">&gt;</span> <span class="o">=</span> 
+        [ <span class="k">for</span> (<span onmouseout="hideTip(event, 'fs62', 121)" onmouseover="showTip(event, 'fs62', 121)" class="i">k</span>,<span onmouseout="hideTip(event, 'fs63', 122)" onmouseover="showTip(event, 'fs63', 122)" class="i">v</span>) <span class="k">in</span> <span onmouseout="hideTip(event, 'fs61', 123)" onmouseover="showTip(event, 'fs61', 123)" class="i">ps</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs45', 124)" onmouseover="showTip(event, 'fs45', 124)" class="i">pointSets</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs46', 125)" onmouseover="showTip(event, 'fs46', 125)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs64', 126)" onmouseover="showTip(event, 'fs64', 126)" class="f">toSeq</span> <span class="k">do</span> <span class="k">yield!</span> <span onmouseout="hideTip(event, 'fs54', 127)" onmouseover="showTip(event, 'fs54', 127)" class="f">render</span> <span onmouseout="hideTip(event, 'fs63', 128)" onmouseover="showTip(event, 'fs63', 128)" class="i">v</span> ]
+
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs65', 129)" onmouseover="showTip(event, 'fs65', 129)" class="i">undoRedo</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs66', 130)" onmouseover="showTip(event, 'fs66', 130)" class="t">Stack</span>() <span class="c">// mutable structure for logging </span>
+
+    <span class="c">// for tracking modifications, introduce combinator which modifies the world and logs the snapshots</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs67', 131)" onmouseover="showTip(event, 'fs67', 131)" class="f">performOp</span> <span onmouseout="hideTip(event, 'fs68', 132)" onmouseover="showTip(event, 'fs68', 132)" class="f">f</span> (<span onmouseout="hideTip(event, 'fs69', 133)" onmouseover="showTip(event, 'fs69', 133)" class="v">s</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs48', 134)" onmouseover="showTip(event, 'fs48', 134)" class="t">Scene</span>) <span class="o">=</span>
+        <span onmouseout="hideTip(event, 'fs65', 135)" onmouseover="showTip(event, 'fs65', 135)" class="i">undoRedo</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs70', 136)" onmouseover="showTip(event, 'fs70', 136)" class="f">Push</span> <span class="o">!</span><span onmouseout="hideTip(event, 'fs69', 137)" onmouseover="showTip(event, 'fs69', 137)" class="v">s</span>  <span class="c">// add current snapshot</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs71', 138)" onmouseover="showTip(event, 'fs71', 138)" class="i">r</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs68', 139)" onmouseover="showTip(event, 'fs68', 139)" class="f">f</span> <span class="o">!</span><span onmouseout="hideTip(event, 'fs69', 140)" onmouseover="showTip(event, 'fs69', 140)" class="v">s</span>  <span class="c">//dereference current scene</span>
+        <span onmouseout="hideTip(event, 'fs69', 141)" onmouseover="showTip(event, 'fs69', 141)" class="v">s</span> <span class="o">:=</span> <span onmouseout="hideTip(event, 'fs71', 142)" onmouseover="showTip(event, 'fs71', 142)" class="i">r</span>        <span class="c">//assign new value</span>
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs72', 143)" onmouseover="showTip(event, 'fs72', 143)" class="f">undo</span> (<span onmouseout="hideTip(event, 'fs69', 144)" onmouseover="showTip(event, 'fs69', 144)" class="v">s</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs48', 145)" onmouseover="showTip(event, 'fs48', 145)" class="t">Scene</span>) <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs73', 146)" onmouseover="showTip(event, 'fs73', 146)" class="i">old</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs65', 147)" onmouseover="showTip(event, 'fs65', 147)" class="i">undoRedo</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs74', 148)" onmouseover="showTip(event, 'fs74', 148)" class="f">Pop</span>()
+        <span onmouseout="hideTip(event, 'fs69', 149)" onmouseover="showTip(event, 'fs69', 149)" class="v">s</span><span class="o">:=</span><span onmouseout="hideTip(event, 'fs73', 150)" onmouseover="showTip(event, 'fs73', 150)" class="i">old</span>
+     
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs75', 151)" onmouseover="showTip(event, 'fs75', 151)" class="f">renderNow</span> (<span onmouseout="hideTip(event, 'fs69', 152)" onmouseover="showTip(event, 'fs69', 152)" class="v">s</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs48', 153)" onmouseover="showTip(event, 'fs48', 153)" class="t">Scene</span>) <span class="o">=</span>
+        <span onmouseout="hideTip(event, 'fs76', 154)" onmouseover="showTip(event, 'fs76', 154)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="o">!</span><span onmouseout="hideTip(event, 'fs69', 155)" onmouseover="showTip(event, 'fs69', 155)" class="v">s</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs60', 156)" onmouseover="showTip(event, 'fs60', 156)" class="f">renderAll</span>)
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs77', 157)" onmouseover="showTip(event, 'fs77', 157)" class="i">emptyPointSet</span> <span class="o">=</span> { <span class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 158)" onmouseover="showTip(event, 'fs43', 158)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs78', 159)" onmouseover="showTip(event, 'fs78', 159)" class="i">empty</span>; }
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs79', 160)" onmouseover="showTip(event, 'fs79', 160)" class="i">scene0</span> <span class="o">=</span> { <span class="i">pointSets</span> <span class="o">=</span> [<span class="s">&quot;ps1&quot;</span>,<span onmouseout="hideTip(event, 'fs77', 161)" onmouseover="showTip(event, 'fs77', 161)" class="i">emptyPointSet</span>] <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs46', 162)" onmouseover="showTip(event, 'fs46', 162)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs80', 163)" onmouseover="showTip(event, 'fs80', 163)" class="f">ofList</span>  }  <span class="c">// contains one point set with no points</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs81', 164)" onmouseover="showTip(event, 'fs81', 164)" class="v">sceneIO</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs49', 165)" onmouseover="showTip(event, 'fs49', 165)" class="f">ref</span> <span onmouseout="hideTip(event, 'fs79', 166)" onmouseover="showTip(event, 'fs79', 166)" class="i">scene0</span>
+    <span onmouseout="hideTip(event, 'fs75', 167)" onmouseover="showTip(event, 'fs75', 167)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 168)" onmouseover="showTip(event, 'fs81', 168)" class="v">sceneIO</span> <span class="c">// prints []</span>
+
+    <span class="c">// Operation type 1: update inner point cloud</span>
+    <span onmouseout="hideTip(event, 'fs67', 169)" onmouseover="showTip(event, 'fs67', 169)" class="f">performOp</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs82', 170)" onmouseover="showTip(event, 'fs82', 170)" class="i">s</span> <span class="k">-&gt;</span>
+        { <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 171)" onmouseover="showTip(event, 'fs46', 171)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs7', 172)" onmouseover="showTip(event, 'fs7', 172)" class="f">update</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs34', 173)" onmouseover="showTip(event, 'fs34', 173)" class="i">ps</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs50', 174)" onmouseover="showTip(event, 'fs50', 174)" class="f">addPoint</span> <span class="s">&#39;a&#39;</span> <span onmouseout="hideTip(event, 'fs34', 175)" onmouseover="showTip(event, 'fs34', 175)" class="i">ps</span>) <span class="s">&quot;ps1&quot;</span> <span onmouseout="hideTip(event, 'fs82', 176)" onmouseover="showTip(event, 'fs82', 176)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs45', 177)" onmouseover="showTip(event, 'fs45', 177)" class="i">pointSets</span> }
+    ) <span onmouseout="hideTip(event, 'fs81', 178)" onmouseover="showTip(event, 'fs81', 178)" class="v">sceneIO</span>
+    <span onmouseout="hideTip(event, 'fs75', 179)" onmouseover="showTip(event, 'fs75', 179)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 180)" onmouseover="showTip(event, 'fs81', 180)" class="v">sceneIO</span> <span class="c">// prints [&#39;a&#39;]</span>
+
+    <span class="c">// Operation type 2: add a point cloud</span>
+    <span onmouseout="hideTip(event, 'fs67', 181)" onmouseover="showTip(event, 'fs67', 181)" class="f">performOp</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs82', 182)" onmouseover="showTip(event, 'fs82', 182)" class="i">s</span> <span class="k">-&gt;</span>
+        { <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 183)" onmouseover="showTip(event, 'fs46', 183)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs13', 184)" onmouseover="showTip(event, 'fs13', 184)" class="f">add</span> <span class="s">&quot;ps2&quot;</span> (<span onmouseout="hideTip(event, 'fs50', 185)" onmouseover="showTip(event, 'fs50', 185)" class="f">addPoint</span> <span class="s">&#39;c&#39;</span> <span onmouseout="hideTip(event, 'fs77', 186)" onmouseover="showTip(event, 'fs77', 186)" class="i">emptyPointSet</span>) <span onmouseout="hideTip(event, 'fs82', 187)" onmouseover="showTip(event, 'fs82', 187)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs45', 188)" onmouseover="showTip(event, 'fs45', 188)" class="i">pointSets</span> }
+    ) <span onmouseout="hideTip(event, 'fs81', 189)" onmouseover="showTip(event, 'fs81', 189)" class="v">sceneIO</span>
+    <span onmouseout="hideTip(event, 'fs75', 190)" onmouseover="showTip(event, 'fs75', 190)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 191)" onmouseover="showTip(event, 'fs81', 191)" class="v">sceneIO</span> <span class="c">// prints [&#39;a&#39;;&#39;c&#39;]</span>
+
+    <span class="c">// Operation type 1: update inner point cloud</span>
+    <span onmouseout="hideTip(event, 'fs67', 192)" onmouseover="showTip(event, 'fs67', 192)" class="f">performOp</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs82', 193)" onmouseover="showTip(event, 'fs82', 193)" class="i">s</span> <span class="k">-&gt;</span>
+        { <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 194)" onmouseover="showTip(event, 'fs46', 194)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs7', 195)" onmouseover="showTip(event, 'fs7', 195)" class="f">update</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs34', 196)" onmouseover="showTip(event, 'fs34', 196)" class="i">ps</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs50', 197)" onmouseover="showTip(event, 'fs50', 197)" class="f">addPoint</span> <span class="s">&#39;b&#39;</span> <span onmouseout="hideTip(event, 'fs34', 198)" onmouseover="showTip(event, 'fs34', 198)" class="i">ps</span>) <span class="s">&quot;ps1&quot;</span> <span onmouseout="hideTip(event, 'fs82', 199)" onmouseover="showTip(event, 'fs82', 199)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs45', 200)" onmouseover="showTip(event, 'fs45', 200)" class="i">pointSets</span> }
+    ) <span onmouseout="hideTip(event, 'fs81', 201)" onmouseover="showTip(event, 'fs81', 201)" class="v">sceneIO</span>
+    <span onmouseout="hideTip(event, 'fs75', 202)" onmouseover="showTip(event, 'fs75', 202)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 203)" onmouseover="showTip(event, 'fs81', 203)" class="v">sceneIO</span> <span class="c">// prints [&#39;a&#39;;&#39;b&#39;;&#39;c&#39;]</span>
+
+    <span onmouseout="hideTip(event, 'fs72', 204)" onmouseover="showTip(event, 'fs72', 204)" class="f">undo</span> <span onmouseout="hideTip(event, 'fs81', 205)" onmouseover="showTip(event, 'fs81', 205)" class="v">sceneIO</span>
+    <span onmouseout="hideTip(event, 'fs75', 206)" onmouseover="showTip(event, 'fs75', 206)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 207)" onmouseover="showTip(event, 'fs81', 207)" class="v">sceneIO</span> <span class="c">// prints [&#39;a&#39;;&#39;c&#39;]</span>
+
+    <span onmouseout="hideTip(event, 'fs72', 208)" onmouseover="showTip(event, 'fs72', 208)" class="f">undo</span> <span onmouseout="hideTip(event, 'fs81', 209)" onmouseover="showTip(event, 'fs81', 209)" class="v">sceneIO</span>
+    <span onmouseout="hideTip(event, 'fs75', 210)" onmouseover="showTip(event, 'fs75', 210)" class="f">renderNow</span> <span onmouseout="hideTip(event, 'fs81', 211)" onmouseover="showTip(event, 'fs81', 211)" class="v">sceneIO</span> <span class="c">// prints [&#39;a&#39;]</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Observations:</p>
+<ul>
+<li>
+Domain model is clear. the data types alone show all necessary information, all functions
+operating on the data can either float around or can be organized in modules.
+But since there is no state, member functions (OOP) do not make much sense.
+</li>
+<li>Nothing, really nothing can be updated. all operations end in modifcation of scene reference</li>
+<li>Undo redo just works</li>
+<li>
+One needs a way to navigate to positions where to modify something. Here i used names for
+point clouds. this required me to modify the domain model to reflect this change.
+There are more sophisticated methods for naviating in immutable structures.
+E.e. Zippers [1] or Functional references, i.e. lenses [2]
+</li>
+<li>Rendering needs to be performed from scratch, each time sceneIO ref changes (same as in the imperative solution)</li>
+<li>
+The approach invalidates all known techniques for implementing interaction (all approaches based on side effects -&gt;
+the only known valid approach is Functional Reactive Programming.
+</li>
+<li>
+The approach is not well-suited for being used from C#. F# has some limited support for purely functional programming,
+but C# technically resides on C++ level, i.e. you need to copy construct all your self.
+</li>
+<li>In general this purely functional technique involves <code>log n</code> slowdown of algorithms.</li>
+</ul>
+<p>[1] <a href="https://www.st.cs.uni-saarland.de/edu/seminare/2005/advanced-fp/docs/huet-zipper.pdf">https://www.st.cs.uni-saarland.de/edu/seminare/2005/advanced-fp/docs/huet-zipper.pdf</a></p>
+<p>[2] <a href="http://www.cs.cornell.edu/~jnfoster/papers/jnfoster-dissertation.pdf">http://www.cs.cornell.edu/~jnfoster/papers/jnfoster-dissertation.pdf</a></p>
+<p>Can we solve this by modifying the approach slightly by being less pure and more sideffecting?</p>
+<h2>The mixed way is the right way</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+<span class="l">7: </span>
+<span class="l">8: </span>
+<span class="l">9: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">FunctionalImperative</span> <span class="o">=</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs83', 212)" onmouseover="showTip(event, 'fs83', 212)" class="t">PointSet</span>  <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs42', 213)" onmouseover="showTip(event, 'fs42', 213)" class="i">points</span>    <span class="o">:</span> <span onmouseout="hideTip(event, 'fs43', 214)" onmouseover="showTip(event, 'fs43', 214)" class="t">Set</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 215)" onmouseover="showTip(event, 'fs22', 215)" class="t">char</span><span class="o">&gt;</span> } <span class="c">// Immatable set of F#.Core</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs84', 216)" onmouseover="showTip(event, 'fs84', 216)" class="t">MutablePoints</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs85', 217)" onmouseover="showTip(event, 'fs85', 217)" class="v">mpoints</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs49', 218)" onmouseover="showTip(event, 'fs49', 218)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs83', 219)" onmouseover="showTip(event, 'fs83', 219)" class="t">PointSet</span><span class="o">&gt;</span> }     <span class="c">// Mutable wrapper for immutable data</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs86', 220)" onmouseover="showTip(event, 'fs86', 220)" class="t">PointSets</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs87', 221)" onmouseover="showTip(event, 'fs87', 221)" class="i">pointSets</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs21', 222)" onmouseover="showTip(event, 'fs21', 222)" class="t">List</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs84', 223)" onmouseover="showTip(event, 'fs84', 223)" class="t">MutablePoints</span><span class="o">&gt;</span> } <span class="c">// Mutable list</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs88', 224)" onmouseover="showTip(event, 'fs88', 224)" class="t">Scene</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs49', 225)" onmouseover="showTip(event, 'fs49', 225)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs86', 226)" onmouseover="showTip(event, 'fs86', 226)" class="t">PointSets</span><span class="o">&gt;</span>  <span class="c">// all is mutable till we arrive at point sets</span>
+    
+    <span class="c">// undo/redo just died. for structural changes, i.e. adding/removing point clouds</span>
+    <span class="c">// undo/redo actions (with sideffects) need to be maintained.</span>
+</code></pre></td>
+</tr>
+</table>
+<p>We just got worst of both worlds. Slow immutable data-structures (potential log n blowup),
+and no undo/redo.</p>
+<p><img src="pics/functional.jpg" alt="alt text" /></p>
+<p>Can we do better?</p>
+<h2>Is there only black and white?</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+<span class="l">30: </span>
+<span class="l">31: </span>
+<span class="l">32: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">FunctionalImperative2</span> <span class="o">=</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs89', 227)" onmouseover="showTip(event, 'fs89', 227)" class="t">PointSet</span>  <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs42', 228)" onmouseover="showTip(event, 'fs42', 228)" class="i">points</span>    <span class="o">:</span> <span onmouseout="hideTip(event, 'fs43', 229)" onmouseover="showTip(event, 'fs43', 229)" class="t">Set</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 230)" onmouseover="showTip(event, 'fs22', 230)" class="t">char</span><span class="o">&gt;</span> }        <span class="c">// Immatable set of F#.Core</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs90', 231)" onmouseover="showTip(event, 'fs90', 231)" class="t">MutablePoints</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs85', 232)" onmouseover="showTip(event, 'fs85', 232)" class="v">mpoints</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs49', 233)" onmouseover="showTip(event, 'fs49', 233)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs89', 234)" onmouseover="showTip(event, 'fs89', 234)" class="t">PointSet</span><span class="o">&gt;</span> }  <span class="c">// Mutable wrapper for immutable data</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs91', 235)" onmouseover="showTip(event, 'fs91', 235)" class="t">PointSets</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs92', 236)" onmouseover="showTip(event, 'fs92', 236)" class="i">pointSets</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs46', 237)" onmouseover="showTip(event, 'fs46', 237)" class="t">Map</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs47', 238)" onmouseover="showTip(event, 'fs47', 238)" class="t">string</span>, <span onmouseout="hideTip(event, 'fs90', 239)" onmouseover="showTip(event, 'fs90', 239)" class="t">MutablePoints</span><span class="o">&gt;</span> } <span class="c">// Immutable Map!</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs93', 240)" onmouseover="showTip(event, 'fs93', 240)" class="t">Scene</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs49', 241)" onmouseover="showTip(event, 'fs49', 241)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs91', 242)" onmouseover="showTip(event, 'fs91', 242)" class="t">PointSets</span><span class="o">&gt;</span>  <span class="c">// the program contains one single mutable variable </span>
+
+    <span class="c">// adds a point to a given point set</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs94', 243)" onmouseover="showTip(event, 'fs94', 243)" class="f">addPoint</span> <span onmouseout="hideTip(event, 'fs51', 244)" onmouseover="showTip(event, 'fs51', 244)" class="i">p</span> (<span onmouseout="hideTip(event, 'fs95', 245)" onmouseover="showTip(event, 'fs95', 245)" class="i">points</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs90', 246)" onmouseover="showTip(event, 'fs90', 246)" class="t">MutablePoints</span>) <span class="o">=</span> 
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs96', 247)" onmouseover="showTip(event, 'fs96', 247)" class="i">oldPc</span> <span class="o">=</span> <span class="o">!</span><span onmouseout="hideTip(event, 'fs95', 248)" onmouseover="showTip(event, 'fs95', 248)" class="i">points</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs85', 249)" onmouseover="showTip(event, 'fs85', 249)" class="v">mpoints</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs97', 250)" onmouseover="showTip(event, 'fs97', 250)" class="i">updatedPc</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs95', 251)" onmouseover="showTip(event, 'fs95', 251)" class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 252)" onmouseover="showTip(event, 'fs43', 252)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs53', 253)" onmouseover="showTip(event, 'fs53', 253)" class="f">add</span> <span onmouseout="hideTip(event, 'fs51', 254)" onmouseover="showTip(event, 'fs51', 254)" class="i">p</span> <span onmouseout="hideTip(event, 'fs96', 255)" onmouseover="showTip(event, 'fs96', 255)" class="i">oldPc</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs42', 256)" onmouseover="showTip(event, 'fs42', 256)" class="i">points</span>}
+        <span onmouseout="hideTip(event, 'fs95', 257)" onmouseover="showTip(event, 'fs95', 257)" class="i">points</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs85', 258)" onmouseover="showTip(event, 'fs85', 258)" class="v">mpoints</span> <span class="o">:=</span> <span onmouseout="hideTip(event, 'fs97', 259)" onmouseover="showTip(event, 'fs97', 259)" class="i">updatedPc</span>
+
+    <span class="c">// we can do undo/redo on MutablePoints just like in sceneIO in the functional approach</span>
+    
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs98', 260)" onmouseover="showTip(event, 'fs98', 260)" class="i">ps1</span> <span class="o">=</span> { <span class="v">mpoints</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs49', 261)" onmouseover="showTip(event, 'fs49', 261)" class="f">ref</span> { <span class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 262)" onmouseover="showTip(event, 'fs43', 262)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs78', 263)" onmouseover="showTip(event, 'fs78', 263)" class="i">empty</span> }}
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs99', 264)" onmouseover="showTip(event, 'fs99', 264)" class="i">scene0</span> <span class="o">=</span> { <span class="i">pointSets</span> <span class="o">=</span> [<span class="s">&quot;ps1&quot;</span>, <span onmouseout="hideTip(event, 'fs98', 265)" onmouseover="showTip(event, 'fs98', 265)" class="i">ps1</span>] <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs46', 266)" onmouseover="showTip(event, 'fs46', 266)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs80', 267)" onmouseover="showTip(event, 'fs80', 267)" class="f">ofList</span> }
+
+    <span class="k">let</span> () <span class="o">=</span> <span onmouseout="hideTip(event, 'fs94', 268)" onmouseover="showTip(event, 'fs94', 268)" class="f">addPoint</span> <span class="s">&#39;a&#39;</span> (<span onmouseout="hideTip(event, 'fs46', 269)" onmouseover="showTip(event, 'fs46', 269)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs12', 270)" onmouseover="showTip(event, 'fs12', 270)" class="f">find</span> <span class="s">&quot;ps1&quot;</span> <span onmouseout="hideTip(event, 'fs99', 271)" onmouseover="showTip(event, 'fs99', 271)" class="i">scene0</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs92', 272)" onmouseover="showTip(event, 'fs92', 272)" class="i">pointSets</span>) 
+    <span class="c">// ups, adding a point resulted in unit value, since swallowed in sideffect</span>
+    <span class="c">// when adding point clouds we still have snapshotting but for point adds we lost undo redo</span>
+    <span class="c">// however we solved the efficiency problem. we can introce a render cache in MutablePoints</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs100', 273)" onmouseover="showTip(event, 'fs100', 273)" class="t">Cache</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs101', 274)" onmouseover="showTip(event, 'fs101', 274)" class="t">unit</span> <span class="c">// placeholder</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs102', 275)" onmouseover="showTip(event, 'fs102', 275)" class="t">MutablePointsCached</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs103', 276)" onmouseover="showTip(event, 'fs103', 276)" class="v">mpoints</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs49', 277)" onmouseover="showTip(event, 'fs49', 277)" class="t">ref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs89', 278)" onmouseover="showTip(event, 'fs89', 278)" class="t">PointSet</span><span class="o">&gt;</span>; <span onmouseout="hideTip(event, 'fs104', 279)" onmouseover="showTip(event, 'fs104', 279)" class="i">renderCache</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs100', 280)" onmouseover="showTip(event, 'fs100', 280)" class="t">Cache</span>; <span onmouseout="hideTip(event, 'fs105', 281)" onmouseover="showTip(event, 'fs105', 281)" class="i">undoRedo</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs66', 282)" onmouseover="showTip(event, 'fs66', 282)" class="t">Stack</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs89', 283)" onmouseover="showTip(event, 'fs89', 283)" class="t">PointSet</span><span class="o">&gt;</span> }  
+
+    <span class="c">// the scene now also needs an undoRedo stack, i.e. each undo redo stack manages its own</span>
+    <span class="c">// immutable data</span>
+
+    <span class="c">// Let&#39;s say we want to have a render cache at pointSets level.</span>
+    <span class="c">// Let us do the same trick as for MutablePointsCached</span>
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs106', 284)" onmouseover="showTip(event, 'fs106', 284)" class="t">PointSetsCached</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs107', 285)" onmouseover="showTip(event, 'fs107', 285)" class="i">pointSets</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs46', 286)" onmouseover="showTip(event, 'fs46', 286)" class="t">Map</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs47', 287)" onmouseover="showTip(event, 'fs47', 287)" class="t">string</span>, <span onmouseout="hideTip(event, 'fs90', 288)" onmouseover="showTip(event, 'fs90', 288)" class="t">MutablePoints</span><span class="o">&gt;</span>; <span onmouseout="hideTip(event, 'fs108', 289)" onmouseover="showTip(event, 'fs108', 289)" class="i">renderCache</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs100', 290)" onmouseover="showTip(event, 'fs100', 290)" class="t">Cache</span> }
+    <span class="c">// FAIL. mutable points mutate transparently and no cache can be maintained here (without callback hell)</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Observations:</p>
+<ul>
+<li>no global undo/redo</li>
+<li>each data structure level can perform caching</li>
+<li>caching does not compose on multiple levels</li>
+<li>feels a bit like an engineering approach</li>
+</ul>
+<p>Is this mutation worth the trouble?</p>
+<p>Some yet unordered thoughs:
+Having purely functional data-structures has often additional cost <code>log n</code> in runtime and much worse
+GC behaviour.
+The design seems nice, but exactly where immutability is free
+(there are much less point clouds than points in immutable point clouds),
+we give up on functional and start mutating things.
+However, seemingly, the approach provides potential for (ad-hoc) incremental evaluation.
+Depending on the cost of render caches for point clouds we can achieve speedups.
+If, given a new PointSet, the construction of a render cache is expensive we still have
+bad performance. Also, if we have unlimited undo,redo - how do those caches work?
+Effectively those caches need to be rebuilt on each operation.
+All caching, undo redo management etc needs to be programmed manually. In case of
+purely functional this manually is free.</p>
+<h2>The adaptive way is the right way</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+<span class="l">30: </span>
+<span class="l">31: </span>
+<span class="l">32: </span>
+<span class="l">33: </span>
+<span class="l">34: </span>
+<span class="l">35: </span>
+<span class="l">36: </span>
+<span class="l">37: </span>
+<span class="l">38: </span>
+<span class="l">39: </span>
+<span class="l">40: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">Adaptive</span> <span class="o">=</span>
+    <span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span>
+    <span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span><span class="o">.</span><span class="i">Incremental</span>
+
+    <span class="k">open</span> <span onmouseout="hideTip(event, 'fs164', 417)" onmouseover="showTip(event, 'fs164', 417)" class="i">UndoRedo</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs165', 418)" onmouseover="showTip(event, 'fs165', 418)" class="t">PointSet</span>  <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs166', 419)" onmouseover="showTip(event, 'fs166', 419)" class="i">points</span>    <span class="o">:</span> <span class="i">cset</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 420)" onmouseover="showTip(event, 'fs22', 420)" class="i">char</span><span class="o">&gt;</span> } 
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs167', 421)" onmouseover="showTip(event, 'fs167', 421)" class="t">PointSets</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs168', 422)" onmouseover="showTip(event, 'fs168', 422)" class="i">pointSets</span> <span class="o">:</span> <span class="i">cmap</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs47', 423)" onmouseover="showTip(event, 'fs47', 423)" class="i">string</span>,<span onmouseout="hideTip(event, 'fs165', 424)" onmouseover="showTip(event, 'fs165', 424)" class="i">PointSet</span><span class="o">&gt;</span> } 
+    
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs169', 425)" onmouseover="showTip(event, 'fs169', 425)" class="f">renderAdaptive</span> (<span onmouseout="hideTip(event, 'fs170', 426)" onmouseover="showTip(event, 'fs170', 426)" class="i">p</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs167', 427)" onmouseover="showTip(event, 'fs167', 427)" class="t">PointSets</span>) <span class="o">=</span>
+        <span class="i">aset</span> {
+            <span class="k">for</span> (<span class="i">name</span>,<span class="i">ps</span>) <span class="k">in</span> <span class="i">AMap</span><span class="o">.</span><span class="i">toASet</span> <span onmouseout="hideTip(event, 'fs170', 428)" onmouseover="showTip(event, 'fs170', 428)" class="i">p</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs168', 429)" onmouseover="showTip(event, 'fs168', 429)" class="i">pointSets</span> <span class="k">do</span>
+                <span class="k">for</span> <span onmouseout="hideTip(event, 'fs170', 430)" onmouseover="showTip(event, 'fs170', 430)" class="i">p</span> <span class="k">in</span> <span onmouseout="hideTip(event, 'fs171', 431)" onmouseover="showTip(event, 'fs171', 431)" class="i">CSet</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs14', 432)" onmouseover="showTip(event, 'fs14', 432)" class="i">toASet</span> <span class="i">ps</span><span class="o">.</span><span class="i">points</span> <span class="k">do</span>
+                    <span class="k">yield</span> <span onmouseout="hideTip(event, 'fs170', 433)" onmouseover="showTip(event, 'fs170', 433)" class="i">p</span>
+        }
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs172', 434)" onmouseover="showTip(event, 'fs172', 434)" class="i">scope</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs124', 435)" onmouseover="showTip(event, 'fs124', 435)" class="t">UndoRedoScope</span>()
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs173', 436)" onmouseover="showTip(event, 'fs173', 436)" class="i">points</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs173', 437)" onmouseover="showTip(event, 'fs173', 437)" class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs171', 438)" onmouseover="showTip(event, 'fs171', 438)" class="i">CSet</span><span class="o">.</span><span class="i">empty</span> }
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs174', 439)" onmouseover="showTip(event, 'fs174', 439)" class="i">scene</span> <span class="o">=</span> { <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs175', 440)" onmouseover="showTip(event, 'fs175', 440)" class="i">CMap</span><span class="o">.</span><span class="i">ofList</span> [<span class="s">&quot;ps1&quot;</span>, <span onmouseout="hideTip(event, 'fs173', 441)" onmouseover="showTip(event, 'fs173', 441)" class="i">points</span>] }
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs176', 442)" onmouseover="showTip(event, 'fs176', 442)" class="i">renderedScene</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs169', 443)" onmouseover="showTip(event, 'fs169', 443)" class="f">renderAdaptive</span> <span onmouseout="hideTip(event, 'fs174', 444)" onmouseover="showTip(event, 'fs174', 444)" class="i">scene</span> <span class="o">|&gt;</span> <span class="i">ASet</span><span class="o">.</span><span class="i">toMod</span>
+
+    <span class="c">// type 1 change (add point)</span>
+    <span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs171', 445)" onmouseover="showTip(event, 'fs171', 445)" class="i">CSet</span><span class="o">.</span><span class="i">add</span> <span class="s">&#39;a&#39;</span> <span onmouseout="hideTip(event, 'fs173', 446)" onmouseover="showTip(event, 'fs173', 446)" class="i">points</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs166', 447)" onmouseover="showTip(event, 'fs166', 447)" class="i">points</span>)
+    <span onmouseout="hideTip(event, 'fs76', 448)" onmouseover="showTip(event, 'fs76', 448)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs176', 449)" onmouseover="showTip(event, 'fs176', 449)" class="i">renderedScene</span>)  <span class="c">// prints [&#39;a&#39;]</span>
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs177', 450)" onmouseover="showTip(event, 'fs177', 450)" class="i">snapshot</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs172', 451)" onmouseover="showTip(event, 'fs172', 451)" class="i">scope</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs162', 452)" onmouseover="showTip(event, 'fs162', 452)" class="f">Snapshot</span>()
+    
+    <span class="c">// type 2 change (add pointSet)</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs178', 453)" onmouseover="showTip(event, 'fs178', 453)" class="i">newPs</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs173', 454)" onmouseover="showTip(event, 'fs173', 454)" class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs171', 455)" onmouseover="showTip(event, 'fs171', 455)" class="i">CSet</span><span class="o">.</span><span class="i">ofList</span> [<span class="s">&#39;b&#39;</span>] }
+    <span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs175', 456)" onmouseover="showTip(event, 'fs175', 456)" class="i">CMap</span><span class="o">.</span><span class="i">add</span> <span class="s">&quot;ps2&quot;</span> <span onmouseout="hideTip(event, 'fs178', 457)" onmouseover="showTip(event, 'fs178', 457)" class="i">newPs</span> <span onmouseout="hideTip(event, 'fs174', 458)" onmouseover="showTip(event, 'fs174', 458)" class="i">scene</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs168', 459)" onmouseover="showTip(event, 'fs168', 459)" class="i">pointSets</span>)
+    <span onmouseout="hideTip(event, 'fs76', 460)" onmouseover="showTip(event, 'fs76', 460)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs176', 461)" onmouseover="showTip(event, 'fs176', 461)" class="i">renderedScene</span>)  <span class="c">// prints [&#39;a&#39;;&#39;b]</span>
+
+    <span class="c">// type 1 change (add point)</span>
+    <span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs171', 462)" onmouseover="showTip(event, 'fs171', 462)" class="i">CSet</span><span class="o">.</span><span class="i">add</span> <span class="s">&#39;c&#39;</span> <span onmouseout="hideTip(event, 'fs173', 463)" onmouseover="showTip(event, 'fs173', 463)" class="i">points</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs166', 464)" onmouseover="showTip(event, 'fs166', 464)" class="i">points</span>)
+    <span onmouseout="hideTip(event, 'fs76', 465)" onmouseover="showTip(event, 'fs76', 465)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs176', 466)" onmouseover="showTip(event, 'fs176', 466)" class="i">renderedScene</span>)  <span class="c">// prints [&#39;a&#39;;&#39;b&#39;;&#39;c&#39;]</span>
+
+    <span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs177', 467)" onmouseover="showTip(event, 'fs177', 467)" class="i">snapshot</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs123', 468)" onmouseover="showTip(event, 'fs123', 468)" class="i">Restore</span>()) <span class="c">// adaptively restore snapshot</span>
+    <span onmouseout="hideTip(event, 'fs76', 469)" onmouseover="showTip(event, 'fs76', 469)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs176', 470)" onmouseover="showTip(event, 'fs176', 470)" class="i">renderedScene</span>)  <span class="c">// prints [&#39;a&#39;]</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Observations:</p>
+<ul>
+<li>the solution seems perfect. consice, with incremental evaluation intrinsic and undo/redo support.</li>
+<li>
+the approach has proven wrong in practice, since all interaction logics needs to modify stuff via transact and
+change.
+</li>
+<li>Concurrency and parallelization is a problem.</li>
+<li>
+Although functional snapsnots can be derived automatically and incrementally, those snapshots at first provide
+no sharing (as in the purely functional approach.
+</li>
+</ul>
+<h2>Delayed sideeffects for the adaptive approach</h2>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+<span class="l">30: </span>
+<span class="l">31: </span>
+<span class="l">32: </span>
+<span class="l">33: </span>
+<span class="l">34: </span>
+<span class="l">35: </span>
+<span class="l">36: </span>
+<span class="l">37: </span>
+<span class="l">38: </span>
+<span class="l">39: </span>
+<span class="l">40: </span>
+<span class="l">41: </span>
+<span class="l">42: </span>
+<span class="l">43: </span>
+<span class="l">44: </span>
+<span class="l">45: </span>
+<span class="l">46: </span>
+<span class="l">47: </span>
+<span class="l">48: </span>
+<span class="l">49: </span>
+<span class="l">50: </span>
+<span class="l">51: </span>
+<span class="l">52: </span>
+<span class="l">53: </span>
+<span class="l">54: </span>
+<span class="l">55: </span>
+<span class="l">56: </span>
+<span class="l">57: </span>
+<span class="l">58: </span>
+<span class="l">59: </span>
+<span class="l">60: </span>
+<span class="l">61: </span>
+<span class="l">62: </span>
+<span class="l">63: </span>
+<span class="l">64: </span>
+<span class="l">65: </span>
+<span class="l">66: </span>
+<span class="l">67: </span>
+<span class="l">68: </span>
+<span class="l">69: </span>
+<span class="l">70: </span>
+<span class="l">71: </span>
+<span class="l">72: </span>
+<span class="l">73: </span>
+<span class="l">74: </span>
+<span class="l">75: </span>
+<span class="l">76: </span>
+<span class="l">77: </span>
+<span class="l">78: </span>
+<span class="l">79: </span>
+<span class="l">80: </span>
+<span class="l">81: </span>
+<span class="l">82: </span>
+<span class="l">83: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span onmouseout="hideTip(event, 'fs179', 471)" onmouseover="showTip(event, 'fs179', 471)" class="t">PersistentAdaptive</span> <span class="o">=</span>
+    <span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span>
+    <span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span><span class="o">.</span><span class="i">Incremental</span>
+
+    <span class="k">module</span> <span onmouseout="hideTip(event, 'fs179', 472)" onmouseover="showTip(event, 'fs179', 472)" class="t">PersistentAdaptive</span> <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs180', 473)" onmouseover="showTip(event, 'fs180', 473)" class="i">updateActions</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs21', 474)" onmouseover="showTip(event, 'fs21', 474)" class="t">List</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs101', 475)" onmouseover="showTip(event, 'fs101', 475)" class="t">unit</span><span class="k">-&gt;</span><span onmouseout="hideTip(event, 'fs101', 476)" onmouseover="showTip(event, 'fs101', 476)" class="t">unit</span><span class="o">&gt;</span>()
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs181', 477)" onmouseover="showTip(event, 'fs181', 477)" class="f">updateAll</span> () <span class="o">=</span>
+            <span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> 
+                <span class="k">for</span> <span class="i">a</span> <span class="k">in</span> <span onmouseout="hideTip(event, 'fs180', 478)" onmouseover="showTip(event, 'fs180', 478)" class="i">updateActions</span> <span class="k">do</span>
+                    <span class="i">a</span>()
+            )
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs182', 479)" onmouseover="showTip(event, 'fs182', 479)" class="t">pref</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs183', 480)" onmouseover="showTip(event, 'fs183', 480)" class="i">m</span> <span class="o">:</span> <span class="i">IModRef</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>; <span onmouseout="hideTip(event, 'fs184', 481)" onmouseover="showTip(event, 'fs184', 481)" class="i">v</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span>; }
+    <span class="k">module</span> <span class="t">PRef</span> <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs185', 482)" onmouseover="showTip(event, 'fs185', 482)" class="f">init</span> <span onmouseout="hideTip(event, 'fs11', 483)" onmouseover="showTip(event, 'fs11', 483)" class="i">v</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs183', 484)" onmouseover="showTip(event, 'fs183', 484)" class="i">m</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span onmouseout="hideTip(event, 'fs11', 485)" onmouseover="showTip(event, 'fs11', 485)" class="i">v</span>; <span onmouseout="hideTip(event, 'fs184', 486)" onmouseover="showTip(event, 'fs184', 486)" class="i">v</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs11', 487)" onmouseover="showTip(event, 'fs11', 487)" class="i">v</span> }
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs186', 488)" onmouseover="showTip(event, 'fs186', 488)" class="f">set</span> (<span onmouseout="hideTip(event, 'fs187', 489)" onmouseover="showTip(event, 'fs187', 489)" class="i">p</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs182', 490)" onmouseover="showTip(event, 'fs182', 490)" class="t">pref</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs11', 491)" onmouseover="showTip(event, 'fs11', 491)" class="i">v</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span>) <span class="o">=</span> 
+            <span onmouseout="hideTip(event, 'fs188', 492)" onmouseover="showTip(event, 'fs188', 492)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs180', 493)" onmouseover="showTip(event, 'fs180', 493)" class="i">updateActions</span><span class="o">.</span><span class="f">Add</span>(<span class="k">fun</span> () <span class="k">-&gt;</span> <span class="i">Mod</span><span class="o">.</span><span class="i">change</span> <span onmouseout="hideTip(event, 'fs187', 494)" onmouseover="showTip(event, 'fs187', 494)" class="i">p</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs183', 495)" onmouseover="showTip(event, 'fs183', 495)" class="i">m</span> <span onmouseout="hideTip(event, 'fs11', 496)" onmouseover="showTip(event, 'fs11', 496)" class="i">v</span>)
+            { <span onmouseout="hideTip(event, 'fs187', 497)" onmouseover="showTip(event, 'fs187', 497)" class="i">p</span> <span class="k">with</span>  <span onmouseout="hideTip(event, 'fs184', 498)" onmouseover="showTip(event, 'fs184', 498)" class="i">v</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs11', 499)" onmouseover="showTip(event, 'fs11', 499)" class="i">v</span> }
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs189', 500)" onmouseover="showTip(event, 'fs189', 500)" class="f">update</span> (<span onmouseout="hideTip(event, 'fs187', 501)" onmouseover="showTip(event, 'fs187', 501)" class="i">p</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs182', 502)" onmouseover="showTip(event, 'fs182', 502)" class="t">pref</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) <span onmouseout="hideTip(event, 'fs8', 503)" onmouseover="showTip(event, 'fs8', 503)" class="f">f</span> <span class="o">=</span>
+            <span class="k">let</span> <span onmouseout="hideTip(event, 'fs190', 504)" onmouseover="showTip(event, 'fs190', 504)" class="i">r</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs8', 505)" onmouseover="showTip(event, 'fs8', 505)" class="f">f</span> <span onmouseout="hideTip(event, 'fs187', 506)" onmouseover="showTip(event, 'fs187', 506)" class="i">p</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs184', 507)" onmouseover="showTip(event, 'fs184', 507)" class="i">v</span>
+            <span onmouseout="hideTip(event, 'fs186', 508)" onmouseover="showTip(event, 'fs186', 508)" class="f">set</span> <span onmouseout="hideTip(event, 'fs187', 509)" onmouseover="showTip(event, 'fs187', 509)" class="i">p</span> <span onmouseout="hideTip(event, 'fs190', 510)" onmouseover="showTip(event, 'fs190', 510)" class="i">r</span>
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs191', 511)" onmouseover="showTip(event, 'fs191', 511)" class="t">pmap</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">k</span>,<span class="o">&#39;</span><span class="i">v</span> <span class="k">when</span> <span class="o">&#39;</span><span class="i">k</span> <span class="o">:</span> <span class="i">equality</span> <span class="k">and</span> <span class="o">&#39;</span><span class="i">k</span> <span class="o">:</span> <span class="i">comparison</span><span class="o">&gt;</span> <span class="o">=</span> 
+        { <span onmouseout="hideTip(event, 'fs192', 512)" onmouseover="showTip(event, 'fs192', 512)" class="i">c</span> <span class="o">:</span> <span class="i">cmap</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">k</span>,<span class="o">&#39;</span><span class="i">v</span><span class="o">&gt;</span>; <span onmouseout="hideTip(event, 'fs193', 513)" onmouseover="showTip(event, 'fs193', 513)" class="i">map</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs46', 514)" onmouseover="showTip(event, 'fs46', 514)" class="t">Map</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">k</span>,<span class="o">&#39;</span><span class="i">v</span><span class="o">&gt;</span>; }
+    <span class="k">module</span> <span class="t">PMap</span> <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs194', 515)" onmouseover="showTip(event, 'fs194', 515)" class="f">ofList</span> <span onmouseout="hideTip(event, 'fs195', 516)" onmouseover="showTip(event, 'fs195', 516)" class="i">xs</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs192', 517)" onmouseover="showTip(event, 'fs192', 517)" class="i">c</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs175', 518)" onmouseover="showTip(event, 'fs175', 518)" class="i">CMap</span><span class="o">.</span><span class="i">ofList</span> <span onmouseout="hideTip(event, 'fs195', 519)" onmouseover="showTip(event, 'fs195', 519)" class="i">xs</span>;  <span class="i">map</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 520)" onmouseover="showTip(event, 'fs46', 520)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs80', 521)" onmouseover="showTip(event, 'fs80', 521)" class="f">ofList</span> <span onmouseout="hideTip(event, 'fs195', 522)" onmouseover="showTip(event, 'fs195', 522)" class="i">xs</span> }
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs196', 523)" onmouseover="showTip(event, 'fs196', 523)" class="f">empty</span> () <span class="o">=</span> <span onmouseout="hideTip(event, 'fs194', 524)" onmouseover="showTip(event, 'fs194', 524)" class="f">ofList</span> []
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs197', 525)" onmouseover="showTip(event, 'fs197', 525)" class="f">add</span> <span onmouseout="hideTip(event, 'fs198', 526)" onmouseover="showTip(event, 'fs198', 526)" class="i">k</span> <span onmouseout="hideTip(event, 'fs199', 527)" onmouseover="showTip(event, 'fs199', 527)" class="i">v</span> <span onmouseout="hideTip(event, 'fs200', 528)" onmouseover="showTip(event, 'fs200', 528)" class="i">pmap</span> <span class="o">=</span> 
+            <span onmouseout="hideTip(event, 'fs188', 529)" onmouseover="showTip(event, 'fs188', 529)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs180', 530)" onmouseover="showTip(event, 'fs180', 530)" class="i">updateActions</span><span class="o">.</span><span class="f">Add</span>(<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs175', 531)" onmouseover="showTip(event, 'fs175', 531)" class="i">CMap</span><span class="o">.</span><span class="i">add</span> <span onmouseout="hideTip(event, 'fs198', 532)" onmouseover="showTip(event, 'fs198', 532)" class="i">k</span> <span onmouseout="hideTip(event, 'fs199', 533)" onmouseover="showTip(event, 'fs199', 533)" class="i">v</span> <span onmouseout="hideTip(event, 'fs200', 534)" onmouseover="showTip(event, 'fs200', 534)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs192', 535)" onmouseover="showTip(event, 'fs192', 535)" class="i">c</span> )
+            { <span onmouseout="hideTip(event, 'fs200', 536)" onmouseover="showTip(event, 'fs200', 536)" class="i">pmap</span> <span class="k">with</span> <span class="i">map</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 537)" onmouseover="showTip(event, 'fs46', 537)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs13', 538)" onmouseover="showTip(event, 'fs13', 538)" class="f">add</span> <span onmouseout="hideTip(event, 'fs198', 539)" onmouseover="showTip(event, 'fs198', 539)" class="i">k</span> <span onmouseout="hideTip(event, 'fs199', 540)" onmouseover="showTip(event, 'fs199', 540)" class="i">v</span> <span onmouseout="hideTip(event, 'fs200', 541)" onmouseover="showTip(event, 'fs200', 541)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs201', 542)" onmouseover="showTip(event, 'fs201', 542)" class="i">map</span> }
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs202', 543)" onmouseover="showTip(event, 'fs202', 543)" class="f">update</span> (<span onmouseout="hideTip(event, 'fs203', 544)" onmouseover="showTip(event, 'fs203', 544)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">v</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">v</span>) (<span onmouseout="hideTip(event, 'fs204', 545)" onmouseover="showTip(event, 'fs204', 545)" class="i">k</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">k</span>) <span onmouseout="hideTip(event, 'fs205', 546)" onmouseover="showTip(event, 'fs205', 546)" class="i">pmap</span> <span class="o">=</span> 
+            <span class="k">let</span> <span onmouseout="hideTip(event, 'fs206', 547)" onmouseover="showTip(event, 'fs206', 547)" class="i">v</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs203', 548)" onmouseover="showTip(event, 'fs203', 548)" class="f">f</span> (<span onmouseout="hideTip(event, 'fs46', 549)" onmouseover="showTip(event, 'fs46', 549)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs12', 550)" onmouseover="showTip(event, 'fs12', 550)" class="f">find</span> <span onmouseout="hideTip(event, 'fs204', 551)" onmouseover="showTip(event, 'fs204', 551)" class="i">k</span> <span onmouseout="hideTip(event, 'fs205', 552)" onmouseover="showTip(event, 'fs205', 552)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs193', 553)" onmouseover="showTip(event, 'fs193', 553)" class="i">map</span>)
+            <span onmouseout="hideTip(event, 'fs188', 554)" onmouseover="showTip(event, 'fs188', 554)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs180', 555)" onmouseover="showTip(event, 'fs180', 555)" class="i">updateActions</span><span class="o">.</span><span class="f">Add</span>(<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs175', 556)" onmouseover="showTip(event, 'fs175', 556)" class="i">CMap</span><span class="o">.</span><span class="i">remove</span> <span onmouseout="hideTip(event, 'fs204', 557)" onmouseover="showTip(event, 'fs204', 557)" class="i">k</span> <span onmouseout="hideTip(event, 'fs205', 558)" onmouseover="showTip(event, 'fs205', 558)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs192', 559)" onmouseover="showTip(event, 'fs192', 559)" class="i">c</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs132', 560)" onmouseover="showTip(event, 'fs132', 560)" class="f">ignore</span>; <span onmouseout="hideTip(event, 'fs175', 561)" onmouseover="showTip(event, 'fs175', 561)" class="i">CMap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs197', 562)" onmouseover="showTip(event, 'fs197', 562)" class="i">add</span> <span onmouseout="hideTip(event, 'fs204', 563)" onmouseover="showTip(event, 'fs204', 563)" class="i">k</span> <span onmouseout="hideTip(event, 'fs206', 564)" onmouseover="showTip(event, 'fs206', 564)" class="i">v</span> <span onmouseout="hideTip(event, 'fs205', 565)" onmouseover="showTip(event, 'fs205', 565)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs192', 566)" onmouseover="showTip(event, 'fs192', 566)" class="i">c</span> )
+            { <span onmouseout="hideTip(event, 'fs205', 567)" onmouseover="showTip(event, 'fs205', 567)" class="i">pmap</span> <span class="k">with</span> <span class="i">map</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs46', 568)" onmouseover="showTip(event, 'fs46', 568)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs7', 569)" onmouseover="showTip(event, 'fs7', 569)" class="f">update</span> <span onmouseout="hideTip(event, 'fs203', 570)" onmouseover="showTip(event, 'fs203', 570)" class="f">f</span> <span onmouseout="hideTip(event, 'fs204', 571)" onmouseover="showTip(event, 'fs204', 571)" class="i">k</span> <span onmouseout="hideTip(event, 'fs205', 572)" onmouseover="showTip(event, 'fs205', 572)" class="i">pmap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs193', 573)" onmouseover="showTip(event, 'fs193', 573)" class="i">map</span> }
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs207', 574)" onmouseover="showTip(event, 'fs207', 574)" class="t">pset</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span> <span class="k">when</span> <span class="o">&#39;</span><span class="i">a</span> <span class="o">:</span> <span class="i">comparison</span> <span class="o">&gt;</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs208', 575)" onmouseover="showTip(event, 'fs208', 575)" class="i">c</span> <span class="o">:</span> <span class="i">cset</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>; <span onmouseout="hideTip(event, 'fs209', 576)" onmouseover="showTip(event, 'fs209', 576)" class="i">set</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs43', 577)" onmouseover="showTip(event, 'fs43', 577)" class="t">Set</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>;  }
+    <span class="k">module</span> <span class="t">PSet</span> <span class="o">=</span>
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs210', 578)" onmouseover="showTip(event, 'fs210', 578)" class="f">ofList</span> <span onmouseout="hideTip(event, 'fs211', 579)" onmouseover="showTip(event, 'fs211', 579)" class="i">xs</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs208', 580)" onmouseover="showTip(event, 'fs208', 580)" class="i">c</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs171', 581)" onmouseover="showTip(event, 'fs171', 581)" class="i">CSet</span><span class="o">.</span><span class="i">ofList</span> <span onmouseout="hideTip(event, 'fs211', 582)" onmouseover="showTip(event, 'fs211', 582)" class="i">xs</span>; <span onmouseout="hideTip(event, 'fs148', 583)" onmouseover="showTip(event, 'fs148', 583)" class="i">set</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 584)" onmouseover="showTip(event, 'fs43', 584)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs212', 585)" onmouseover="showTip(event, 'fs212', 585)" class="f">ofList</span> <span onmouseout="hideTip(event, 'fs211', 586)" onmouseover="showTip(event, 'fs211', 586)" class="i">xs</span> }
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs213', 587)" onmouseover="showTip(event, 'fs213', 587)" class="f">empty</span> () <span class="o">=</span> <span onmouseout="hideTip(event, 'fs210', 588)" onmouseover="showTip(event, 'fs210', 588)" class="f">ofList</span> []
+        <span class="k">let</span> <span onmouseout="hideTip(event, 'fs214', 589)" onmouseover="showTip(event, 'fs214', 589)" class="f">add</span> <span onmouseout="hideTip(event, 'fs215', 590)" onmouseover="showTip(event, 'fs215', 590)" class="i">v</span> <span onmouseout="hideTip(event, 'fs216', 591)" onmouseover="showTip(event, 'fs216', 591)" class="i">pset</span> <span class="o">=</span> 
+            <span onmouseout="hideTip(event, 'fs188', 592)" onmouseover="showTip(event, 'fs188', 592)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs180', 593)" onmouseover="showTip(event, 'fs180', 593)" class="i">updateActions</span><span class="o">.</span><span class="f">Add</span>(<span class="k">fun</span> () <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs171', 594)" onmouseover="showTip(event, 'fs171', 594)" class="i">CSet</span><span class="o">.</span><span class="i">add</span> <span onmouseout="hideTip(event, 'fs215', 595)" onmouseover="showTip(event, 'fs215', 595)" class="i">v</span> <span onmouseout="hideTip(event, 'fs216', 596)" onmouseover="showTip(event, 'fs216', 596)" class="i">pset</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs208', 597)" onmouseover="showTip(event, 'fs208', 597)" class="i">c</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs132', 598)" onmouseover="showTip(event, 'fs132', 598)" class="f">ignore</span> )
+            { <span onmouseout="hideTip(event, 'fs216', 599)" onmouseover="showTip(event, 'fs216', 599)" class="i">pset</span> <span class="k">with</span> <span onmouseout="hideTip(event, 'fs148', 600)" onmouseover="showTip(event, 'fs148', 600)" class="i">set</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs43', 601)" onmouseover="showTip(event, 'fs43', 601)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs53', 602)" onmouseover="showTip(event, 'fs53', 602)" class="f">add</span> <span onmouseout="hideTip(event, 'fs215', 603)" onmouseover="showTip(event, 'fs215', 603)" class="i">v</span> <span onmouseout="hideTip(event, 'fs216', 604)" onmouseover="showTip(event, 'fs216', 604)" class="i">pset</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs209', 605)" onmouseover="showTip(event, 'fs209', 605)" class="i">set</span> }
+
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs217', 606)" onmouseover="showTip(event, 'fs217', 606)" class="t">PointSet</span>  <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs218', 607)" onmouseover="showTip(event, 'fs218', 607)" class="i">points</span>    <span class="o">:</span> <span onmouseout="hideTip(event, 'fs207', 608)" onmouseover="showTip(event, 'fs207', 608)" class="t">pset</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 609)" onmouseover="showTip(event, 'fs22', 609)" class="t">char</span><span class="o">&gt;</span> } 
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs219', 610)" onmouseover="showTip(event, 'fs219', 610)" class="t">PointSets</span> <span class="o">=</span> { <span onmouseout="hideTip(event, 'fs220', 611)" onmouseover="showTip(event, 'fs220', 611)" class="i">pointSets</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs191', 612)" onmouseover="showTip(event, 'fs191', 612)" class="t">pmap</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs47', 613)" onmouseover="showTip(event, 'fs47', 613)" class="t">string</span>,<span onmouseout="hideTip(event, 'fs217', 614)" onmouseover="showTip(event, 'fs217', 614)" class="t">PointSet</span><span class="o">&gt;</span> } 
+
+
+    <span class="k">type</span> <span onmouseout="hideTip(event, 'fs221', 615)" onmouseover="showTip(event, 'fs221', 615)" class="t">Scene</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs182', 616)" onmouseover="showTip(event, 'fs182', 616)" class="t">pref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs219', 617)" onmouseover="showTip(event, 'fs219', 617)" class="t">PointSets</span><span class="o">&gt;</span>  <span class="c">// the program contains one single mutable variable </span>
+
+    <span class="c">// adds a point to a given point set</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs222', 618)" onmouseover="showTip(event, 'fs222', 618)" class="f">addPoint</span> <span onmouseout="hideTip(event, 'fs51', 619)" onmouseover="showTip(event, 'fs51', 619)" class="i">p</span> { <span onmouseout="hideTip(event, 'fs223', 620)" onmouseover="showTip(event, 'fs223', 620)" class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs223', 621)" onmouseover="showTip(event, 'fs223', 621)" class="i">points</span> } <span class="o">=</span> { <span class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs224', 622)" onmouseover="showTip(event, 'fs224', 622)" class="t">PSet</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs214', 623)" onmouseover="showTip(event, 'fs214', 623)" class="f">add</span> <span onmouseout="hideTip(event, 'fs51', 624)" onmouseover="showTip(event, 'fs51', 624)" class="i">p</span> <span class="i">points</span> }
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs225', 625)" onmouseover="showTip(event, 'fs225', 625)" class="f">render</span> (<span onmouseout="hideTip(event, 'fs55', 626)" onmouseover="showTip(event, 'fs55', 626)" class="i">p</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs217', 627)" onmouseover="showTip(event, 'fs217', 627)" class="t">PointSet</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs56', 628)" onmouseover="showTip(event, 'fs56', 628)" class="t">list</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 629)" onmouseover="showTip(event, 'fs22', 629)" class="t">char</span><span class="o">&gt;</span> <span class="o">=</span>
+        <span onmouseout="hideTip(event, 'fs43', 630)" onmouseover="showTip(event, 'fs43', 630)" class="t">Set</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs57', 631)" onmouseover="showTip(event, 'fs57', 631)" class="f">foldBack</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs58', 632)" onmouseover="showTip(event, 'fs58', 632)" class="i">s</span> <span onmouseout="hideTip(event, 'fs59', 633)" onmouseover="showTip(event, 'fs59', 633)" class="i">xs</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs58', 634)" onmouseover="showTip(event, 'fs58', 634)" class="i">s</span><span class="o">::</span><span onmouseout="hideTip(event, 'fs59', 635)" onmouseover="showTip(event, 'fs59', 635)" class="i">xs</span>) <span onmouseout="hideTip(event, 'fs55', 636)" onmouseover="showTip(event, 'fs55', 636)" class="i">p</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs218', 637)" onmouseover="showTip(event, 'fs218', 637)" class="i">points</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs226', 638)" onmouseover="showTip(event, 'fs226', 638)" class="i">set</span> []
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs227', 639)" onmouseover="showTip(event, 'fs227', 639)" class="f">renderAll</span> (<span onmouseout="hideTip(event, 'fs61', 640)" onmouseover="showTip(event, 'fs61', 640)" class="i">ps</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs219', 641)" onmouseover="showTip(event, 'fs219', 641)" class="t">PointSets</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs56', 642)" onmouseover="showTip(event, 'fs56', 642)" class="t">list</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs22', 643)" onmouseover="showTip(event, 'fs22', 643)" class="t">char</span><span class="o">&gt;</span> <span class="o">=</span> 
+        [ <span class="k">for</span> (<span onmouseout="hideTip(event, 'fs62', 644)" onmouseover="showTip(event, 'fs62', 644)" class="i">k</span>,<span onmouseout="hideTip(event, 'fs63', 645)" onmouseover="showTip(event, 'fs63', 645)" class="i">v</span>) <span class="k">in</span> <span onmouseout="hideTip(event, 'fs61', 646)" onmouseover="showTip(event, 'fs61', 646)" class="i">ps</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs220', 647)" onmouseover="showTip(event, 'fs220', 647)" class="i">pointSets</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs228', 648)" onmouseover="showTip(event, 'fs228', 648)" class="i">map</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs46', 649)" onmouseover="showTip(event, 'fs46', 649)" class="t">Map</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs64', 650)" onmouseover="showTip(event, 'fs64', 650)" class="f">toSeq</span> <span class="k">do</span> <span class="k">yield!</span> <span onmouseout="hideTip(event, 'fs225', 651)" onmouseover="showTip(event, 'fs225', 651)" class="f">render</span> <span onmouseout="hideTip(event, 'fs63', 652)" onmouseover="showTip(event, 'fs63', 652)" class="i">v</span> ]
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs229', 653)" onmouseover="showTip(event, 'fs229', 653)" class="f">renderAdaptive</span> (<span onmouseout="hideTip(event, 'fs230', 654)" onmouseover="showTip(event, 'fs230', 654)" class="i">s</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs182', 655)" onmouseover="showTip(event, 'fs182', 655)" class="t">pref</span><span class="o">&lt;</span><span onmouseout="hideTip(event, 'fs219', 656)" onmouseover="showTip(event, 'fs219', 656)" class="t">PointSets</span><span class="o">&gt;</span>) <span class="o">=</span>
+        <span class="i">aset</span> {
+            <span class="k">let!</span> <span onmouseout="hideTip(event, 'fs230', 657)" onmouseover="showTip(event, 'fs230', 657)" class="i">s</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs230', 658)" onmouseover="showTip(event, 'fs230', 658)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs183', 659)" onmouseover="showTip(event, 'fs183', 659)" class="i">m</span>
+            <span class="k">for</span> (<span class="i">name</span>,<span class="i">ps</span>) <span class="k">in</span> <span onmouseout="hideTip(event, 'fs230', 660)" onmouseover="showTip(event, 'fs230', 660)" class="i">s</span><span class="o">.</span><span class="i">pointSets</span><span class="o">.</span><span class="i">c</span> <span class="o">|&gt;</span> <span class="i">AMap</span><span class="o">.</span><span class="i">toASet</span> <span class="k">do</span> 
+                <span class="k">for</span> <span class="i">p</span> <span class="k">in</span> <span onmouseout="hideTip(event, 'fs171', 661)" onmouseover="showTip(event, 'fs171', 661)" class="i">CSet</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs14', 662)" onmouseover="showTip(event, 'fs14', 662)" class="i">toASet</span> <span class="i">ps</span><span class="o">.</span><span class="i">points</span><span class="o">.</span><span class="i">c</span> <span class="k">do</span>
+                    <span class="k">yield</span> <span class="i">p</span>
+        }
+
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs231', 663)" onmouseover="showTip(event, 'fs231', 663)" class="f">emptyPointSet</span>  () <span class="o">=</span> { <span class="i">points</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs224', 664)" onmouseover="showTip(event, 'fs224', 664)" class="t">PSet</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs213', 665)" onmouseover="showTip(event, 'fs213', 665)" class="f">empty</span> (); }
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs232', 666)" onmouseover="showTip(event, 'fs232', 666)" class="i">scene0</span> <span class="o">=</span> { <span class="i">pointSets</span> <span class="o">=</span> [<span class="s">&quot;ps1&quot;</span>,<span onmouseout="hideTip(event, 'fs231', 667)" onmouseover="showTip(event, 'fs231', 667)" class="f">emptyPointSet</span> ()] <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs233', 668)" onmouseover="showTip(event, 'fs233', 668)" class="t">PMap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs194', 669)" onmouseover="showTip(event, 'fs194', 669)" class="f">ofList</span>  }  <span class="c">// contains one point set with no points</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs234', 670)" onmouseover="showTip(event, 'fs234', 670)" class="i">sceneRef</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs235', 671)" onmouseover="showTip(event, 'fs235', 671)" class="t">PRef</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs185', 672)" onmouseover="showTip(event, 'fs185', 672)" class="f">init</span> <span onmouseout="hideTip(event, 'fs232', 673)" onmouseover="showTip(event, 'fs232', 673)" class="i">scene0</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs236', 674)" onmouseover="showTip(event, 'fs236', 674)" class="i">adaptiveRenderResult</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs229', 675)" onmouseover="showTip(event, 'fs229', 675)" class="f">renderAdaptive</span> <span onmouseout="hideTip(event, 'fs234', 676)" onmouseover="showTip(event, 'fs234', 676)" class="i">sceneRef</span> <span class="o">|&gt;</span> <span class="i">ASet</span><span class="o">.</span><span class="i">toMod</span>
+    <span onmouseout="hideTip(event, 'fs76', 677)" onmouseover="showTip(event, 'fs76', 677)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs236', 678)" onmouseover="showTip(event, 'fs236', 678)" class="i">adaptiveRenderResult</span>) <span class="c">// []</span>
+
+    <span class="c">// type 1 change.</span>
+    <span onmouseout="hideTip(event, 'fs235', 679)" onmouseover="showTip(event, 'fs235', 679)" class="t">PRef</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs189', 680)" onmouseover="showTip(event, 'fs189', 680)" class="f">update</span> <span onmouseout="hideTip(event, 'fs234', 681)" onmouseover="showTip(event, 'fs234', 681)" class="i">sceneRef</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs82', 682)" onmouseover="showTip(event, 'fs82', 682)" class="i">s</span> <span class="k">-&gt;</span> { <span onmouseout="hideTip(event, 'fs82', 683)" onmouseover="showTip(event, 'fs82', 683)" class="i">s</span> <span class="k">with</span> <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs233', 684)" onmouseover="showTip(event, 'fs233', 684)" class="t">PMap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs202', 685)" onmouseover="showTip(event, 'fs202', 685)" class="f">update</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs34', 686)" onmouseover="showTip(event, 'fs34', 686)" class="i">ps</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs222', 687)" onmouseover="showTip(event, 'fs222', 687)" class="f">addPoint</span> <span class="s">&#39;a&#39;</span> <span onmouseout="hideTip(event, 'fs34', 688)" onmouseover="showTip(event, 'fs34', 688)" class="i">ps</span>) <span class="s">&quot;ps1&quot;</span> <span onmouseout="hideTip(event, 'fs82', 689)" onmouseover="showTip(event, 'fs82', 689)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs220', 690)" onmouseover="showTip(event, 'fs220', 690)" class="i">pointSets</span> })
+
+    <span onmouseout="hideTip(event, 'fs188', 691)" onmouseover="showTip(event, 'fs188', 691)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs181', 692)" onmouseover="showTip(event, 'fs181', 692)" class="f">updateAll</span> ()
+    <span onmouseout="hideTip(event, 'fs76', 693)" onmouseover="showTip(event, 'fs76', 693)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs236', 694)" onmouseover="showTip(event, 'fs236', 694)" class="i">adaptiveRenderResult</span>) <span class="c">// [&#39;a&#39;]</span>
+
+    <span onmouseout="hideTip(event, 'fs235', 695)" onmouseover="showTip(event, 'fs235', 695)" class="t">PRef</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs189', 696)" onmouseover="showTip(event, 'fs189', 696)" class="f">update</span> <span onmouseout="hideTip(event, 'fs234', 697)" onmouseover="showTip(event, 'fs234', 697)" class="i">sceneRef</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs82', 698)" onmouseover="showTip(event, 'fs82', 698)" class="i">s</span> <span class="k">-&gt;</span> { <span class="i">pointSets</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs233', 699)" onmouseover="showTip(event, 'fs233', 699)" class="t">PMap</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs197', 700)" onmouseover="showTip(event, 'fs197', 700)" class="f">add</span> <span class="s">&quot;ps2&quot;</span> (<span onmouseout="hideTip(event, 'fs222', 701)" onmouseover="showTip(event, 'fs222', 701)" class="f">addPoint</span> <span class="s">&#39;c&#39;</span> (<span onmouseout="hideTip(event, 'fs231', 702)" onmouseover="showTip(event, 'fs231', 702)" class="f">emptyPointSet</span> ())) <span onmouseout="hideTip(event, 'fs82', 703)" onmouseover="showTip(event, 'fs82', 703)" class="i">s</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs220', 704)" onmouseover="showTip(event, 'fs220', 704)" class="i">pointSets</span> } )
+
+    <span onmouseout="hideTip(event, 'fs188', 705)" onmouseover="showTip(event, 'fs188', 705)" class="t">PersistentAdaptive</span><span class="o">.</span><span onmouseout="hideTip(event, 'fs181', 706)" onmouseover="showTip(event, 'fs181', 706)" class="f">updateAll</span> ()
+    <span onmouseout="hideTip(event, 'fs76', 707)" onmouseover="showTip(event, 'fs76', 707)" class="f">printfn</span> <span class="s">&quot;</span><span class="pf">%A</span><span class="s">&quot;</span> (<span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs236', 708)" onmouseover="showTip(event, 'fs236', 708)" class="i">adaptiveRenderResult</span>) <span class="c">// [&#39;a&#39;;&#39;c&#39;]</span>
+</code></pre></td>
+</tr>
+</table>
+
+                <div class="tip" id="fs1">namespace System</div>
+<div class="tip" id="fs2">namespace System.Collections</div>
+<div class="tip" id="fs3">namespace System.Collections.Generic</div>
+<div class="tip" id="fs4">namespace System.Threading</div>
+<div class="tip" id="fs5">namespace System.Threading.Tasks</div>
+<div class="tip" id="fs6">Multiple items<br />module Map<br /><br />from Microsoft.FSharp.Collections<br /><br />--------------------<br />type Map&lt;&#39;Key,&#39;Value (requires comparison)&gt; =<br />&#160;&#160;interface IEnumerable<br />&#160;&#160;interface IComparable<br />&#160;&#160;interface IEnumerable&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface ICollection&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface IDictionary&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member Add : key:&#39;Key * value:&#39;Value -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member ContainsKey : key:&#39;Key -&gt; bool<br />&#160;&#160;override Equals : obj -&gt; bool<br />&#160;&#160;member Remove : key:&#39;Key -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;...<br /><br />Full name: Microsoft.FSharp.Collections.Map&lt;_,_&gt;<br /><br />--------------------<br />new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;</div>
+<div class="tip" id="fs7">val update : f:(&#39;a -&gt; &#39;a) -&gt; k:&#39;b -&gt; map:Map&lt;&#39;b,&#39;a&gt; -&gt; Map&lt;&#39;b,&#39;a&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.Map.update</div>
+<div class="tip" id="fs8">val f : (&#39;a -&gt; &#39;a)</div>
+<div class="tip" id="fs9">val k : &#39;b (requires comparison)</div>
+<div class="tip" id="fs10">val map : Map&lt;&#39;b,&#39;a&gt; (requires comparison)</div>
+<div class="tip" id="fs11">val v : &#39;a</div>
+<div class="tip" id="fs12">val find : key:&#39;Key -&gt; table:Map&lt;&#39;Key,&#39;T&gt; -&gt; &#39;T (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Map.find</div>
+<div class="tip" id="fs13">val add : key:&#39;Key -&gt; value:&#39;T -&gt; table:Map&lt;&#39;Key,&#39;T&gt; -&gt; Map&lt;&#39;Key,&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Map.add</div>
+<div class="tip" id="fs14">val toASet : a:&#39;a -&gt; &#39;b<br /><br />Full name: Mutable-vs-immutable.CSet.toASet</div>
+<div class="tip" id="fs15">val a : &#39;a</div>
+<div class="tip" id="fs16">val toAMap : a:&#39;a -&gt; &#39;b<br /><br />Full name: Mutable-vs-immutable.CMap.toAMap</div>
+<div class="tip" id="fs17">val toASet : a:&#39;a -&gt; &#39;b<br /><br />Full name: Mutable-vs-immutable.CMap.toASet</div>
+<div class="tip" id="fs18">namespace System.Linq</div>
+<div class="tip" id="fs19">Multiple items<br />type PointSet =<br />&#160;&#160;new : unit -&gt; PointSet<br />&#160;&#160;member AddPoint : c:char -&gt; unit<br />&#160;&#160;member RemovePoint : c:char -&gt; bool<br />&#160;&#160;member Render : unit -&gt; char list<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSet<br /><br />--------------------<br />new : unit -&gt; PointSet</div>
+<div class="tip" id="fs20">val content : List&lt;char&gt;</div>
+<div class="tip" id="fs21">Multiple items<br />type List&lt;&#39;T&gt; =<br />&#160;&#160;new : unit -&gt; List&lt;&#39;T&gt; + 2 overloads<br />&#160;&#160;member Add : item:&#39;T -&gt; unit<br />&#160;&#160;member AddRange : collection:IEnumerable&lt;&#39;T&gt; -&gt; unit<br />&#160;&#160;member AsReadOnly : unit -&gt; ReadOnlyCollection&lt;&#39;T&gt;<br />&#160;&#160;member BinarySearch : item:&#39;T -&gt; int + 2 overloads<br />&#160;&#160;member Capacity : int with get, set<br />&#160;&#160;member Clear : unit -&gt; unit<br />&#160;&#160;member Contains : item:&#39;T -&gt; bool<br />&#160;&#160;member ConvertAll&lt;&#39;TOutput&gt; : converter:Converter&lt;&#39;T, &#39;TOutput&gt; -&gt; List&lt;&#39;TOutput&gt;<br />&#160;&#160;member CopyTo : array:&#39;T[] -&gt; unit + 2 overloads<br />&#160;&#160;...<br />&#160;&#160;nested type Enumerator<br /><br />Full name: System.Collections.Generic.List&lt;_&gt;<br /><br />--------------------<br />List() : unit<br />List(capacity: int) : unit<br />List(collection: IEnumerable&lt;&#39;T&gt;) : unit</div>
+<div class="tip" id="fs22">Multiple items<br />val char : value:&#39;T -&gt; char (requires member op_Explicit)<br /><br />Full name: Microsoft.FSharp.Core.Operators.char<br /><br />--------------------<br />type char = Char<br /><br />Full name: Microsoft.FSharp.Core.char</div>
+<div class="tip" id="fs23">val x : PointSet</div>
+<div class="tip" id="fs24">member PointSet.AddPoint : c:char -&gt; unit<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSet.AddPoint</div>
+<div class="tip" id="fs25">val c : char</div>
+<div class="tip" id="fs26">List.Add(item: char) : unit</div>
+<div class="tip" id="fs27">member PointSet.RemovePoint : c:char -&gt; bool<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSet.RemovePoint</div>
+<div class="tip" id="fs28">List.Remove(item: char) : bool</div>
+<div class="tip" id="fs29">member PointSet.Render : unit -&gt; char list<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSet.Render</div>
+<div class="tip" id="fs30">Multiple items<br />type PointSets =<br />&#160;&#160;new : unit -&gt; PointSets<br />&#160;&#160;member AddPointSet : ps:PointSet -&gt; unit<br />&#160;&#160;member RemovePointSet : ps:PointSet -&gt; bool<br />&#160;&#160;member Render : unit -&gt; char list<br />&#160;&#160;member PointSets : List&lt;PointSet&gt;<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets<br /><br />--------------------<br />new : unit -&gt; PointSets</div>
+<div class="tip" id="fs31">val content : List&lt;PointSet&gt;</div>
+<div class="tip" id="fs32">val x : PointSets</div>
+<div class="tip" id="fs33">member PointSets.AddPointSet : ps:PointSet -&gt; unit<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets.AddPointSet</div>
+<div class="tip" id="fs34">val ps : PointSet</div>
+<div class="tip" id="fs35">List.Add(item: PointSet) : unit</div>
+<div class="tip" id="fs36">member PointSets.RemovePointSet : ps:PointSet -&gt; bool<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets.RemovePointSet</div>
+<div class="tip" id="fs37">List.Remove(item: PointSet) : bool</div>
+<div class="tip" id="fs38">Multiple items<br />member PointSets.PointSets : List&lt;PointSet&gt;<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets.PointSets<br /><br />--------------------<br />type PointSets =<br />&#160;&#160;new : unit -&gt; PointSets<br />&#160;&#160;member AddPointSet : ps:PointSet -&gt; unit<br />&#160;&#160;member RemovePointSet : ps:PointSet -&gt; bool<br />&#160;&#160;member Render : unit -&gt; char list<br />&#160;&#160;member PointSets : List&lt;PointSet&gt;<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets<br /><br />--------------------<br />new : unit -&gt; PointSets</div>
+<div class="tip" id="fs39">member PointSets.Render : unit -&gt; char list<br /><br />Full name: Mutable-vs-immutable.Imperative.PointSets.Render</div>
+<div class="tip" id="fs40">member PointSet.Render : unit -&gt; char list</div>
+<div class="tip" id="fs41">type PointSet =<br />&#160;&#160;{points: Set&lt;char&gt;;}<br /><br />Full name: Mutable-vs-immutable.Functional.PointSet</div>
+<div class="tip" id="fs42">PointSet.points: Set&lt;char&gt;</div>
+<div class="tip" id="fs43">Multiple items<br />module Set<br /><br />from Microsoft.FSharp.Collections<br /><br />--------------------<br />type Set&lt;&#39;T (requires comparison)&gt; =<br />&#160;&#160;interface IComparable<br />&#160;&#160;interface IEnumerable<br />&#160;&#160;interface IEnumerable&lt;&#39;T&gt;<br />&#160;&#160;interface ICollection&lt;&#39;T&gt;<br />&#160;&#160;new : elements:seq&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt;<br />&#160;&#160;member Add : value:&#39;T -&gt; Set&lt;&#39;T&gt;<br />&#160;&#160;member Contains : value:&#39;T -&gt; bool<br />&#160;&#160;override Equals : obj -&gt; bool<br />&#160;&#160;member IsProperSubsetOf : otherSet:Set&lt;&#39;T&gt; -&gt; bool<br />&#160;&#160;member IsProperSupersetOf : otherSet:Set&lt;&#39;T&gt; -&gt; bool<br />&#160;&#160;...<br /><br />Full name: Microsoft.FSharp.Collections.Set&lt;_&gt;<br /><br />--------------------<br />new : elements:seq&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt;</div>
+<div class="tip" id="fs44">type PointSets =<br />&#160;&#160;{pointSets: Map&lt;string,PointSet&gt;;}<br /><br />Full name: Mutable-vs-immutable.Functional.PointSets</div>
+<div class="tip" id="fs45">PointSets.pointSets: Map&lt;string,PointSet&gt;</div>
+<div class="tip" id="fs46">Multiple items<br />module Map<br /><br />from Mutable-vs-immutable<br /><br />--------------------<br />module Map<br /><br />from Microsoft.FSharp.Collections<br /><br />--------------------<br />type Map&lt;&#39;Key,&#39;Value (requires comparison)&gt; =<br />&#160;&#160;interface IEnumerable<br />&#160;&#160;interface IComparable<br />&#160;&#160;interface IEnumerable&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface ICollection&lt;KeyValuePair&lt;&#39;Key,&#39;Value&gt;&gt;<br />&#160;&#160;interface IDictionary&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member Add : key:&#39;Key * value:&#39;Value -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;member ContainsKey : key:&#39;Key -&gt; bool<br />&#160;&#160;override Equals : obj -&gt; bool<br />&#160;&#160;member Remove : key:&#39;Key -&gt; Map&lt;&#39;Key,&#39;Value&gt;<br />&#160;&#160;...<br /><br />Full name: Microsoft.FSharp.Collections.Map&lt;_,_&gt;<br /><br />--------------------<br />new : elements:seq&lt;&#39;Key * &#39;Value&gt; -&gt; Map&lt;&#39;Key,&#39;Value&gt;</div>
+<div class="tip" id="fs47">Multiple items<br />val string : value:&#39;T -&gt; string<br /><br />Full name: Microsoft.FSharp.Core.Operators.string<br /><br />--------------------<br />type string = String<br /><br />Full name: Microsoft.FSharp.Core.string</div>
+<div class="tip" id="fs48">type Scene = PointSets ref<br /><br />Full name: Mutable-vs-immutable.Functional.Scene</div>
+<div class="tip" id="fs49">Multiple items<br />val ref : value:&#39;T -&gt; &#39;T ref<br /><br />Full name: Microsoft.FSharp.Core.Operators.ref<br /><br />--------------------<br />type &#39;T ref = Ref&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Core.ref&lt;_&gt;</div>
+<div class="tip" id="fs50">val addPoint : p:char -&gt; PointSet -&gt; PointSet<br /><br />Full name: Mutable-vs-immutable.Functional.addPoint</div>
+<div class="tip" id="fs51">val p : char</div>
+<div class="tip" id="fs52">val points : Set&lt;char&gt;</div>
+<div class="tip" id="fs53">val add : value:&#39;T -&gt; set:Set&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Set.add</div>
+<div class="tip" id="fs54">val render : p:PointSet -&gt; char list<br /><br />Full name: Mutable-vs-immutable.Functional.render</div>
+<div class="tip" id="fs55">val p : PointSet</div>
+<div class="tip" id="fs56">type &#39;T list = List&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Collections.list&lt;_&gt;</div>
+<div class="tip" id="fs57">val foldBack : folder:(&#39;T -&gt; &#39;State -&gt; &#39;State) -&gt; set:Set&lt;&#39;T&gt; -&gt; state:&#39;State -&gt; &#39;State (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Set.foldBack</div>
+<div class="tip" id="fs58">val s : char</div>
+<div class="tip" id="fs59">val xs : char list</div>
+<div class="tip" id="fs60">val renderAll : ps:PointSets -&gt; char list<br /><br />Full name: Mutable-vs-immutable.Functional.renderAll</div>
+<div class="tip" id="fs61">val ps : PointSets</div>
+<div class="tip" id="fs62">val k : string</div>
+<div class="tip" id="fs63">val v : PointSet</div>
+<div class="tip" id="fs64">val toSeq : table:Map&lt;&#39;Key,&#39;T&gt; -&gt; seq&lt;&#39;Key * &#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Map.toSeq</div>
+<div class="tip" id="fs65">val undoRedo : Stack&lt;PointSets&gt;<br /><br />Full name: Mutable-vs-immutable.Functional.undoRedo</div>
+<div class="tip" id="fs66">Multiple items<br />type Stack&lt;&#39;T&gt; =<br />&#160;&#160;new : unit -&gt; Stack&lt;&#39;T&gt; + 2 overloads<br />&#160;&#160;member Clear : unit -&gt; unit<br />&#160;&#160;member Contains : item:&#39;T -&gt; bool<br />&#160;&#160;member CopyTo : array:&#39;T[] * arrayIndex:int -&gt; unit<br />&#160;&#160;member Count : int<br />&#160;&#160;member GetEnumerator : unit -&gt; Enumerator&lt;&#39;T&gt;<br />&#160;&#160;member Peek : unit -&gt; &#39;T<br />&#160;&#160;member Pop : unit -&gt; &#39;T<br />&#160;&#160;member Push : item:&#39;T -&gt; unit<br />&#160;&#160;member ToArray : unit -&gt; &#39;T[]<br />&#160;&#160;...<br />&#160;&#160;nested type Enumerator<br /><br />Full name: System.Collections.Generic.Stack&lt;_&gt;<br /><br />--------------------<br />Stack() : unit<br />Stack(capacity: int) : unit<br />Stack(collection: IEnumerable&lt;&#39;T&gt;) : unit</div>
+<div class="tip" id="fs67">val performOp : f:(PointSets -&gt; PointSets) -&gt; s:Scene -&gt; unit<br /><br />Full name: Mutable-vs-immutable.Functional.performOp</div>
+<div class="tip" id="fs68">val f : (PointSets -&gt; PointSets)</div>
+<div class="tip" id="fs69">val s : Scene</div>
+<div class="tip" id="fs70">Stack.Push(item: PointSets) : unit</div>
+<div class="tip" id="fs71">val r : PointSets</div>
+<div class="tip" id="fs72">val undo : s:Scene -&gt; unit<br /><br />Full name: Mutable-vs-immutable.Functional.undo</div>
+<div class="tip" id="fs73">val old : PointSets</div>
+<div class="tip" id="fs74">Stack.Pop() : PointSets</div>
+<div class="tip" id="fs75">val renderNow : s:Scene -&gt; unit<br /><br />Full name: Mutable-vs-immutable.Functional.renderNow</div>
+<div class="tip" id="fs76">val printfn : format:Printf.TextWriterFormat&lt;&#39;T&gt; -&gt; &#39;T<br /><br />Full name: Microsoft.FSharp.Core.ExtraTopLevelOperators.printfn</div>
+<div class="tip" id="fs77">val emptyPointSet : PointSet<br /><br />Full name: Mutable-vs-immutable.Functional.emptyPointSet</div>
+<div class="tip" id="fs78">val empty&lt;&#39;T (requires comparison)&gt; : Set&lt;&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Set.empty</div>
+<div class="tip" id="fs79">val scene0 : PointSets<br /><br />Full name: Mutable-vs-immutable.Functional.scene0</div>
+<div class="tip" id="fs80">val ofList : elements:(&#39;Key * &#39;T) list -&gt; Map&lt;&#39;Key,&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Map.ofList</div>
+<div class="tip" id="fs81">val sceneIO : PointSets ref<br /><br />Full name: Mutable-vs-immutable.Functional.sceneIO</div>
+<div class="tip" id="fs82">val s : PointSets</div>
+<div class="tip" id="fs83">type PointSet =<br />&#160;&#160;{points: Set&lt;char&gt;;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative.PointSet</div>
+<div class="tip" id="fs84">type MutablePoints =<br />&#160;&#160;{mpoints: PointSet ref;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative.MutablePoints</div>
+<div class="tip" id="fs85">MutablePoints.mpoints: PointSet ref</div>
+<div class="tip" id="fs86">type PointSets =<br />&#160;&#160;{pointSets: List&lt;MutablePoints&gt;;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative.PointSets</div>
+<div class="tip" id="fs87">PointSets.pointSets: List&lt;MutablePoints&gt;</div>
+<div class="tip" id="fs88">type Scene = PointSets ref<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative.Scene</div>
+<div class="tip" id="fs89">type PointSet =<br />&#160;&#160;{points: Set&lt;char&gt;;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.PointSet</div>
+<div class="tip" id="fs90">type MutablePoints =<br />&#160;&#160;{mpoints: PointSet ref;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.MutablePoints</div>
+<div class="tip" id="fs91">type PointSets =<br />&#160;&#160;{pointSets: Map&lt;string,MutablePoints&gt;;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.PointSets</div>
+<div class="tip" id="fs92">PointSets.pointSets: Map&lt;string,MutablePoints&gt;</div>
+<div class="tip" id="fs93">type Scene = PointSets ref<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.Scene</div>
+<div class="tip" id="fs94">val addPoint : p:char -&gt; points:MutablePoints -&gt; unit<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.addPoint</div>
+<div class="tip" id="fs95">val points : MutablePoints</div>
+<div class="tip" id="fs96">val oldPc : PointSet</div>
+<div class="tip" id="fs97">val updatedPc : PointSet</div>
+<div class="tip" id="fs98">val ps1 : MutablePoints<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.ps1</div>
+<div class="tip" id="fs99">val scene0 : PointSets<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.scene0</div>
+<div class="tip" id="fs100">type Cache = unit<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.Cache</div>
+<div class="tip" id="fs101">type unit = Unit<br /><br />Full name: Microsoft.FSharp.Core.unit</div>
+<div class="tip" id="fs102">type MutablePointsCached =<br />&#160;&#160;{mpoints: PointSet ref;<br />&#160;&#160;&#160;renderCache: Cache;<br />&#160;&#160;&#160;undoRedo: Stack&lt;PointSet&gt;;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.MutablePointsCached</div>
+<div class="tip" id="fs103">MutablePointsCached.mpoints: PointSet ref</div>
+<div class="tip" id="fs104">MutablePointsCached.renderCache: Cache</div>
+<div class="tip" id="fs105">MutablePointsCached.undoRedo: Stack&lt;PointSet&gt;</div>
+<div class="tip" id="fs106">type PointSetsCached =<br />&#160;&#160;{pointSets: Map&lt;string,MutablePoints&gt;;<br />&#160;&#160;&#160;renderCache: Cache;}<br /><br />Full name: Mutable-vs-immutable.FunctionalImperative2.PointSetsCached</div>
+<div class="tip" id="fs107">PointSetsCached.pointSets: Map&lt;string,MutablePoints&gt;</div>
+<div class="tip" id="fs108">PointSetsCached.renderCache: Cache</div>
+<div class="tip" id="fs109">namespace System.Diagnostics</div>
+<div class="tip" id="fs110">type ISnapshot =<br />&#160;&#160;interface<br />&#160;&#160;&#160;&#160;abstract member Restore : unit -&gt; unit<br />&#160;&#160;end<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ISnapshot</div>
+<div class="tip" id="fs111">abstract member ISnapshot.Restore : unit -&gt; unit<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ISnapshot.Restore</div>
+<div class="tip" id="fs112">type ISnapshotThingy =<br />&#160;&#160;interface<br />&#160;&#160;&#160;&#160;abstract member NewSnapshot : unit -&gt; ISnapshot<br />&#160;&#160;end<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ISnapshotThingy</div>
+<div class="tip" id="fs113">abstract member ISnapshotThingy.NewSnapshot : unit -&gt; ISnapshot<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ISnapshotThingy.NewSnapshot</div>
+<div class="tip" id="fs114">Multiple items<br />type Snapshot =<br />&#160;&#160;interface ISnapshot<br />&#160;&#160;new : inner:ISnapshot list -&gt; Snapshot<br />&#160;&#160;member Restore : unit -&gt; unit<br />&#160;&#160;member Count : int<br /><br />Full name: Mutable-vs-immutable.UndoRedo.Snapshot<br /><br />--------------------<br />new : inner:ISnapshot list -&gt; Snapshot</div>
+<div class="tip" id="fs115">val inner : ISnapshot list</div>
+<div class="tip" id="fs116">val x : Snapshot</div>
+<div class="tip" id="fs117">member Snapshot.Restore : unit -&gt; unit<br /><br />Full name: Mutable-vs-immutable.UndoRedo.Snapshot.Restore</div>
+<div class="tip" id="fs118">val i : ISnapshot</div>
+<div class="tip" id="fs119">abstract member ISnapshot.Restore : unit -&gt; unit</div>
+<div class="tip" id="fs120">member Snapshot.Count : int<br /><br />Full name: Mutable-vs-immutable.UndoRedo.Snapshot.Count</div>
+<div class="tip" id="fs121">val length : list:&#39;T list -&gt; int<br /><br />Full name: Microsoft.FSharp.Collections.List.length</div>
+<div class="tip" id="fs122">override Snapshot.Restore : unit -&gt; unit<br /><br />Full name: Mutable-vs-immutable.UndoRedo.Snapshot.Restore</div>
+<div class="tip" id="fs123">member Snapshot.Restore : unit -&gt; unit</div>
+<div class="tip" id="fs124">Multiple items<br />type UndoRedoScope =<br />&#160;&#160;new : unit -&gt; UndoRedoScope<br />&#160;&#160;member Changed : o:ISnapshotThingy -&gt; unit<br />&#160;&#160;member Snapshot : unit -&gt; Snapshot<br /><br />Full name: Mutable-vs-immutable.UndoRedo.UndoRedoScope<br /><br />--------------------<br />new : unit -&gt; UndoRedoScope</div>
+<div class="tip" id="fs125">val dirty : HashSet&lt;ISnapshotThingy&gt;</div>
+<div class="tip" id="fs126">Multiple items<br />type HashSet&lt;&#39;T&gt; =<br />&#160;&#160;new : unit -&gt; HashSet&lt;&#39;T&gt; + 3 overloads<br />&#160;&#160;member Add : item:&#39;T -&gt; bool<br />&#160;&#160;member Clear : unit -&gt; unit<br />&#160;&#160;member Comparer : IEqualityComparer&lt;&#39;T&gt;<br />&#160;&#160;member Contains : item:&#39;T -&gt; bool<br />&#160;&#160;member CopyTo : array:&#39;T[] -&gt; unit + 2 overloads<br />&#160;&#160;member Count : int<br />&#160;&#160;member ExceptWith : other:IEnumerable&lt;&#39;T&gt; -&gt; unit<br />&#160;&#160;member GetEnumerator : unit -&gt; Enumerator&lt;&#39;T&gt;<br />&#160;&#160;member GetObjectData : info:SerializationInfo * context:StreamingContext -&gt; unit<br />&#160;&#160;...<br />&#160;&#160;nested type Enumerator<br /><br />Full name: System.Collections.Generic.HashSet&lt;_&gt;<br /><br />--------------------<br />HashSet() : unit<br />HashSet(comparer: IEqualityComparer&lt;&#39;T&gt;) : unit<br />HashSet(collection: IEnumerable&lt;&#39;T&gt;) : unit<br />HashSet(collection: IEnumerable&lt;&#39;T&gt;, comparer: IEqualityComparer&lt;&#39;T&gt;) : unit</div>
+<div class="tip" id="fs127">val x : UndoRedoScope</div>
+<div class="tip" id="fs128">member UndoRedoScope.Changed : o:ISnapshotThingy -&gt; unit<br /><br />Full name: Mutable-vs-immutable.UndoRedo.UndoRedoScope.Changed</div>
+<div class="tip" id="fs129">val o : ISnapshotThingy</div>
+<div class="tip" id="fs130">val lock : lockObject:&#39;Lock -&gt; action:(unit -&gt; &#39;T) -&gt; &#39;T (requires reference type)<br /><br />Full name: Microsoft.FSharp.Core.Operators.lock</div>
+<div class="tip" id="fs131">HashSet.Add(item: ISnapshotThingy) : bool</div>
+<div class="tip" id="fs132">val ignore : value:&#39;T -&gt; unit<br /><br />Full name: Microsoft.FSharp.Core.Operators.ignore</div>
+<div class="tip" id="fs133">Multiple items<br />member UndoRedoScope.Snapshot : unit -&gt; Snapshot<br /><br />Full name: Mutable-vs-immutable.UndoRedo.UndoRedoScope.Snapshot<br /><br />--------------------<br />type Snapshot =<br />&#160;&#160;interface ISnapshot<br />&#160;&#160;new : inner:ISnapshot list -&gt; Snapshot<br />&#160;&#160;member Restore : unit -&gt; unit<br />&#160;&#160;member Count : int<br /><br />Full name: Mutable-vs-immutable.UndoRedo.Snapshot<br /><br />--------------------<br />new : inner:ISnapshot list -&gt; Snapshot</div>
+<div class="tip" id="fs134">val dirty : ISnapshotThingy list</div>
+<div class="tip" id="fs135">val res : ISnapshotThingy []</div>
+<div class="tip" id="fs136">(extension) IEnumerable.ToArray&lt;&#39;TSource&gt;() : &#39;TSource []</div>
+<div class="tip" id="fs137">HashSet.Clear() : unit</div>
+<div class="tip" id="fs138">type Array =<br />&#160;&#160;member Clone : unit -&gt; obj<br />&#160;&#160;member CopyTo : array:Array * index:int -&gt; unit + 1 overload<br />&#160;&#160;member GetEnumerator : unit -&gt; IEnumerator<br />&#160;&#160;member GetLength : dimension:int -&gt; int<br />&#160;&#160;member GetLongLength : dimension:int -&gt; int64<br />&#160;&#160;member GetLowerBound : dimension:int -&gt; int<br />&#160;&#160;member GetUpperBound : dimension:int -&gt; int<br />&#160;&#160;member GetValue : [&lt;ParamArray&gt;] indices:int[] -&gt; obj + 7 overloads<br />&#160;&#160;member Initialize : unit -&gt; unit<br />&#160;&#160;member IsFixedSize : bool<br />&#160;&#160;...<br /><br />Full name: System.Array</div>
+<div class="tip" id="fs139">val toList : array:&#39;T [] -&gt; &#39;T list<br /><br />Full name: Microsoft.FSharp.Collections.Array.toList</div>
+<div class="tip" id="fs140">val map : mapping:(&#39;T -&gt; &#39;U) -&gt; list:&#39;T list -&gt; &#39;U list<br /><br />Full name: Microsoft.FSharp.Collections.List.map</div>
+<div class="tip" id="fs141">val d : ISnapshotThingy</div>
+<div class="tip" id="fs142">abstract member ISnapshotThingy.NewSnapshot : unit -&gt; ISnapshot</div>
+<div class="tip" id="fs143">Multiple items<br />type AutoOpenAttribute =<br />&#160;&#160;inherit Attribute<br />&#160;&#160;new : unit -&gt; AutoOpenAttribute<br />&#160;&#160;new : path:string -&gt; AutoOpenAttribute<br />&#160;&#160;member Path : string<br /><br />Full name: Microsoft.FSharp.Core.AutoOpenAttribute<br /><br />--------------------<br />new : unit -&gt; AutoOpenAttribute<br />new : path:string -&gt; AutoOpenAttribute</div>
+<div class="tip" id="fs144">Multiple items<br />type UndoRedoModRef&lt;&#39;a&gt; =<br />&#160;&#160;inherit obj<br />&#160;&#160;interface obj<br />&#160;&#160;interface ISnapshotThingy<br />&#160;&#160;new : scope:UndoRedoScope * value:&#39;a -&gt; UndoRedoModRef&lt;&#39;a&gt;<br />&#160;&#160;override Compute : unit -&gt; &#39;b<br />&#160;&#160;member Value : &#39;b<br />&#160;&#160;override Value : &#39;b<br />&#160;&#160;member Value : &#39;b with set<br />&#160;&#160;override Value : &#39;b with set<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef&lt;_&gt;<br /><br />--------------------<br />new : scope:UndoRedoScope * value:&#39;a -&gt; UndoRedoModRef&lt;&#39;a&gt;</div>
+<div class="tip" id="fs145">val scope : UndoRedoScope</div>
+<div class="tip" id="fs146">val value : &#39;a</div>
+<div class="tip" id="fs147">member UndoRedoModRef.Value : &#39;b with set<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef`1.Value</div>
+<div class="tip" id="fs148">val set : elements:seq&lt;&#39;T&gt; -&gt; Set&lt;&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Core.ExtraTopLevelOperators.set</div>
+<div class="tip" id="fs149">override UndoRedoModRef.NewSnapshot : unit -&gt; ISnapshot<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef`1.NewSnapshot</div>
+<div class="tip" id="fs150">override UndoRedoModRef.Value : &#39;b with set<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef`1.Value</div>
+<div class="tip" id="fs151">override UndoRedoModRef.Value : &#39;b<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef`1.Value</div>
+<div class="tip" id="fs152">override UndoRedoModRef.Compute : unit -&gt; &#39;b<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.UndoRedoModRef`1.Compute</div>
+<div class="tip" id="fs153">member UndoRedoScope.initMod : v:&#39;a -&gt; &#39;a0<br /><br />Full name: Mutable-vs-immutable.UndoRedo.ScopeExtensions.initMod</div>
+<div class="tip" id="fs154">val res : UndoRedoModRef&lt;&#39;a&gt;</div>
+<div class="tip" id="fs155">member UndoRedoScope.Changed : o:ISnapshotThingy -&gt; unit</div>
+<div class="tip" id="fs156">module SimpleTest<br /><br />from Mutable-vs-immutable.UndoRedo</div>
+<div class="tip" id="fs157">val run : unit -&gt; unit<br /><br />Full name: Mutable-vs-immutable.UndoRedo.SimpleTest.run</div>
+<div class="tip" id="fs158">val m : obj</div>
+<div class="tip" id="fs159">member UndoRedoScope.initMod : v:&#39;a -&gt; &#39;a0</div>
+<div class="tip" id="fs160">val d : obj</div>
+<div class="tip" id="fs161">val s0 : Snapshot</div>
+<div class="tip" id="fs162">member UndoRedoScope.Snapshot : unit -&gt; Snapshot</div>
+<div class="tip" id="fs163">val s1 : Snapshot</div>
+<div class="tip" id="fs164">module UndoRedo<br /><br />from Mutable-vs-immutable</div>
+<div class="tip" id="fs165">type PointSet =<br />&#160;&#160;{points: obj;}<br /><br />Full name: Mutable-vs-immutable.Adaptive.PointSet</div>
+<div class="tip" id="fs166">PointSet.points: obj</div>
+<div class="tip" id="fs167">type PointSets =<br />&#160;&#160;{pointSets: obj;}<br /><br />Full name: Mutable-vs-immutable.Adaptive.PointSets</div>
+<div class="tip" id="fs168">PointSets.pointSets: obj</div>
+<div class="tip" id="fs169">val renderAdaptive : p:PointSets -&gt; &#39;a<br /><br />Full name: Mutable-vs-immutable.Adaptive.renderAdaptive</div>
+<div class="tip" id="fs170">val p : PointSets</div>
+<div class="tip" id="fs171">module CSet<br /><br />from Mutable-vs-immutable</div>
+<div class="tip" id="fs172">val scope : UndoRedoScope<br /><br />Full name: Mutable-vs-immutable.Adaptive.scope</div>
+<div class="tip" id="fs173">val points : PointSet<br /><br />Full name: Mutable-vs-immutable.Adaptive.points</div>
+<div class="tip" id="fs174">val scene : PointSets<br /><br />Full name: Mutable-vs-immutable.Adaptive.scene</div>
+<div class="tip" id="fs175">module CMap<br /><br />from Mutable-vs-immutable</div>
+<div class="tip" id="fs176">val renderedScene : obj<br /><br />Full name: Mutable-vs-immutable.Adaptive.renderedScene</div>
+<div class="tip" id="fs177">val snapshot : Snapshot<br /><br />Full name: Mutable-vs-immutable.Adaptive.snapshot</div>
+<div class="tip" id="fs178">val newPs : PointSet<br /><br />Full name: Mutable-vs-immutable.Adaptive.newPs</div>
+<div class="tip" id="fs179">module PersistentAdaptive<br /><br />from Mutable-vs-immutable</div>
+<div class="tip" id="fs180">val updateActions : List&lt;(unit -&gt; unit)&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PersistentAdaptive.updateActions</div>
+<div class="tip" id="fs181">val updateAll : unit -&gt; &#39;a<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PersistentAdaptive.updateAll</div>
+<div class="tip" id="fs182">type pref&lt;&#39;a&gt; =<br />&#160;&#160;{m: obj;<br />&#160;&#160;&#160;v: &#39;a;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pref&lt;_&gt;</div>
+<div class="tip" id="fs183">pref.m: obj</div>
+<div class="tip" id="fs184">pref.v: &#39;a</div>
+<div class="tip" id="fs185">val init : v:&#39;a -&gt; pref&lt;&#39;a&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PRef.init</div>
+<div class="tip" id="fs186">val set : p:pref&lt;&#39;a&gt; -&gt; v:&#39;a -&gt; pref&lt;&#39;a&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PRef.set</div>
+<div class="tip" id="fs187">val p : pref&lt;&#39;a&gt;</div>
+<div class="tip" id="fs188">module PersistentAdaptive<br /><br />from Mutable-vs-immutable.PersistentAdaptive</div>
+<div class="tip" id="fs189">val update : p:pref&lt;&#39;a&gt; -&gt; f:(&#39;a -&gt; &#39;a) -&gt; pref&lt;&#39;a&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PRef.update</div>
+<div class="tip" id="fs190">val r : &#39;a</div>
+<div class="tip" id="fs191">type pmap&lt;&#39;k,&#39;v (requires comparison)&gt; =<br />&#160;&#160;{c: obj;<br />&#160;&#160;&#160;map: Map&lt;&#39;k,&#39;v&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pmap&lt;_,_&gt;</div>
+<div class="tip" id="fs192">pmap.c: obj</div>
+<div class="tip" id="fs193">pmap.map: Map&lt;&#39;k,&#39;v&gt;</div>
+<div class="tip" id="fs194">val ofList : xs:(&#39;a * &#39;b) list -&gt; pmap&lt;&#39;a,&#39;b&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PMap.ofList</div>
+<div class="tip" id="fs195">val xs : (&#39;a * &#39;b) list (requires comparison)</div>
+<div class="tip" id="fs196">val empty : unit -&gt; pmap&lt;&#39;a,&#39;b&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PMap.empty</div>
+<div class="tip" id="fs197">val add : k:&#39;a -&gt; v:&#39;b -&gt; pmap:pmap&lt;&#39;a,&#39;b&gt; -&gt; pmap&lt;&#39;a,&#39;b&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PMap.add</div>
+<div class="tip" id="fs198">val k : &#39;a (requires comparison)</div>
+<div class="tip" id="fs199">val v : &#39;b</div>
+<div class="tip" id="fs200">Multiple items<br />val pmap : pmap&lt;&#39;a,&#39;b&gt; (requires comparison)<br /><br />--------------------<br />type pmap&lt;&#39;k,&#39;v (requires comparison)&gt; =<br />&#160;&#160;{c: obj;<br />&#160;&#160;&#160;map: Map&lt;&#39;k,&#39;v&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pmap&lt;_,_&gt;</div>
+<div class="tip" id="fs201">pmap.map: Map&lt;&#39;a,&#39;b&gt;</div>
+<div class="tip" id="fs202">val update : f:(&#39;v -&gt; &#39;v) -&gt; k:&#39;k -&gt; pmap:pmap&lt;&#39;k,&#39;v&gt; -&gt; pmap&lt;&#39;k,&#39;v&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PMap.update</div>
+<div class="tip" id="fs203">val f : (&#39;v -&gt; &#39;v)</div>
+<div class="tip" id="fs204">val k : &#39;k (requires comparison)</div>
+<div class="tip" id="fs205">Multiple items<br />val pmap : pmap&lt;&#39;k,&#39;v&gt; (requires comparison)<br /><br />--------------------<br />type pmap&lt;&#39;k,&#39;v (requires comparison)&gt; =<br />&#160;&#160;{c: obj;<br />&#160;&#160;&#160;map: Map&lt;&#39;k,&#39;v&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pmap&lt;_,_&gt;</div>
+<div class="tip" id="fs206">val v : &#39;v</div>
+<div class="tip" id="fs207">type pset&lt;&#39;a (requires comparison)&gt; =<br />&#160;&#160;{c: obj;<br />&#160;&#160;&#160;set: Set&lt;&#39;a&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pset&lt;_&gt;</div>
+<div class="tip" id="fs208">pset.c: obj</div>
+<div class="tip" id="fs209">pset.set: Set&lt;&#39;a&gt;</div>
+<div class="tip" id="fs210">val ofList : xs:&#39;a list -&gt; pset&lt;&#39;a&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PSet.ofList</div>
+<div class="tip" id="fs211">val xs : &#39;a list (requires comparison)</div>
+<div class="tip" id="fs212">val ofList : elements:&#39;T list -&gt; Set&lt;&#39;T&gt; (requires comparison)<br /><br />Full name: Microsoft.FSharp.Collections.Set.ofList</div>
+<div class="tip" id="fs213">val empty : unit -&gt; pset&lt;&#39;a&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PSet.empty</div>
+<div class="tip" id="fs214">val add : v:&#39;a -&gt; pset:pset&lt;&#39;a&gt; -&gt; pset&lt;&#39;a&gt; (requires comparison)<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PSet.add</div>
+<div class="tip" id="fs215">val v : &#39;a (requires comparison)</div>
+<div class="tip" id="fs216">Multiple items<br />val pset : pset&lt;&#39;a&gt; (requires comparison)<br /><br />--------------------<br />type pset&lt;&#39;a (requires comparison)&gt; =<br />&#160;&#160;{c: obj;<br />&#160;&#160;&#160;set: Set&lt;&#39;a&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.pset&lt;_&gt;</div>
+<div class="tip" id="fs217">type PointSet =<br />&#160;&#160;{points: pset&lt;char&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PointSet</div>
+<div class="tip" id="fs218">PointSet.points: pset&lt;char&gt;</div>
+<div class="tip" id="fs219">type PointSets =<br />&#160;&#160;{pointSets: pmap&lt;string,PointSet&gt;;}<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.PointSets</div>
+<div class="tip" id="fs220">PointSets.pointSets: pmap&lt;string,PointSet&gt;</div>
+<div class="tip" id="fs221">type Scene = pref&lt;PointSets&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.Scene</div>
+<div class="tip" id="fs222">val addPoint : p:char -&gt; PointSet -&gt; PointSet<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.addPoint</div>
+<div class="tip" id="fs223">val points : pset&lt;char&gt;</div>
+<div class="tip" id="fs224">module PSet<br /><br />from Mutable-vs-immutable.PersistentAdaptive</div>
+<div class="tip" id="fs225">val render : p:PointSet -&gt; char list<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.render</div>
+<div class="tip" id="fs226">pset.set: Set&lt;char&gt;</div>
+<div class="tip" id="fs227">val renderAll : ps:PointSets -&gt; char list<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.renderAll</div>
+<div class="tip" id="fs228">pmap.map: Map&lt;string,PointSet&gt;</div>
+<div class="tip" id="fs229">val renderAdaptive : s:pref&lt;PointSets&gt; -&gt; &#39;a<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.renderAdaptive</div>
+<div class="tip" id="fs230">val s : pref&lt;PointSets&gt;</div>
+<div class="tip" id="fs231">val emptyPointSet : unit -&gt; PointSet<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.emptyPointSet</div>
+<div class="tip" id="fs232">val scene0 : PointSets<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.scene0</div>
+<div class="tip" id="fs233">module PMap<br /><br />from Mutable-vs-immutable.PersistentAdaptive</div>
+<div class="tip" id="fs234">val sceneRef : pref&lt;PointSets&gt;<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.sceneRef</div>
+<div class="tip" id="fs235">module PRef<br /><br />from Mutable-vs-immutable.PersistentAdaptive</div>
+<div class="tip" id="fs236">val adaptiveRenderResult : obj<br /><br />Full name: Mutable-vs-immutable.PersistentAdaptive.adaptiveRenderResult</div>
+
+            </div>
+            <div class="span1"></div>
+        </div>
+    </div>
+</body>
+</html>

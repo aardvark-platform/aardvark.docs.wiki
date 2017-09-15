@@ -77,8 +77,13 @@ Target "API" (fun () ->
 )
 
 Target "Docs" (fun () -> 
-    Fake.FSharpFormatting.CreateDocs "src/aardvark.media.docs" "docs/media" "docs/media/template.html" (projInfo "Aardvark.Base")
-    Fake.FileHelper.CopyRecursive "packages/build/FSharp.Formatting.CommandTool/styles" "docs/media/content" true |> printfn "copied: %A"
+    let createDocs (folder : string) (target : string) (name : string) =
+        Fake.FSharpFormatting.CreateDocs folder target "docs/templates/template.html" (projInfo name)
+        let content = Path.Combine(target,"content")
+        Fake.FileHelper.CopyRecursive "packages/build/FSharp.Formatting.CommandTool/styles" content true |> printfn "copied: %A"
+
+    createDocs "src/aardvark.media.docs" "docs/media" "aardvark.media"
+    createDocs "src/aardvark.base.docs" "docs/base" "aardvark.base"
 )
 
 

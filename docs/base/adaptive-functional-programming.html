@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!--
+      The Introduction
+ parameters will be replaced with the
+      document title extracted from the <h1> element or
+      file name, if there is no <h1> heading
+    -->
+    <title>Purely functional scene graphs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="http://code.jquery.com/jquery-1.8.0.js"></script>
+    <script src="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link href="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.1/css/bootstrap-combined.min.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="content/style.css" />
+    <script src="content/tips.js" type="text/javascript"></script>
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+</head>
+<body>
+    <div class="container">
+        <div class="row" style="margin-top:30px">
+            <div class="span1"></div>
+            <div class="span10" id="main">
+                <h1>Introduction</h1>
+<p>In the previous chapter we have seen different approaches on how to work with data structures:</p>
+<ul>
+<li><em>Ephemeral data structures</em> can be modified any time. Operations on data structures may or may not <em>destroy their input</em>.</li>
+<li><em>Persistent data structures</em> can <em>not</em> be <em>modified</em>. Each operations creats a copy of the input with the operation applied to the output.</li>
+</ul>
+<p>In this post, we build on persistent data structures and add mutation to them in a well-formed manner.
+Instead of blindly destroying memory cells, we keep track of computations and their <em>dependencies</em> in order to
+finally adapt dependent computation according to the modifications occured to the input.
+This approach is often called <em>incremental computation</em> in the CS literature.</p>
+<h2>A bit of History / Related Work</h2>
+<p>Incremental computation as characterized by [<a href="http://dl.acm.org/citation.cfm?id=158710">Ramalingam and Reps 1993</a>] can be defined as such:</p>
+<ul>
+<li>Given some input data <code>x</code> and the computation result <code>f(x)</code>, find the necessary changes of <code>f(x)</code> given some changes in <code>x</code>. Crucially here, computing the changes in the result should have incremental performance, i.e. should run in <code>O(delta)</code>, where <code>delta</code> is the size of the change applied to <code>x</code>.</li>
+</ul>
+<p>One of the first areas where incremental computation was thoroughly examined were language-based editors that need to
+continuously analyze the edited source-code, without disrupting the programmers work flow by performing
+the analysis from scratch even after only small changes [<a href="http://dl.acm.org/citation.cfm?id=357218">Reps et al. 1983</a>].</p>
+<p>Based on the idea of computing results incrementally (i.e. in running time proportional to the change),
+various dynamic algorithms have been developed in the algorithmics community.
+The field basically worked in two directions. Firstly, algorithms people took standard algorithms,
+derived incremental ones and showed them to be efficient.
+Secondly, researchers tried to develop algorithms to propagate changes in arbitrary
+computation graphs.
+By the way, this (second one) is kind of the approach we took in our first dependency paper [<a href="http://dl.acm.org/citation.cfm?id=2492051">Worister et al. 2013</a>].
+On main problem with the general approach was how to represent changes of the dependency
+graph itself. Can the algorithm be used to incrementally evaluate the incremental evaluation
+algorithm?
+An extensive survey on this topic can be found in [<a href="http://dl.acm.org/citation.cfm?id=158710">Ramalingam and Reps 1993</a>].</p>
+<p>In the early 2000s, the language community started to investigate the problem of incremental
+computation again.
+In their seminal paper, [<a href="http://dl.acm.org/citation.cfm?id=158710">Acar et al. 2003</a>] introduced adaptive functional programming, a technique
+to automatically propagate changes in purely functional programs.
+Later, in his thesis [<a href="http://dl.acm.org/citation.cfm?id=1087939">Acar 2005</a>] Acar refined adaptive funtional programming (from then called <em>self-adjusting-computation</em>) and showed
+the approach to be (provable) efficient for most programs (you can find precise definitions of <em>most programs</em> in his thesis).</p>
+<h1>Syntax and Semantics of our incremental language (Mod system as we call it)</h1>
+<h2>An interactive Tour</h2>
+<p>This tutorial is written in literate FSharp, so in order to make it work, let us set up
+some infrastructure.</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base\lib\net45\Aardvark.Base.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base.FSharp\lib\net45\Aardvark.Base.TypeProviders.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base.FSharp\lib\net45\Aardvark.Base.FSharp.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base.Essentials\lib\net45\Aardvark.Base.Essentials.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base.Incremental\lib\net45\Aardvark.Base.Incremental.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\Aardvark.Base.Incremental\lib\net45\Aardvark.Base.Incremental.dll&quot;</span>
+<span class="prep">#r</span> <span class="s">@&quot;..\Packages\FAKE\tools\FakeLib.dll&quot;</span>
+
+<span class="k">open</span> <span onmouseout="hideTip(event, 'fs1', 1)" onmouseover="showTip(event, 'fs1', 1)" class="i">System</span>
+<span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span>
+<span class="k">open</span> <span class="i">Aardvark</span><span class="o">.</span><span class="i">Base</span><span class="o">.</span><span class="i">Incremental</span>
+</code></pre></td>
+</tr>
+</table>
+<h2>The Mod Module</h2>
+<p>Aardvark.Base.Incremental provides two essential types:
+<em> <code>IMod</code> and
+</em> <code>ModRef&lt;'a&gt;</code></p>
+<p>The associated operations live in the <code>Mod</code> module which
+somewhat looks like:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+<span class="l">12: </span>
+<span class="l">13: </span>
+<span class="l">14: </span>
+<span class="l">15: </span>
+<span class="l">16: </span>
+<span class="l">17: </span>
+<span class="l">18: </span>
+<span class="l">19: </span>
+<span class="l">20: </span>
+<span class="l">21: </span>
+<span class="l">22: </span>
+<span class="l">23: </span>
+<span class="l">24: </span>
+<span class="l">25: </span>
+<span class="l">26: </span>
+<span class="l">27: </span>
+<span class="l">28: </span>
+<span class="l">29: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">Mod&#39;</span> <span class="o">=</span>
+
+    <span class="c">(* mod constructors *)</span>
+
+    <span class="c">// creates a mod cell which can be changed afterwards (data source)</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs24', 47)" onmouseover="showTip(event, 'fs24', 47)" class="f">init</span>       (<span onmouseout="hideTip(event, 'fs25', 48)" onmouseover="showTip(event, 'fs25', 48)" class="i">v</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span>) <span class="o">:</span> <span class="i">ModRef</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 49)" onmouseover="showTip(event, 'fs5', 49)" class="f">``...some implementation...``</span>()
+    <span class="c">// creates a mod cell which cannot be changed by the user</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs26', 50)" onmouseover="showTip(event, 'fs26', 50)" class="f">constant</span>   (<span onmouseout="hideTip(event, 'fs25', 51)" onmouseover="showTip(event, 'fs25', 51)" class="i">v</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span>) <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>   <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 52)" onmouseover="showTip(event, 'fs5', 52)" class="f">``...some implementation...``</span>()
+
+    <span class="c">(* mod combinators *)</span>
+
+    <span class="c">// maps over a mod and creates a new one (tracks dependency)</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs27', 53)" onmouseover="showTip(event, 'fs27', 53)" class="f">map</span> (<span onmouseout="hideTip(event, 'fs28', 54)" onmouseover="showTip(event, 'fs28', 54)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">b</span>) (<span onmouseout="hideTip(event, 'fs11', 55)" onmouseover="showTip(event, 'fs11', 55)" class="i">m</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 56)" onmouseover="showTip(event, 'fs5', 56)" class="f">``...some implementation...``</span>()
+    <span class="c">// value dependent map over mod cell (tracks dependency, dependency graph is dynamic)</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs29', 57)" onmouseover="showTip(event, 'fs29', 57)" class="f">bind</span> (<span onmouseout="hideTip(event, 'fs30', 58)" onmouseover="showTip(event, 'fs30', 58)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs31', 59)" onmouseover="showTip(event, 'fs31', 59)" class="i">m</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 60)" onmouseover="showTip(event, 'fs5', 60)" class="f">``...some implementation...``</span>()
+    <span class="c">// maps over two mods and runs f on the consistent inputs.</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs32', 61)" onmouseover="showTip(event, 'fs32', 61)" class="f">map2</span> (<span onmouseout="hideTip(event, 'fs33', 62)" onmouseover="showTip(event, 'fs33', 62)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">b</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">c</span>) (<span onmouseout="hideTip(event, 'fs11', 63)" onmouseover="showTip(event, 'fs11', 63)" class="i">m</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs34', 64)" onmouseover="showTip(event, 'fs34', 64)" class="i">m&#39;</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span>) <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">c</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 65)" onmouseover="showTip(event, 'fs5', 65)" class="f">``...some implementation...``</span>()
+
+    <span class="c">(* meta operations *)</span>
+    
+    <span class="c">// changes the content of a ModRef. Only valid within transact function (see below)</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs35', 66)" onmouseover="showTip(event, 'fs35', 66)" class="f">change</span> (<span onmouseout="hideTip(event, 'fs36', 67)" onmouseover="showTip(event, 'fs36', 67)" class="i">r</span> <span class="o">:</span> <span class="i">ModRef</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs37', 68)" onmouseover="showTip(event, 'fs37', 68)" class="i">newValue</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs38', 69)" onmouseover="showTip(event, 'fs38', 69)" class="t">unit</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 70)" onmouseover="showTip(event, 'fs5', 70)" class="f">``...some implementation...``</span>()
+
+    <span class="c">// scope for supplying changes to the system. in f there might be calls to change (defined above).</span>
+    <span class="c">// after transact, all dependencies know that they are inconsistent and need to be recomputed on demand</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs39', 71)" onmouseover="showTip(event, 'fs39', 71)" class="f">transact</span> (<span onmouseout="hideTip(event, 'fs40', 72)" onmouseover="showTip(event, 'fs40', 72)" class="f">f</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs38', 73)" onmouseover="showTip(event, 'fs38', 73)" class="t">unit</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">a</span>) <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 74)" onmouseover="showTip(event, 'fs5', 74)" class="f">``...some implementation...``</span>()
+
+    <span class="c">// makes the content of a modifiable observable to the user</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs41', 75)" onmouseover="showTip(event, 'fs41', 75)" class="f">force</span> (<span onmouseout="hideTip(event, 'fs11', 76)" onmouseover="showTip(event, 'fs11', 76)" class="i">m</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 77)" onmouseover="showTip(event, 'fs5', 77)" class="f">``...some implementation...``</span>()
+</code></pre></td>
+</tr>
+</table>
+<p>Let us now define the semantics for each of the operations step-by-step:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs42', 78)" onmouseover="showTip(event, 'fs42', 78)" class="i">constantMod</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">constant</span> <span class="n">10</span>
+</code></pre></td>
+</tr>
+</table>
+<p><code>Mod.constant</code> creats a new modifiable cell which is not modifiable (funny hmm?).
+The purpose of this operator is to create values, which can be fed to the system (so that it typechecks),
+although the thing is not really modifiable.
+Nevertheless, the operation creates a new cell with initially no outputs.</p>
+<p><img src="constantMod.png" alt="alt text" /></p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs43', 79)" onmouseover="showTip(event, 'fs43', 79)" class="i">modRef1</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">10</span>
+</code></pre></td>
+</tr>
+</table>
+<p><code>Mod.init</code> creats a new modifiable cell which can be changed afterwards:</p>
+<p><img src="modRef1.png" alt="alt text" /></p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs44', 80)" onmouseover="showTip(event, 'fs44', 80)" class="i">mappedref</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">map</span> (<span class="k">fun</span> <span class="i">s</span> <span class="k">-&gt;</span> <span class="i">s</span> <span class="o">+</span> <span class="n">1</span>) <span onmouseout="hideTip(event, 'fs43', 81)" onmouseover="showTip(event, 'fs43', 81)" class="i">modRef1</span>
+</code></pre></td>
+</tr>
+</table>
+<p><code>Mod.map</code> creats a fresh modifiable cell, adds the dependency to its single source and
+taggs conceptually tags the introduced edge with the function supplied as first argument.</p>
+<p><img src="mappedref.png" alt="alt text" /></p>
+<p>Whenever its source is changed, <code>f</code> needs to be reexecuted in order to make the result
+consistent again.</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs44', 85)" onmouseover="showTip(event, 'fs44', 85)" class="i">mappedref</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs20', 86)" onmouseover="showTip(event, 'fs20', 86)" class="f">printfn</span> <span class="s">&quot;mappedRef=</span><span class="pf">%d</span><span class="s">&quot;</span>
+</code></pre></td>
+</tr>
+</table>
+<p>prints 11, since modRef1 has value 10 and map increments its value</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span>
+    <span class="i">Mod</span><span class="o">.</span><span class="i">change</span> <span onmouseout="hideTip(event, 'fs43', 84)" onmouseover="showTip(event, 'fs43', 84)" class="i">modRef1</span> <span class="n">0</span>
+)
+</code></pre></td>
+</tr>
+</table>
+<p>performs a modification on the input cell, which due to the semantics of transact results
+in marking <code>mappedRef</code> to be invalid. *</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span onmouseout="hideTip(event, 'fs44', 85)" onmouseover="showTip(event, 'fs44', 85)" class="i">mappedref</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs20', 86)" onmouseover="showTip(event, 'fs20', 86)" class="f">printfn</span> <span class="s">&quot;mappedRef=</span><span class="pf">%d</span><span class="s">&quot;</span>
+</code></pre></td>
+</tr>
+</table>
+<p>prints 1, since the input value <code>modref1</code> was changed to have value 0, and due to <code>transact</code>
+mappedref was marked to be inconsisted.
+<code>Mod.force</code> is guaranteed to always return the consistent value of the supplied mod.
+Thus, <code>Mod.force</code> carries all operations, required to make mappedref consistent again,
+reads out the constitent value which is finally handled over to <code>printfn</code>.</p>
+<p>So far, our dependency graphs are entirely static, i.e. each operation adds an edge to
+exactly one source node.
+In order to formulate arbitrary functional programs it is necessary to express
+dynamic dependencies.
+More precisely, depending on the actual <code>a</code>value of an <code>IMod&lt;'a&gt;</code> we would like
+to proceed in different sub dependency graphs.
+To be honest, this is the core of our system and buzzled us for a long time.</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l"> 1: </span>
+<span class="l"> 2: </span>
+<span class="l"> 3: </span>
+<span class="l"> 4: </span>
+<span class="l"> 5: </span>
+<span class="l"> 6: </span>
+<span class="l"> 7: </span>
+<span class="l"> 8: </span>
+<span class="l"> 9: </span>
+<span class="l">10: </span>
+<span class="l">11: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs45', 87)" onmouseover="showTip(event, 'fs45', 87)" class="f">dynamicDependency</span> <span class="c">// implements value level dependency</span>
+     (<span onmouseout="hideTip(event, 'fs11', 88)" onmouseover="showTip(event, 'fs11', 88)" class="i">m</span> <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>)   <span class="c">// source mod which we depend on per value</span>
+     (<span onmouseout="hideTip(event, 'fs46', 89)" onmouseover="showTip(event, 'fs46', 89)" class="f">cont</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> #<span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span>) <span class="c">// A continuation function. Whenever ``m``&#39;s value changes,</span>
+                              <span class="c">// we call ``cont`` which in turn returns us a complete </span>
+                              <span class="c">// dependency graph. (ignore the # for the moment)</span>
+     <span class="o">:</span> <span class="i">IMod</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 90)" onmouseover="showTip(event, 'fs5', 90)" class="f">``...some implementation...``</span>()
+
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs47', 91)" onmouseover="showTip(event, 'fs47', 91)" class="i">g1</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">10</span> 
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs48', 92)" onmouseover="showTip(event, 'fs48', 92)" class="i">g2</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">20</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs49', 93)" onmouseover="showTip(event, 'fs49', 93)" class="i">s</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="k">true</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs50', 94)" onmouseover="showTip(event, 'fs50', 94)" class="i">g3</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs45', 95)" onmouseover="showTip(event, 'fs45', 95)" class="f">dynamicDependency</span> <span onmouseout="hideTip(event, 'fs49', 96)" onmouseover="showTip(event, 'fs49', 96)" class="i">s</span> (<span class="k">fun</span> <span onmouseout="hideTip(event, 'fs51', 97)" onmouseover="showTip(event, 'fs51', 97)" class="i">s</span> <span class="k">-&gt;</span> <span class="k">if</span> <span onmouseout="hideTip(event, 'fs51', 98)" onmouseover="showTip(event, 'fs51', 98)" class="i">s</span> <span class="k">then</span> <span onmouseout="hideTip(event, 'fs47', 99)" onmouseover="showTip(event, 'fs47', 99)" class="i">g1</span> <span class="k">else</span> <span onmouseout="hideTip(event, 'fs48', 100)" onmouseover="showTip(event, 'fs48', 100)" class="i">g2</span>)
+</code></pre></td>
+</tr>
+</table>
+<p>Wow, the code type-checks. So of course we must have found the right primitve... right?
+Incident?? Not really.
+...
+Let us recall LINQ which essentially provides a module (removing C# clutter and wrong return type placement):</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">module</span> <span class="t">IEnumerable</span> <span class="o">=</span>
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs52', 101)" onmouseover="showTip(event, 'fs52', 101)" class="f">select</span> (<span onmouseout="hideTip(event, 'fs53', 102)" onmouseover="showTip(event, 'fs53', 102)" class="i">xs</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs54', 103)" onmouseover="showTip(event, 'fs54', 103)" class="t">seq</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs28', 104)" onmouseover="showTip(event, 'fs28', 104)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> <span class="o">&#39;</span><span class="i">b</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs54', 105)" onmouseover="showTip(event, 'fs54', 105)" class="t">seq</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 106)" onmouseover="showTip(event, 'fs5', 106)" class="f">``...some implementation...``</span>()
+    <span class="k">let</span> <span onmouseout="hideTip(event, 'fs55', 107)" onmouseover="showTip(event, 'fs55', 107)" class="f">selectMany</span> (<span onmouseout="hideTip(event, 'fs53', 108)" onmouseover="showTip(event, 'fs53', 108)" class="i">xs</span> <span class="o">:</span> <span onmouseout="hideTip(event, 'fs54', 109)" onmouseover="showTip(event, 'fs54', 109)" class="t">seq</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">a</span><span class="o">&gt;</span>) (<span onmouseout="hideTip(event, 'fs56', 110)" onmouseover="showTip(event, 'fs56', 110)" class="f">f</span> <span class="o">:</span> <span class="o">&#39;</span><span class="i">a</span> <span class="k">-&gt;</span> <span onmouseout="hideTip(event, 'fs54', 111)" onmouseover="showTip(event, 'fs54', 111)" class="t">seq</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span>) <span class="o">:</span> <span onmouseout="hideTip(event, 'fs54', 112)" onmouseover="showTip(event, 'fs54', 112)" class="t">seq</span><span class="o">&lt;</span><span class="o">&#39;</span><span class="i">b</span><span class="o">&gt;</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs5', 113)" onmouseover="showTip(event, 'fs5', 113)" class="f">``...some implementation...``</span>()
+</code></pre></td>
+</tr>
+</table>
+<p>Ok... what we got here in <code>select</code> is just <code>map</code> (trivial by <code>seq ~ IMod</code>).
+Let us now look at selectMany. <code>selectMany</code> applies a seqence creation function
+per element of an input sequence and flattens the result.
+In mod world, in <code>dynamicDependency</code> we apply a continuation function to
+the actual value of the mod and return a inner mod which is returned to the outer level.
+Again, by substituting <code>seq ~ IMod</code> we can convert between the prented functions.
+Turns out that this goes back to the mathematican [<a href="http://dl.acm.org/citation.cfm?id=116984">Moggi 1991</a>] and [<a href="http://dl.acm.org/citation.cfm?id=734146">Wadler 1995</a>] who
+firstly used monads in the context of programming.
+Later this monad stuff was used in LINQ [<a href="http://dl.acm.org/citation.cfm?id=1142552">Meijer et al. 2006</a>],[<a href="http://dl.acm.org/citation.cfm?id=1159884">Syme 2006</a>] and many many many others.
+In order to respekt zollen we from now on call <code>dynamicDependency</code> <code>bind</code>.
+Let us now get back to dependencies and how to use <code>bind</code> in practise.</p>
+<p>So far we can create input boxes and boxes depending on another single box.
+This is rather useless, right?. Let us now implement a more complex dependency graph.</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs57', 114)" onmouseover="showTip(event, 'fs57', 114)" class="i">mode</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="k">true</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs58', 115)" onmouseover="showTip(event, 'fs58', 115)" class="i">inputA</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">5</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs59', 116)" onmouseover="showTip(event, 'fs59', 116)" class="i">inputB</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">10</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs60', 117)" onmouseover="showTip(event, 'fs60', 117)" class="i">multiplyInputs</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">map2</span> (<span class="k">fun</span> <span class="i">a</span> <span class="i">b</span> <span class="k">-&gt;</span> <span class="i">a</span> <span class="o">*</span> <span class="i">b</span>) <span onmouseout="hideTip(event, 'fs58', 118)" onmouseover="showTip(event, 'fs58', 118)" class="i">inputA</span> <span onmouseout="hideTip(event, 'fs59', 119)" onmouseover="showTip(event, 'fs59', 119)" class="i">inputB</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs61', 120)" onmouseover="showTip(event, 'fs61', 120)" class="i">addInputs</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">map2</span> (<span class="k">fun</span> <span class="i">a</span> <span class="i">b</span> <span class="k">-&gt;</span> <span class="i">a</span> <span class="o">+</span> <span class="i">b</span>) <span onmouseout="hideTip(event, 'fs58', 121)" onmouseover="showTip(event, 'fs58', 121)" class="i">inputA</span> <span onmouseout="hideTip(event, 'fs59', 122)" onmouseover="showTip(event, 'fs59', 122)" class="i">inputB</span>
+</code></pre></td>
+</tr>
+</table>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// here comes the shit. Bind extracts the value of a mod thingy and dependent on</span>
+<span class="c">// its value it returns different mods, i.e. different dependency grpahs.</span>
+<span class="k">let</span> <span onmouseout="hideTip(event, 'fs62', 128)" onmouseover="showTip(event, 'fs62', 128)" class="i">output</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">bind</span> (<span class="k">fun</span> <span class="i">m</span> <span class="k">-&gt;</span> <span class="k">if</span> <span class="i">m</span> <span class="k">then</span> <span onmouseout="hideTip(event, 'fs60', 129)" onmouseover="showTip(event, 'fs60', 129)" class="i">multiplyInputs</span> <span class="k">else</span> <span onmouseout="hideTip(event, 'fs61', 130)" onmouseover="showTip(event, 'fs61', 130)" class="i">addInputs</span>) <span onmouseout="hideTip(event, 'fs57', 131)" onmouseover="showTip(event, 'fs57', 131)" class="i">mode</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Since mode is true, we return the multiplyInputs graph. As you can see
+the complete addInputs graph is not even existent:</p>
+<p><img src="bind1.png" alt="alt text" /></p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="c">// change the mode</span>
+<span class="i">transact</span> (<span class="k">fun</span> () <span class="k">-&gt;</span> <span class="i">Mod</span><span class="o">.</span><span class="i">change</span> <span onmouseout="hideTip(event, 'fs57', 136)" onmouseover="showTip(event, 'fs57', 136)" class="i">mode</span> <span class="k">false</span>)
+
+<span class="c">// compute the result of output</span>
+
+<span onmouseout="hideTip(event, 'fs62', 137)" onmouseover="showTip(event, 'fs62', 137)" class="i">output</span> <span class="o">|&gt;</span> <span class="i">Mod</span><span class="o">.</span><span class="i">force</span> <span class="o">|&gt;</span> <span onmouseout="hideTip(event, 'fs20', 138)" onmouseover="showTip(event, 'fs20', 138)" class="f">printfn</span> <span class="s">&quot;output is: </span><span class="pf">%d</span><span class="s">&quot;</span>
+</code></pre></td>
+</tr>
+</table>
+<p>Since mode is now true, we return the addInputs graph. As you can see
+the complete multipleInputs graph is not even existent:</p>
+<p><img src="bind2.png" alt="alt text" /></p>
+<p>Of course working with those boring combinators can be painful when working with complex
+graphs. Luckily, in F# we can do better by creating a computation expression builder
+which internally, calls our primitives, i.e. creates a dependency graph under the hood.
+Given the inputs introduced earlier we can use this syntactic sugar in order to
+retrieve much nicer code:</p>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+<span class="l">7: </span>
+<span class="l">8: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs64', 142)" onmouseover="showTip(event, 'fs64', 142)" class="i">output2</span> <span class="o">=</span> 
+    <span class="i">adaptive</span> {
+        <span class="k">let!</span> <span class="i">m</span> <span class="o">=</span> <span onmouseout="hideTip(event, 'fs57', 143)" onmouseover="showTip(event, 'fs57', 143)" class="i">mode</span>
+        <span class="k">if</span> <span class="i">m</span> <span class="k">then</span>
+            <span class="k">return!</span> <span onmouseout="hideTip(event, 'fs60', 144)" onmouseover="showTip(event, 'fs60', 144)" class="i">multiplyInputs</span>
+        <span class="k">else</span> 
+            <span class="k">return!</span> <span onmouseout="hideTip(event, 'fs61', 145)" onmouseover="showTip(event, 'fs61', 145)" class="i">addInputs</span>
+    }
+</code></pre></td>
+</tr>
+</table>
+<p><code>output2</code> semantically behaves exactly like <code>output</code>, which can be seen by inspecting the
+dependency graph</p>
+<p><img src="bind3.png" alt="alt text" /></p>
+<p>Semantically, <code>let!</code> behaves like <code>let</code>, but introduces a dependency edge.</p>
+<h3>Correct usage of the operators introduced so far</h3>
+<p>Our implementation is very kind to the user (at first). Almost everything compiles, but there are
+some things which need to be taken care of when writing adaptive code (i.e.
+we check some static properties at runtime instead of compile time for pragmantic reasons...
+ammmm or something we check nothing and you get garbagge!!).</p>
+<ul>
+<li><code>Mod.change</code> can only be used in <code>transact</code>. We enforce this at runtime.</li>
+<li>
+<code>transact</code> and <code>change</code> shall never occur in an adaptive lambda function like the one handed over to map.
+Repeat after me. No <code>transact</code> in stuff which is reexecuted by the mod system.
+</li>
+<li>Although it might be useful to use <code>Mod.force</code> in adaptive functions it at least smells bad. <code>Mod.force</code> extracts the value of an <code>IMod</code> without adding an edge to the dependency graph.</li>
+</ul>
+<table class="pre"><tr><td class="lines"><pre class="fssnip"><span class="l">1: </span>
+<span class="l">2: </span>
+<span class="l">3: </span>
+<span class="l">4: </span>
+<span class="l">5: </span>
+<span class="l">6: </span>
+<span class="l">7: </span>
+</pre></td>
+<td class="snippet"><pre class="fssnip highlighted"><code lang="fsharp"><span class="k">let</span> <span onmouseout="hideTip(event, 'fs65', 150)" onmouseover="showTip(event, 'fs65', 150)" class="i">a</span> <span class="o">=</span>
+    <span class="i">adaptive</span> {
+        <span class="k">let!</span> <span class="i">m</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">10</span>
+        <span class="k">let!</span> <span class="i">c</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">20</span>
+        <span class="k">let!</span> <span class="i">d</span> <span class="o">=</span> <span class="i">Mod</span><span class="o">.</span><span class="i">init</span> <span class="n">30</span>
+        <span class="k">return</span> <span class="i">m</span> <span class="o">+</span> <span class="i">c</span> <span class="o">+</span> <span class="i">d</span>
+    } 
+</code></pre></td>
+</tr>
+</table>
+<h2>Academic background of our implementation</h2>
+<p>Our approach is inspired by [<a href="http://dl.acm.org/citation.cfm?id=158710">Acar et al. 2003</a>] and [<a href="http://dl.acm.org/citation.cfm?id=1087939">Acar 2005</a>]. The computation expression
+builder (aka monad) is (a tiny bit if you want) similar to the one presented by [<a href="http://dl.acm.org/citation.cfm?id=581482">Carlsson 2002</a>].
+However the semantics is unpublished, yet somewhat inspired by [<a href="http://dl.acm.org/citation.cfm?id=117012">Hudson et al. 1991</a>]: eager marking,
+lazy evaluation.
+Notably, in parallel to our efforts, [<a href="http://dl.acm.org/citation.cfm?id=2594324">Hammer et al. 2014</a>] published our change propagation sheme.</p>
+
+                <div class="tip" id="fs1">namespace System</div>
+<div class="tip" id="fs2">val x : &#39;a</div>
+<div class="tip" id="fs3">val s : string</div>
+<div class="tip" id="fs4">Multiple items<br />val string : value:&#39;T -&gt; string<br /><br />Full name: Microsoft.FSharp.Core.Operators.string<br /><br />--------------------<br />type string = String<br /><br />Full name: Microsoft.FSharp.Core.string</div>
+<div class="tip" id="fs5">val ( ...some implementation... ) : unit -&gt; &#39;a<br /><br />Full name: Adaptive-functional-programming.( ...some implementation... )</div>
+<div class="tip" id="fs6">val failwith : message:string -&gt; &#39;T<br /><br />Full name: Microsoft.FSharp.Core.Operators.failwith</div>
+<div class="tip" id="fs7">namespace System.IO</div>
+<div class="tip" id="fs8">val gen&#39; : path:string -&gt; name:string -&gt; m:&#39;a -&gt; unit<br /><br />Full name: Adaptive-functional-programming.Visualization.gen&#39;</div>
+<div class="tip" id="fs9">val path : string</div>
+<div class="tip" id="fs10">val name : string</div>
+<div class="tip" id="fs11">val m : &#39;a</div>
+<div class="tip" id="fs12">val dotFile : string</div>
+<div class="tip" id="fs13">type Path =<br />&#160;&#160;static val DirectorySeparatorChar : char<br />&#160;&#160;static val AltDirectorySeparatorChar : char<br />&#160;&#160;static val VolumeSeparatorChar : char<br />&#160;&#160;static val InvalidPathChars : char[]<br />&#160;&#160;static val PathSeparator : char<br />&#160;&#160;static member ChangeExtension : path:string * extension:string -&gt; string<br />&#160;&#160;static member Combine : [&lt;ParamArray&gt;] paths:string[] -&gt; string + 3 overloads<br />&#160;&#160;static member GetDirectoryName : path:string -&gt; string<br />&#160;&#160;static member GetExtension : path:string -&gt; string<br />&#160;&#160;static member GetFileName : path:string -&gt; string<br />&#160;&#160;...<br /><br />Full name: System.IO.Path</div>
+<div class="tip" id="fs14">Path.Combine([&lt;ParamArray&gt;] paths: string []) : string<br />Path.Combine(path1: string, path2: string) : string<br />Path.Combine(path1: string, path2: string, path3: string) : string<br />Path.Combine(path1: string, path2: string, path3: string, path4: string) : string</div>
+<div class="tip" id="fs15">val sprintf : format:Printf.StringFormat&lt;&#39;T&gt; -&gt; &#39;T<br /><br />Full name: Microsoft.FSharp.Core.ExtraTopLevelOperators.sprintf</div>
+<div class="tip" id="fs16">val target : string</div>
+<div class="tip" id="fs17">val dotFile : obj</div>
+<div class="tip" id="fs18">type Int32 =<br />&#160;&#160;struct<br />&#160;&#160;&#160;&#160;member CompareTo : value:obj -&gt; int + 1 overload<br />&#160;&#160;&#160;&#160;member Equals : obj:obj -&gt; bool + 1 overload<br />&#160;&#160;&#160;&#160;member GetHashCode : unit -&gt; int<br />&#160;&#160;&#160;&#160;member GetTypeCode : unit -&gt; TypeCode<br />&#160;&#160;&#160;&#160;member ToString : unit -&gt; string + 3 overloads<br />&#160;&#160;&#160;&#160;static val MaxValue : int<br />&#160;&#160;&#160;&#160;static val MinValue : int<br />&#160;&#160;&#160;&#160;static member Parse : s:string -&gt; int + 3 overloads<br />&#160;&#160;&#160;&#160;static member TryParse : s:string * result:int -&gt; bool + 1 overload<br />&#160;&#160;end<br /><br />Full name: System.Int32</div>
+<div class="tip" id="fs19">field int.MaxValue = 2147483647</div>
+<div class="tip" id="fs20">val printfn : format:Printf.TextWriterFormat&lt;&#39;T&gt; -&gt; &#39;T<br /><br />Full name: Microsoft.FSharp.Core.ExtraTopLevelOperators.printfn</div>
+<div class="tip" id="fs21">val gen : n:string -&gt; m:&#39;a -&gt; unit<br /><br />Full name: Adaptive-functional-programming.Visualization.gen</div>
+<div class="tip" id="fs22">val n : string</div>
+<div class="tip" id="fs23">val ignore : value:&#39;T -&gt; unit<br /><br />Full name: Microsoft.FSharp.Core.Operators.ignore</div>
+<div class="tip" id="fs24">val init : v:&#39;a -&gt; &#39;a0<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.init</div>
+<div class="tip" id="fs25">val v : &#39;a</div>
+<div class="tip" id="fs26">val constant : v:&#39;a -&gt; &#39;a0<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.constant</div>
+<div class="tip" id="fs27">val map : f:(&#39;a -&gt; &#39;b) -&gt; m:&#39;a0 -&gt; &#39;b1<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.map</div>
+<div class="tip" id="fs28">val f : (&#39;a -&gt; &#39;b)</div>
+<div class="tip" id="fs29">val bind : f:(&#39;a -&gt; &#39;a0) -&gt; m:&#39;b -&gt; &#39;c<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.bind</div>
+<div class="tip" id="fs30">val f : (&#39;a -&gt; &#39;a0)</div>
+<div class="tip" id="fs31">val m : &#39;b</div>
+<div class="tip" id="fs32">val map2 : f:(&#39;a -&gt; &#39;b -&gt; &#39;c) -&gt; m:&#39;a0 -&gt; m&#39;:&#39;b1 -&gt; &#39;c2<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.map2</div>
+<div class="tip" id="fs33">val f : (&#39;a -&gt; &#39;b -&gt; &#39;c)</div>
+<div class="tip" id="fs34">val m&#39; : &#39;b</div>
+<div class="tip" id="fs35">val change : r:&#39;a -&gt; newValue:&#39;a0 -&gt; unit<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.change</div>
+<div class="tip" id="fs36">val r : &#39;a</div>
+<div class="tip" id="fs37">val newValue : &#39;a</div>
+<div class="tip" id="fs38">type unit = Unit<br /><br />Full name: Microsoft.FSharp.Core.unit</div>
+<div class="tip" id="fs39">val transact : f:(unit -&gt; &#39;a) -&gt; &#39;a<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.transact</div>
+<div class="tip" id="fs40">val f : (unit -&gt; &#39;a)</div>
+<div class="tip" id="fs41">val force : m:&#39;a -&gt; &#39;a0<br /><br />Full name: Adaptive-functional-programming.Mod&#39;.force</div>
+<div class="tip" id="fs42">val constantMod : obj<br /><br />Full name: Adaptive-functional-programming.constantMod</div>
+<div class="tip" id="fs43">val modRef1 : obj<br /><br />Full name: Adaptive-functional-programming.modRef1</div>
+<div class="tip" id="fs44">val mappedref : obj<br /><br />Full name: Adaptive-functional-programming.mappedref</div>
+<div class="tip" id="fs45">val dynamicDependency : m:&#39;a -&gt; cont:(&#39;a0 -&gt; &#39;b) -&gt; &#39;c<br /><br />Full name: Adaptive-functional-programming.dynamicDependency</div>
+<div class="tip" id="fs46">val cont : (&#39;a -&gt; &#39;b)</div>
+<div class="tip" id="fs47">val g1 : obj<br /><br />Full name: Adaptive-functional-programming.g1</div>
+<div class="tip" id="fs48">val g2 : obj<br /><br />Full name: Adaptive-functional-programming.g2</div>
+<div class="tip" id="fs49">val s : obj<br /><br />Full name: Adaptive-functional-programming.s</div>
+<div class="tip" id="fs50">val g3 : obj<br /><br />Full name: Adaptive-functional-programming.g3</div>
+<div class="tip" id="fs51">val s : bool</div>
+<div class="tip" id="fs52">val select : xs:seq&lt;&#39;a&gt; -&gt; f:(&#39;a -&gt; &#39;b) -&gt; seq&lt;&#39;b&gt;<br /><br />Full name: Adaptive-functional-programming.IEnumerable.select</div>
+<div class="tip" id="fs53">val xs : seq&lt;&#39;a&gt;</div>
+<div class="tip" id="fs54">Multiple items<br />val seq : sequence:seq&lt;&#39;T&gt; -&gt; seq&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Core.Operators.seq<br /><br />--------------------<br />type seq&lt;&#39;T&gt; = Collections.Generic.IEnumerable&lt;&#39;T&gt;<br /><br />Full name: Microsoft.FSharp.Collections.seq&lt;_&gt;</div>
+<div class="tip" id="fs55">val selectMany : xs:seq&lt;&#39;a&gt; -&gt; f:(&#39;a -&gt; seq&lt;&#39;b&gt;) -&gt; seq&lt;&#39;b&gt;<br /><br />Full name: Adaptive-functional-programming.IEnumerable.selectMany</div>
+<div class="tip" id="fs56">val f : (&#39;a -&gt; seq&lt;&#39;b&gt;)</div>
+<div class="tip" id="fs57">val mode : obj<br /><br />Full name: Adaptive-functional-programming.mode</div>
+<div class="tip" id="fs58">val inputA : obj<br /><br />Full name: Adaptive-functional-programming.inputA</div>
+<div class="tip" id="fs59">val inputB : obj<br /><br />Full name: Adaptive-functional-programming.inputB</div>
+<div class="tip" id="fs60">val multiplyInputs : obj<br /><br />Full name: Adaptive-functional-programming.multiplyInputs</div>
+<div class="tip" id="fs61">val addInputs : obj<br /><br />Full name: Adaptive-functional-programming.addInputs</div>
+<div class="tip" id="fs62">val output : obj<br /><br />Full name: Adaptive-functional-programming.output</div>
+<div class="tip" id="fs63">module Visualization<br /><br />from Adaptive-functional-programming</div>
+<div class="tip" id="fs64">val output2 : obj<br /><br />Full name: Adaptive-functional-programming.output2</div>
+<div class="tip" id="fs65">val a : obj<br /><br />Full name: Adaptive-functional-programming.a</div>
+
+            </div>
+            <div class="span1"></div>
+        </div>
+    </div>
+</body>
+</html>
