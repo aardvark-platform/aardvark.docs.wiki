@@ -41,7 +41,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Discriminated Unions in FShade](Discriminated-Unions-in-FShade)
 * [Vertex Indexing in FShade Geometry shader](Vertex-Indexing-in-FShade-Geometry-shader)
 * [Using FsPickler](Using-FsPickler)
-* [Elmish](docs/media/Elmish.html)
+* [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
 
 ## Publications
 
