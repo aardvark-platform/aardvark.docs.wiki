@@ -1,0 +1,30 @@
+RESTRICTION: == net45
+NUGET
+  remote: https://api.nuget.org/v3/index.json
+    Newtonsoft.Json (10.0.3)
+    Octokit (0.26)
+    semver (2.0.4)
+      System.Runtime (>= 4.1)
+      System.Runtime.Extensions (>= 4.1)
+      System.Runtime.InteropServices (>= 4.1)
+      System.Text.RegularExpressions (>= 4.1)
+    System.Runtime (4.3)
+    System.Runtime.Extensions (4.3)
+    System.Runtime.InteropServices (4.3)
+    System.Text.RegularExpressions (4.3)
+
+GROUP Build
+CONTENT: NONE
+RESTRICTION: == net45
+NUGET
+  remote: https://api.nuget.org/v3/index.json
+    FAKE (4.63.2) - content: none
+    FSharp.Formatting.CommandTool (2.14.4)
+    Mono.Cecil (0.10.0-beta6) - content: none
+    SourceLink.Fake (1.1) - content: none
+GITHUB
+  remote: aardvark-platform/aardvark.fake
+    FULLPROJECT (dc17723fc6d539e1435e9e84ce93d0fb195a7031)
+      FAKE (>= 4.63 < 4.64)
+      Mono.Cecil (>= 0.10.0-beta6 < 0.11)
+      SourceLink.Fake (>= 1.1 < 1.2)

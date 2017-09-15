@@ -1,3 +1,9 @@
-/tools/bin
-/tools/src/.vs
-/tools/src/*/obj
+/.fake
+/.paket/paket.exe
+/.paket/Paket.Restore.targets
+/bin
+/packages
+/paket-files
+**/.vs
+**/obj
+

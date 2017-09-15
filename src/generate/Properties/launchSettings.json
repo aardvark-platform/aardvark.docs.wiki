@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "generate": {
+      "commandName": "Executable",
+      "workingDirectory": "..\\..\\..\\..\\aardvark.docs.wiki"
+    }
+  }
+}
