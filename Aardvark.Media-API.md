@@ -6,5 +6,3 @@
     * [Incremental UI tags](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/api/Aardvark.UI/aardvark-ui-incremental.html)
     * [UI Tags](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/api/Aardvark.UI/aardvark-ui-static.html)
 * [Aardvark.UI.Primitives](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/api/Aardvark.UI.Primitives/index.html)
-* Aardvark.Compiler.DomainTypes
-    * [The compilation scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
