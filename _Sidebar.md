@@ -34,5 +34,5 @@
 * [Functional Data Structure Concepts](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/fundamental-data-structure-concepts.html)
 * [Functional Programming & F# Speak](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
-* [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
+* [Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
