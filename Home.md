@@ -42,6 +42,10 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Vertex Indexing in FShade Geometry shader](Vertex-Indexing-in-FShade-Geometry-shader)
 * [Using FsPickler](Using-FsPickler)
 * [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
+* [Functional Language Fundamentals](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/functional-language-fundamentals.html)
+* [Functional Data Structure Concepts](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/fundamental-data-structure-concepts.html)
+* [Functional Programming & F# Speak](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
+* [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 
 ## Publications
 
