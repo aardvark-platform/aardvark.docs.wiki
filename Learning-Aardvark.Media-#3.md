@@ -79,8 +79,7 @@ adaptive {
 }
 ```
 
-![](https://image.ibb.co/cm8KLb/adaptive.png)
-
+<img src="https://image.ibb.co/cm8KLb/adaptive.png" alt="image neu" width="450">
 
 ## alist, aset, amap builder
 
