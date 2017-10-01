@@ -16,8 +16,7 @@ let color =
      if x then C4b.red else C4b.white
    )
 ```
-
-![](https://image.ibb.co/nsH76G/modmap.png)
+<img src="https://image.ibb.co/nsH76G/modmap.png" alt="image neu" width="450">
 
 We can think of mods as boxes. We take type 'a out of the box, modify it with f to be of type 'b and then put it back into the box
 
@@ -56,7 +55,7 @@ let color =
 //returns IMod<C4b>
 ```
 
-![](https://image.ibb.co/fGZZLb/modbind.png)
+<img src="https://image.ibb.co/fGZZLb/modbind.png" alt="image neu" width="450">
 
 Recalling the box analogy, you can simply think of having a box inside a box. Mod.bind just unpacks the inner box and 'a lands in the outer box before it is transformed by f like in Mod.map.
 
@@ -67,9 +66,6 @@ Mod.map2 f x y
 f('a -> 'b -> 'c) -> IMod<'a> -> IMod<'b> -> IMod<'c>
 ```
 <img src="https://image.ibb.co/fjXULb/modmap2.png" alt="image neu" width="450">
-
-
-![](https://image.ibb.co/fjXULb/modmap2.png | width=450)
 
 ## Adaptive block
 
