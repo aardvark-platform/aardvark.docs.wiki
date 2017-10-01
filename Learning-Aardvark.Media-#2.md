@@ -4,11 +4,15 @@
 
 In the previous sections only dealt with very limited scene modifications, namely the change of a single value or property e.g. the scale of a box. In this section we will focus on how to handle structural changes to our scene. Our leading example will be the BoxSelectionDemo, also availabe in Aardvark.Media. Our application can add and remove boxes and further offers interaction to select and hover boxes in 3D as well as in a GUI list view. Adaptive datastructures are crucial for dealing with structural change, but we will also cover other relevant topics along the way, such as integrating a camera controler,...
 
+## Compilation Scheme
+
 When recalling the previous chapter, we got to know two types that 'react to change', IMod<'a> for wrapping a value into a Mod and the mutable type (MType) provided by the diffgenerator. Since functional programming is all about data structures we also need adaptive versions of collections such as lists, sequences, or maps. 
 
 ![compilationscheme](https://image.ibb.co/fvZpzQ/compilationscheme.png)
 
 This tables shows the compilation scheme of the diffgenerator, telling us which type is mapped to which adaptive type, for instance, a plist in our domain type Abc will be an alist in our mutable type MAbc. More details on how the diff generator converts one type to another can be found [here](https://rawgit.com/vrvis/aardvark.media/base31/docs/DomainTypeGeneration.html).
+
+## 3D rendering control
 
 Back to our BoxSelectionApp, we start again with the model
 
@@ -83,6 +87,8 @@ Finally, we embed the CameraController into our view function. The CameraControl
 AttributeMaps are a special way of defining attributes for a DomNode, which may change. In the above case we us static attributes for an incremental DomNode, so we can just use static syntax and convert it to an AttributeMap via AttributeMap.ofList. The child node of the renderControl is of the type ISg<'msg>, in our case a static grey box not capable of triggering any actions. Most interestingly the output of the RenderControl is a DomNode of Action, since the 3D rendering frames are written into an image. Therefore our RenderControl composes with any other DomNodes, just as a div or a text would. Our interactive intermediate result looks like this: 
 
 ![grey cube](https://image.ibb.co/ePsFpQ/graycube.png)
+
+## ISg of Action
 
 Before dealing with multiple boxes we think of the actions we want to support and implement them for a single box. 
 
