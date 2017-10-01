@@ -65,7 +65,8 @@ Recalling the box analogy, you can simply think of having a box inside a box. Mo
 Mod.map2 f x y
 f('a -> 'b -> 'c) -> IMod<'a> -> IMod<'b> -> IMod<'c>
 ```
-<img src="https://image.ibb.co/fjXULb/modmap2.png" alt="image neu" width="450">
+
+<img src="https://image.ibb.co/fjXULb/modmap2.png" alt="" width="450">
 
 ## Adaptive block
 
