@@ -69,7 +69,7 @@ f('a -> 'b -> 'c) -> IMod<'a> -> IMod<'b> -> IMod<'c>
 <img src="https://image.ibb.co/fjXULb/modmap2.png" alt="image neu" width="450">
 
 
-![](https://image.ibb.co/fjXULb/modmap2.png)
+![](https://image.ibb.co/fjXULb/modmap2.png | width=450)
 
 ## Adaptive block
 
