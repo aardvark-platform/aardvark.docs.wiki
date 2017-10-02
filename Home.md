@@ -1,4 +1,4 @@
-[Gallery](Gallery) | [Status](Status)
+[Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
 
 **Aardvark is an open-source platform for visual computing, real-time graphics and visualization.**
 
