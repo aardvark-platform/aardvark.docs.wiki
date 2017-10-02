@@ -1,4 +1,8 @@
 # General Aardvark
+
+## Aardvark.Rendering.NanoVg
+... is no longer supported. Use `sg.text` instead.
+
 ## DllNotFoundException: Unable to load DLL "DevIL.dll"
 
 Simply call
