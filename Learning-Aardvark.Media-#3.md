@@ -55,8 +55,6 @@ let color =
 //returns IMod<C4b>
 ```
 
-<img src="https://image.ibb.co/fGZZLb/modbind.png" alt="image neu" width="450">
-
 Recalling the box analogy, you can simply think of having a box inside a box. Mod.bind just unpacks the inner box and 'a lands in the outer box before it is transformed by f like in Mod.map.
 
 ## Mod.map2
