@@ -100,13 +100,13 @@ As you might have already guessed, all these operations or transformations speci
 
 This can have implications on the performance as we have seen in adaptive blocks. 
 
-# Lenses
-
-https://xyncro.tech/aether/guides/lenses.html
-
-# Dependency Injection
-
 # Action Lifting
 
 * box selection demo 
 * selection from outside
+
+# Lenses
+
+https://xyncro.tech/aether/guides/lenses.html
+
+# Config Lenses
