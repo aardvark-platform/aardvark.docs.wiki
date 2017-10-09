@@ -50,6 +50,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
+* [PixImageDemo (C#)](https://github.com/aardvark-platform/aardvark.base/blob/master/src/Demo/PixImageDemo/Program.cs)
 
 ## Publications
 
