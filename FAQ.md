@@ -28,3 +28,24 @@ Solution:
  - do paket install
  - check if you have wrong assembly binding redirect in your program
 
+
+# Diff Generator does not work
+
+Problem:
+FSharpTargetsPath in fsproj is wrong. 
+
+Error:
+> cracking project: [cracking project] with message: The value "" of the "Project" attribute in element <Import> is invalid. Parameter "path" cannot have zero length.  C:\Users\may\Documents\Dibit\Source\test\aardvark.media\src\Aardvark.UI.Primitives\Aardvark.UI.Primitives.fsproj at:
+> "   at Microsoft.Build.Shared.ProjectErrorUtilities.ThrowInvalidProject(String errorSubCategoryResourceName, IElementLocation elementLocation, String resourceName, Object[] args)
+>   at Microsoft.Build.Shared.ProjectErrorUtilities.ThrowInvalidProject(IElementLocation elementLocation, String resourceName, Object arg0, Object arg1, Object arg2, Object arg3)
+>   at Microsoft.Build.Evaluation.Evaluator`4.ExpandAndLoadImportsFromUnescapedImportExpression(String directoryOfImportingFile, ProjectImportElement importElement, String unescapedExpression, Boolean throwOnFileNotExistsError, List`1& imports)
+>   at Microsoft.Build.Evaluation.Evaluator`4.ExpandAndLoadImports(String directoryOfImportingFile, ProjectImportElement importElement)
+>   at Microsoft.Build.Evaluation.Evaluator`4.EvaluateImportElement(String directoryOfImportingFile, ProjectImportElement importElement)
+>   at Microsoft.Build.Evaluation.Evaluator`4.PerformDepthFirstPass(ProjectRootElement currentProjectOrImport)
+>   at Microsoft.Build.Evaluation.Evaluator`4.Evaluate()
+>   at Microsoft.Build.Evaluation.Project.Reevaluate(ILoggingService loggingServiceForEvaluation, ProjectLoadSettings loadSettings)
+>   at Microsoft.Build.Evaluation.Project.ReevaluateIfNecessary(ILoggingService loggingServiceForEvaluation, ProjectLoadSettings loadSettings)
+>   at Microsoft.Build.Evaluation.Project.Initialize(IDictionary`2 globalProperties, String toolsVersion, String subToolsetVersion, ProjectLoadSettings loadSettings)
+>   at Microsoft.Build.Evaluation.Project..ctor(String projectFile, IDictionary`2 globalProperties, String toolsVersion, String subToolsetVersion, ProjectCollection projectCollection, ProjectLoadSettings loadSettings)
+>   at Microsoft.Build.Evaluation.ProjectCollection.LoadProject(String fileName,IDictionary`2 globalProperties, String toolsVersion)
+>   at Program.crackProject(String file)"faulted
