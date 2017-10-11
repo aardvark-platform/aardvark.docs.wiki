@@ -31,8 +31,12 @@ Solution:
 
 # Diff Generator does not work
 
-Problem:
-FSharpTargetsPath in fsproj is wrong. 
+DiffGenerator or Aardvark.Compiler.DomainTypes.MSBuild are common problems when working with aardvark.media.
+There are a few ways to fix the problems.
+
+## 1) Use Aardvark.Compiler.DomainTypeTool.exe in order go get better error messages.
+
+Here a sub problem might occur:
 
 Error:
 > cracking project: [cracking project] with message: The value "" of the "Project" attribute in element <Import> is invalid. Parameter "path" cannot have zero length.  C:\Users\may\Documents\Dibit\Source\test\aardvark.media\src\Aardvark.UI.Primitives\Aardvark.UI.Primitives.fsproj at:
@@ -49,3 +53,6 @@ Error:
 >   at Microsoft.Build.Evaluation.Project..ctor(String projectFile, IDictionary`2 globalProperties, String toolsVersion, String subToolsetVersion, ProjectCollection projectCollection, ProjectLoadSettings loadSettings)
 >   at Microsoft.Build.Evaluation.ProjectCollection.LoadProject(String fileName,IDictionary`2 globalProperties, String toolsVersion)
 >   at Program.crackProject(String file)"faulted
+
+This is a general indication, that f# tools could not be imported in the fsproj file. In this example it turns out that 
+FSharpTargetsPath is wrong. In this case make sure that f# tools can be found by msbuild.
