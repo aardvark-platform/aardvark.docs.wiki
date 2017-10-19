@@ -12,7 +12,7 @@
 
 # Cef Howto
 ## Aardvark.Media
-Features: Development Console, ...?
+Features: Development Console, Automatic C#/JavaScript Bridging(?)...?
 
 ## Simple
 
