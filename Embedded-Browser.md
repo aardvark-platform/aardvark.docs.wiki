@@ -31,6 +31,11 @@ ctrl.Dock <- DockStyle.Fill
 ## w/o Aardvark.Media
 For example code see CefGlueDemo/DemoApp.cs at [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
 or Aardvark.Cef.WinForms/ChromiumStuff.fs from aardvark.media   
+   
+NuGet Packages:   
+Another.Unofficial.Xilium.CefGlue.UnpackNativeDependencies   
+Another.Unofficial.Xilium.CefGlue.WindowsForms   
+   
 Init at the start of your program:
 ```
 using Xilium.CefGlue;
@@ -58,7 +63,7 @@ ctrl.StartUrl = "http://orf.at";
 ```
 
 # Gecko Howto
-Nuget pkgs:  
+NuGet packages:  
 32bit: Geckofx45  
 64bit: Geckofx45.64
 ```
@@ -69,3 +74,4 @@ var browser = new Gecko.GeckoWebBrowser() {
 }
 ```
 # Fix for use with DockPanel Suite by WeiFenLuo
+DPS destroys and recreates its controls. As a result Chromium crashes and Gecko refuses to show anything.
