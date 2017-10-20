@@ -1,4 +1,4 @@
-# Available Embedded Browser
+# Available Embedded Browsers
 * **Cef** - Chromium Embedded Framework (Aardvark Platforms Default)
 * **Gecko** - Browser Engine used in Firefox
 
