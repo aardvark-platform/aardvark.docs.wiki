@@ -29,8 +29,8 @@ ctrl.Dock <- DockStyle.Fill
 ```
 
 ## w/o Aardvark.Media
-For example code see CefGlueDemo/DemoApp.cs of [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
-or Aardvark.Cef.WinForms/ChromiumStuff.fs of aardvark.media   
+For example code see CefGlueDemo/DemoApp.cs at [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
+or Aardvark.Cef.WinForms/ChromiumStuff.fs from aardvark.media   
 Init at the start of your program:
 ```
 using Xilium.CefGlue;
