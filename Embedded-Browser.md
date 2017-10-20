@@ -74,4 +74,22 @@ var browser = new Gecko.GeckoWebBrowser() {
 }
 ```
 # Fix for use with DockPanel Suite by WeiFenLuo
-DPS destroys and recreates its controls. As a result Chromium crashes and Gecko refuses to show anything.
+DPS destroys and recreates its Forms. As a result Chromium crashes and Gecko refuses to show anything.   
+**Fix:** Detach and reattach browser control
+```
+class MyForm : WeifenLuo.WinFormsUI.Docking.DockContent
+...
+myForm.DockStateChanged += new EventHandler(DockedBrowser_DockStateChanged);
+myForm.HandleDestroyed += new EventHandler(DockedBrowser_HandleDestroyed);
+...
+void DockedBrowser_HandleDestroyed(object sender, EventArgs e) {
+    m_myBrowserCtrl.Parent = null;
+}
+
+void DockedBrowser_DockStateChanged(object sender, EventArgs e) {
+    if (IsHandleCreated) {
+        m_myBrowserCtrl.Parent = FindForm()
+        m_myBrowserCtrl.BringToFront();
+    }
+}
+```
