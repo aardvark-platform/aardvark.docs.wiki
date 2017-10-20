@@ -12,7 +12,7 @@
 
 # Cef Howto
 ## Aardvark.Media
-**Features:** Development Console, Automatic C#/JavaScript Bridging(?)...?  
+**Features:** Development Console, render browser output to texture  
 **Example** in aardvark-platform/template MediaUI.fs  
    
 Init at the start of your program:
@@ -28,7 +28,34 @@ ctrl.StartUrl <- "http://orf.at/"
 ctrl.Dock <- DockStyle.Fill
 ```
 
-## Simple
+## w/o Aardvark.Media
+For example code see CefGlueDemo/DemoApp.cs of [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
+or Aardvark.Cef.WinForms/ChromiumStuff.fs of aardvark.media   
+Init at the start of your program:
+```
+using Xilium.CefGlue;
+class MyCeffApp : CefApp {}
+...
+ChromiumUtilities.UnpackCef()
+CefRuntime.Load();
+var settings = new CefSettings();
+settings.MultiThreadedMessageLoop = (CefRuntime.Platform == CefRuntimePlatform.Windows);
+            
+var mainArgs = new CefMainArgs(args);
+var app = new MyCeffApp();
+
+var code = CefRuntime.ExecuteProcess(new CefMainArgs(args), app, IntPtr.Zero);
+if (code == -1)
+    CefRuntime.Initialize(mainArgs, settings, app, IntPtr.Zero);
+```
+Setup Winform Control:
+```
+class MyCefBrowser : CefWebBrowser {}
+...
+var ctrl = new MyCefBrowser();
+ctrl.Dock = DockStyle.Fill;
+ctrl.StartUrl = "http://orf.at";
+```
 
 # Gecko Howto
 Nuget pkgs:  
