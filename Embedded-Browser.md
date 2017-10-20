@@ -1,14 +1,14 @@
 # Available Embedded Browser
-* Cef - Chromium Embedded Framework (Aardvark Platforms Default)
-* Gecko - Browser Engine used in Firefox
+* **Cef** - Chromium Embedded Framework (Aardvark Platforms Default)
+* **Gecko** - Browser Engine used in Firefox
 
 ## not tested
-* WebKit - Browser Engine used in Apples Safari
-* KHTML - Browser Engine used in KDEs Konqueror (Ancestor of WebKit, Chromium, Opera,...)
-* EdgeHTML/WebView - UWP Edge Browser Control, Win10 only, not tested with Aardvark Platform
+* **WebKit** - Browser Engine used in Apples Safari
+* **KHTML** - Browser Engine used in KDEs Konqueror (Ancestor of WebKit, Chromium, Opera,...)
+* **EdgeHTML/WebView** - UWP Edge Browser Control, Win10 only, not tested with Aardvark Platform
 
 ## not working
-* WebBrowser - Winforms Internet Explorer Control, doesn't work with Aardvark Platform
+* **WebBrowser** - Winforms Internet Explorer Control, doesn't work with Aardvark Platform
 
 # Cef Howto
 ## Aardvark.Media
@@ -29,10 +29,10 @@ ctrl.Dock <- DockStyle.Fill
 ```
 
 ## w/o Aardvark.Media
-For example code see CefGlueDemo/DemoApp.cs at [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
+**Example** code see CefGlueDemo/DemoApp.cs at [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
 or Aardvark.Cef.WinForms/ChromiumStuff.fs from aardvark.media   
    
-NuGet Packages:   
+**NuGet Packages**:   
 Another.Unofficial.Xilium.CefGlue.UnpackNativeDependencies   
 Another.Unofficial.Xilium.CefGlue.WindowsForms   
    
@@ -63,7 +63,7 @@ ctrl.StartUrl = "http://orf.at";
 ```
 
 # Gecko Howto
-NuGet packages:  
+**NuGet packages:**  
 32bit: Geckofx45  
 64bit: Geckofx45.64
 ```
