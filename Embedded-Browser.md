@@ -73,7 +73,8 @@ var browser = new Gecko.GeckoWebBrowser() {
     Navigate("http://orf.at")
 }
 ```
-# Fix for use with DockPanel Suite by WeiFenLuo
+# Fixes
+## Fix for use with DockPanel Suite by WeiFenLuo
 DPS destroys and recreates its Forms. As a result Chromium crashes and Gecko refuses to show anything.   
 **Fix:** Detach and reattach browser control
 ```
@@ -93,7 +94,7 @@ void DockedBrowser_DockStateChanged(object sender, EventArgs e) {
     }
 }
 ```
-# Fix for Cef starting child process
+## Fix for Cef starting child process
 CefRuntime starts the current executable a second time to initiate its child process. The VS hosting process breaks this.   
 There are two solutions to fix this:  
 * Disable "Visual Studio hosting process" in the projects properties under Debug
