@@ -39,4 +39,11 @@ If you have not done it already for some other Aardvark tutorial, just perform t
 > build
 ```
 
-Then just open `src\aardvark.docs.sln`
+Then just open `src\aardvark.docs.sln` with visual studio. The demos discussed in the following chapters [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231), [Learning Aardvark.Media #2](Learning-Aardvark.Media-%232), and [Learning Aardvark.Media #3](Learning-Aardvark.Media-%233) can be found in the ModelUpdateView project. If you want to start your own Aardvark project or Aardvark.Media project just clone our [template](https://github.com/aardvark-platform/template)...
+
+```
+> git clone https://github.com/aardvark-platform/template.git
+> cd template
+> build
+```
+... and follow the instructions in the command window. Please be sure to push modifications into your own repo ;)
