@@ -18,7 +18,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Tutorials
 * [Hello World](Hello-World-Tutorial)
-* Aardvark.Media
+* [Aardvark.Media](Aardvark.Media)
   * [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231)
   * [Learning Aardvark.Media #2](Learning-Aardvark.Media-%232)
   * [Learning Aardvark.Media #3](Learning-Aardvark.Media-%233)
