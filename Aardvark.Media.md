@@ -6,7 +6,8 @@ This page is a central hub linking to all information necessary to program withi
   * It tames complexity by enforcing the unidirectional data flow paradigm on programmers. This architecture known as the ELM architecture (model/update/view) allowing them to build large complex apps from smaller apps through composition, while each app can be tested independently. Several optimization mechanisms in the background are employed to let programmers focus on actual functionality instead of performance details leading to cleaner, conciser, more robust and scalable code.
   * Aardvark.Media offers a seamless combination of HTML GUI elements and 3D real time rendering nodes which are inherently consistent with the data model. Changes to the data result in incremental changes of the DOM tree and the 3D scene graph, i.e. only relevant parts are updated.
 * What it doesn't do?
-  * It does not redeem programmers from thinking ;)
+  * It does not redeem programmers from thinking ;) ... but you typically have to reason about a problem once, solve it and it stays that way.
+  * It is not a rendering engine offering a complet set of built-in features, such as collision detection, tone mapping, or 3D transform controls. However, we provide a programming environment and paradigm which allows you to build such components in a robust and conscise way helping to enrich the Aardvark ecosystem.
 
 # Functional Programming and F#
 
@@ -15,7 +16,6 @@ All components of the Aardvark ecosystem are mainly programmed in F#, a function
 Good starting points are the following two talks [functional design principles](https://fsharpforfunandprofit.com/fppatterns/) and [a functional approach to domain driven design](https://fsharpforfunandprofit.com/ddd/). After getting an idea about the functional paradigms you can dive more into the syntax and language functions covered in the written series.
 
 For programming web-based GUI elements within the Aardvark platform, it is important to know your way around web technologies, such as, HTML, CSS, SVG, and JavaScript. There is no really useful complete tutorial resource for our needs, so we will explain these parts by example in later sections. For most of our visible UI parts we found [Semantic UI](https://semantic-ui.com/) very useful, but you could use any other UI library together with Aardvark.Media.
-
 
 # Unidirectional Data Flow
 
@@ -31,4 +31,12 @@ Apps exist at different **granularities**. There is an app for a numeric data fi
 
 # Getting started
 
+If you have not done it already for some other Aardvark tutorial, just perform the following steps. 
 
+```
+> git clone https://github.com/aardvarkplatform/aardvark.docs.git
+> cd aardvark.docs
+> build
+```
+
+Then just open `src\aardvark.docs.sln`
