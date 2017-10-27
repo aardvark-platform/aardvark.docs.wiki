@@ -1,4 +1,7 @@
 (work in progress)
+* intro
+* document UI primitives with testing apps
+* brush up demos and walk through crucial parts here
 
 Although Aardvark platform or Aardvark.Media is not a complete off-the-shelf rendering engine / framework / library, we still have a lot of components. These were either developed for demonstration purposes or as parts of actual ongoing research projects such as PRo3D, an interactive 3D viewer to support analysis and mission planning in NASA's and ESA's Mars exploration programs.
 
