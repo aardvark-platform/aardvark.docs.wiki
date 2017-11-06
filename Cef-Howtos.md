@@ -66,6 +66,20 @@ class Program
     }
 }
 ```
+Main program:
+```
+ChromiumUtilities.UnpackCef();
+CefRuntime.Load();
+var settings = new CefSettings();
+settings.MultiThreadedMessageLoop = (CefRuntime.Platform == CefRuntimePlatform.Windows);
+settings.BrowserSubprocessPath = "Dibit-Cef.exe";
+
+CefRuntime.Initialize(
+    new CefMainArgs(new string[0]),
+    settings,
+    new MyCeffApp(),
+    IntPtr.Zero);
+```
 
 ## Deactivate CrashPad
 Even if a separate executable is registered, Cef still starts the main executable again to create a CrashPad process. This can be detected through the program arguments at the beginning of the programs main method and easily oppressed:
