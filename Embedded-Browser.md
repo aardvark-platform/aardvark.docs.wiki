@@ -10,57 +10,7 @@
 ## not working
 * **WebBrowser** - Winforms Internet Explorer Control, doesn't work with Aardvark Platform
 
-# Cef Howto
-## Aardvark.Media
-**Features:** Development Console, render browser output to texture  
-**Example** in aardvark-platform/template MediaUI.fs  
-   
-Init at the start of your program:
-```
-Xilium.CefGlue.ChromiumUtilities.UnpackCef()
-Aardvark.UI.Chromium.init args
-```
-
-Winforms-Control: 
-```
-use ctrl = new Aardvark.UI.AardvarkCefBrowser()
-ctrl.StartUrl <- "http://orf.at/"
-ctrl.Dock <- DockStyle.Fill
-```
-
-## w/o Aardvark.Media
-**Example** code see CefGlueDemo/DemoApp.cs at [XiliumCefGlue](https://bitbucket.org/xilium/xilium.cefglue/wiki/Home)   
-or Aardvark.Cef.WinForms/ChromiumStuff.fs from aardvark.media   
-   
-**NuGet Packages**:   
-Another.Unofficial.Xilium.CefGlue.UnpackNativeDependencies   
-Another.Unofficial.Xilium.CefGlue.WindowsForms   
-   
-Init at the start of your program:
-```
-using Xilium.CefGlue;
-class MyCeffApp : CefApp {}
-...
-ChromiumUtilities.UnpackCef()
-CefRuntime.Load();
-var settings = new CefSettings();
-settings.MultiThreadedMessageLoop = (CefRuntime.Platform == CefRuntimePlatform.Windows);
-            
-var mainArgs = new CefMainArgs(args);
-var app = new MyCeffApp();
-
-var code = CefRuntime.ExecuteProcess(new CefMainArgs(args), app, IntPtr.Zero);
-if (code == -1)
-    CefRuntime.Initialize(mainArgs, settings, app, IntPtr.Zero);
-```
-Setup Winform Control:
-```
-class MyCefBrowser : CefWebBrowser {}
-...
-var ctrl = new MyCefBrowser();
-ctrl.Dock = DockStyle.Fill;
-ctrl.StartUrl = "http://orf.at";
-```
+# [[Cef Howtos|Cef-Howto]]
 
 # Gecko Howto
 **NuGet packages:**  
