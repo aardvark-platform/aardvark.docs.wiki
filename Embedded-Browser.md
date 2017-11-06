@@ -10,7 +10,7 @@
 ## not working
 * **WebBrowser** - Winforms Internet Explorer Control, doesn't work with Aardvark Platform
 
-# [[Cef Howtos|Cef-Howto]]
+# [[Cef Howtos|Cef-Howtos]]
 
 # Gecko Howto
 **NuGet packages:**  
