@@ -48,3 +48,12 @@ var ctrl = new MyCefBrowser();
 ctrl.Dock = DockStyle.Fill;
 ctrl.StartUrl = "http://orf.at";
 ```
+
+## Separate Executable
+
+
+## Deactivate CrashPad
+Even if a separate executable is registered, Cef still starts the main executable again to create a CrashPad process. This can be detected through the program arguements and easily opressed:
+```
+
+```
