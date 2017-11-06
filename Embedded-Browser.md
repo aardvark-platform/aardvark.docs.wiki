@@ -48,4 +48,4 @@ void DockedBrowser_DockStateChanged(object sender, EventArgs e) {
 CefRuntime starts the current executable several times to initiate its child processes. The VS hosting process breaks this.   
 There are two solutions to fix this:  
 * Disable "Visual Studio hosting process" in the projects properties under Debug
-* Use a different executable to start the [[child process|Cef-Howtos#Separate Executable]] and [[deactivate CrashPad|Cef-Howtos#Deactivate CrashPad]] 
+* Use a different executable to start the [[child process|Cef-Howtos#separate-executable]] and [[deactivate CrashPad|Cef-Howtos#deactivate-crashpad]] 
