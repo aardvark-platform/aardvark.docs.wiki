@@ -50,7 +50,22 @@ ctrl.StartUrl = "http://orf.at";
 ```
 
 ## Separate Executable
+By setting CefSettings.BrowserSubprocessPath to an executable with the required Cef code, this exec will be started instead of the main program.   
+Cef-program:
+```
+class Program
+{
+    private class MyCeffApp : CefApp { }
 
+    static int Main(string[] args)
+    {
+        return CefRuntime.ExecuteProcess(
+            new CefMainArgs(args),
+            new MyCeffApp(),
+            IntPtr.Zero);
+    }
+}
+```
 
 ## Deactivate CrashPad
 Even if a separate executable is registered, Cef still starts the main executable again to create a CrashPad process. This can be detected through the program arguments at the beginning of the programs main method and easily oppressed:
