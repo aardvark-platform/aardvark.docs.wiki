@@ -87,3 +87,4 @@ Even if a separate executable is registered, Cef still starts the main executabl
 if (args.Any(s => s == "--type=crashpad-handler"))
   Environment.Exit(-1);
 ```
+This seems to create an error that is written in the file debug.log, but doesn't seem to affect the execution of the main program.
