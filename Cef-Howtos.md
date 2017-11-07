@@ -81,7 +81,7 @@ CefRuntime.Initialize(
     IntPtr.Zero);
 ```
 
-## Deactivate CrashPad
+## Oppress CrashPad
 Even if a separate executable is registered, Cef still starts the main executable again to create a CrashPad process. This can be detected through the program arguments at the beginning of the programs main method and easily oppressed:
 ```
 if (args.Any(s => s == "--type=crashpad-handler"))
