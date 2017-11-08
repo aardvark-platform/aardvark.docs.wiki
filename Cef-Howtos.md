@@ -88,3 +88,7 @@ if (args.Any(s => s == "--type=crashpad-handler"))
   Environment.Exit(-1);
 ```
 This seems to create an error that is written in the file debug.log, but doesn't seem to affect the execution of the main program.
+
+## Reinitialize after Shutdown
+This is not possible with [[Cef|https://bitbucket.org/chromiumembedded/cef/issues/1237/trying-to-re-initialize-after-a]]. After first initialization there will always be one Cef process running in background.   
+But disposing CefWebBrowser controls will remove their rendering process.
