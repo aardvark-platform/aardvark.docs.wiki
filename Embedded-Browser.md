@@ -4,6 +4,7 @@
 
 ## not tested
 * **Quantum** - Browser Engine used in Firefox 57 and forward
+* **[[Servo|https://servo.org]]** - Browser Engine sponsored by Mozilla
 * **WebKit** - Browser Engine used in Apples Safari
 * **KHTML** - Browser Engine used in KDEs Konqueror (Ancestor of WebKit, Chromium, Opera,...)
 * **EdgeHTML/WebView** - UWP Edge Browser Control, Win10 only, not tested with Aardvark Platform
