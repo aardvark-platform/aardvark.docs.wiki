@@ -1,9 +1,9 @@
 # Available Embedded Browsers
 * **Cef** - Chromium Embedded Framework (Aardvark Platforms Default)
-* **Gecko** - Browser Engine used in Firefox until FF 57
+* **Gecko** - Browser Engine used in Firefox
 
 ## not tested
-* **Quantum** - Browser Engine used in Firefox 57 and forward (based on [[Servo|https://servo.org]])
+* **[[Servo|https://servo.org]]** - Browser Engine, base for new Gecko used in FF-57-Quantum
 * **WebKit** - Browser Engine used in Apples Safari
 * **KHTML** - Browser Engine used in KDEs Konqueror (Ancestor of WebKit, Chromium, Opera,...)
 * **EdgeHTML/WebView** - UWP Edge Browser Control, Win10 only, not tested with Aardvark Platform
