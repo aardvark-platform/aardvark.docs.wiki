@@ -13,6 +13,7 @@ namespace generate
         static (string owner, string repo)[] Config = new[]
             {
                 (owner: "aardvark-platform", repo: "aardvark.base"),
+                (owner: "aardvark-platform", repo: "aardvark.algodat"),
                 (owner: "aardvark-platform", repo: "aardvark.media"),
                 (owner: "aardvark-platform", repo: "aardvark.rendering"),
                 (owner: "krauthaufen", repo: "fshade"),
@@ -21,7 +22,7 @@ namespace generate
         static void Main(string[] args)
         {
             //var template = File.ReadAllText("Status.md.template");
-            
+
             //var client = new GitHubClient(new ProductHeaderValue("aardvark.docs-generate"))
             //{
             //    Credentials = new Credentials("b_575c5c64600a8d9717de79e31d1edbf7cafa36c")
