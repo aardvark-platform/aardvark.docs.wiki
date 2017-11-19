@@ -13,9 +13,9 @@ namespace generate
         static (string owner, string repo)[] Config = new[]
             {
                 (owner: "aardvark-platform", repo: "aardvark.base"),
-                (owner: "aardvark-platform", repo: "aardvark.algodat"),
                 (owner: "aardvark-platform", repo: "aardvark.media"),
                 (owner: "aardvark-platform", repo: "aardvark.rendering"),
+                (owner: "aardvark-platform", repo: "aardvark.algodat"),
                 (owner: "krauthaufen", repo: "fshade"),
             };
 
