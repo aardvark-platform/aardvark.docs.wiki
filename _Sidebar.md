@@ -11,6 +11,7 @@
 * [Images](Images)
 * [Colors and Color Spaces](Colors-and-Color-Spaces)
 * [Geometry](Geometry)
+* [Point Clouds](Point-Clouds)
 * [Incremental Computation](Incremental-Computation)
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
