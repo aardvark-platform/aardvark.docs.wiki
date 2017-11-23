@@ -20,9 +20,9 @@ let vs (input vertex) =
  
 let gs (line<vertex>) =
     triangle{
-        yield { line.P0 with pos = V4d.IOO; vi = 0}     // color attribute is passed by from the first element of the line input
+        yield { line.P0 with pos = V4d.IOO; vi = 0}     // vi = 0 -> all non-existing attributes are copied from the first input-vertex
         yield { line.P0 with pos = -V4d.IOO; vi = 0}
-        yield { line.P1 with pos = V4d.OIO; vi = 1}     // color attribute is passed by from the second element of the line  input
+        yield { line.P1 with pos = V4d.OIO; vi = 1}     // vi = 1 -> all non-existing attributes are copied from the second input-vertex
         yield { line.P1 with pos = -V4d.OIO; vi = 1}   
     }
  
