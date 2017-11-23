@@ -26,6 +26,9 @@ let gs (line<vertex>) =
         // vi = 1 -> all non-existing attributes are copied from the second input-vertex
         yield { line.P1 with pos = V4d.OIO; vi = 1}     
         yield { line.P1 with pos = -V4d.OIO; vi = 1}   
+        // note that setting the indices in record-copies is actually unnecessary
+        // since the input-vertices already have their corresponding indices
+        // whenever a field is marked with the SourceVertexIndex attribute
     }
  
  
