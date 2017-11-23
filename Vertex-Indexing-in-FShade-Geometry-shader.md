@@ -2,23 +2,17 @@
 
 To be able to pass attributes through the geometry stage without explicitly copying them, the input vertex has to hold the semantic "SourceVertexIndex" as an attribute. "SourceVertexIndex" allows to identify the connection of input and output attributes. 
 
+For example the following shaders can be composed due to the VertexIndex field:
+
 ```fsharp
-type private vertex = {
+type Vertex = {
     [<Position>]                p       : V4d
     [<SourceVertexIndex>]       vi      : int
     [<Color>]                   c       : V4d
 }
  
  
-let vs (input vertex) =
-    vertex{
-        return {
-            p = input.p
-            c = input.p
-    }
- 
- 
-let gs (line<vertex>) =
+let gs (Line<Vertex>) =
     triangle{
         // vi = 0 -> all non-existing attributes are copied from the first input-vertex
         yield { line.P0 with pos = V4d.IOO; vi = 0}     
@@ -31,9 +25,9 @@ let gs (line<vertex>) =
         // whenever a field is marked with the SourceVertexIndex attribute
     }
  
- 
-let fs (input vertex) =
+type OtherVertex = { [<Normal>] n : V3d }
+let fs (input : OtherVertex) =
     fragment{
-        return input.c
+        return V4d(input.n, 1.0)
     }
 ```
