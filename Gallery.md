@@ -26,7 +26,8 @@
     <td width="33%">Terrain Generator<br>
       <a href="https://aszabo314.github.io/stuff/terraingenerator.html"><img width="256" src="gallery/TerrainGenerator.jpg"></a>
     </td>
-    <td width="33%"><br>
+    <td width="33%">FSI Turtle Graphics<br>
+      <a href="https://github.com/aszabo314/template"><img width="256" src="gallery/TerrainGenerator.jpg"></a>
     </td>
   </tr>
 </table>
