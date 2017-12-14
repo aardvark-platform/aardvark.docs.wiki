@@ -115,7 +115,7 @@ If this is not the case, enable first chance exceptions in your debugger in orde
 
 Since there is no obvious problem with our shaders (we are using standard shaders here), let us investigate the problem using thrown first chance exceptions (`Debug/Windows/Exceptions`).
 
-![alt text](images/FirstChance.jpg "Logo Title Text 1")
+![alt text](images/firstChance.jpg "Logo Title Text 1")
 
 Note that, in order to get first chance exceptions in third party code you need to disable `just my code` in visual studio:
 
