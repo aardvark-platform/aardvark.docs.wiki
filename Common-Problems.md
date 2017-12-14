@@ -1,8 +1,7 @@
-## Q: MSBuild prints strange error messages
+### Q: MSBuild prints strange error messages
 
-When building, msbuild complains about import attribues as such: ```...The value "" of the "Project" attrib
-ute in element <Import> is invalid....```
-The complete log could look like:
+When building, `msbuild` complains about import attribues as such: ```...The value "" of the "Project" attribute in element <Import> is invalid....```
+The complete log could look like this:
 ```Building project: src/aardvark.docs.sln
   C:\Program Files (x86)\Microsoft Visual Studio\2017\Professional\MSBuild\15.0\Bin\MSBuild.exe  src/aardvark.docs.sln /t:Build /m  /nodeReuse:False  /v:m  /p:RestorePackages="False" /p:OutputPath="C:\Users\Harald\Desktop\aardvark.docs\bin\Release" /p:Configuration="Release" /p:VisualStudioVersion="15.0" /logger:Fake.MsBuildLogger+ErrorLogger,"C:\Users\Harald\Desktop\aardvark.docs\packages\build\FAKE\tools\FakeLib.dll"
 Microsoft (R) Build Engine version 15.5.180.51428 for .NET Framework
@@ -14,7 +13,7 @@ C:\Users\Harald\Desktop\aardvark.docs\src\AdaptiveWorld\AdaptiveWorld.fsproj(56,
 "Project" attribute in element <Import> is invalid.
 ```
 
-## A: Most likely you have no F# tools installed. 
+### A: Most likely you have no F# tools installed. 
 
 A starting point for analysis is the F# import clause which can be found in .fsproj files. It typically looks like this: 
 ```
@@ -32,17 +31,22 @@ A starting point for analysis is the F# import clause which can be found in .fsp
   </Choose>
   <Import Project="$(FSharpTargetsPath)" />
 ```
-As you can see, if no condition holds, the variable ```$(FSharpTargetsPath)``` remains empty, which leakds to those empty string erros during build.
+As you can see, if no condition holds, the variable ```$(FSharpTargetsPath)``` remains empty, which leads to those empty-string-like erros during build.
+
+The obvious solution is to install F# tools. Currently we use F# 4.0 which is shipped alongside VisualStudio 2015.
+Note that starting with VisualStudio 2017, F# tools are not installed by default anymore.
+This brings along a simple implication: by installing VisualStudio 2017, you can destroy your working VisualStudio 2015 
+F# setup...
 
 
-## Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
+### Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
 
-## A: You are most likely running the application in 32bit mode.
+### A: You are most likely running the application in 64bit mode.
 
 Most Aardvark components currently only work on 64bit!
 
 Please check our stdout or the `Aardvark.log` file which is automatically created besides your application.
-Typically it runs like this:
+Typically it looks like this:
 ``` 0: initializing aardvark ....................................................
  0:   System Information:
  0:     OSVersion: Microsoft Windows NT 6.2.9200.0
@@ -71,9 +75,9 @@ Depending on what components you are using, 32bit leads to different errors:
 Here for example you used the OpenGL backend combined with our native optimized code generator, which only works in 64bit. Note that depending on your backend configuration, 32bit might work --- it really depends on the used features.
 In Vulkan for example you would currently get: `Unhandled Exception: System.Exception: [Vulkan] could not create instance`. 
 
-## Q: Why is my application in 32bit anyways?
+### Q: Why is my application in 32bit anyways?
 
-## A: In VisualStudio, new F# Projects accidentally run in 32bit due to visual studio oddness.
+### A: In VisualStudio, new F# Projects accidentally run in 32bit due to visual studio oddness.
 
 Check your configuration in `Project Properties/Build`:
 
@@ -84,12 +88,52 @@ Important: in order to fix this problem you need to
  * delete the output directory, since during the first and most likely unsuccessful start, 32bit dlls might have been copied beside your application (TODO explain this in a separate article)
 
 
-## Q: Most features need 64bit, so why does not aardvark check for the bitness and stop if 32bit is detected?
+### Q: Most features need 64bit, so why does not aardvark check for the bitness and stop if 32bit is detected?
 
-## A: It depends on the features you are using. AMD64 is the primary architecture, others could work for parts of the engine....
+### A: It depends on the features you are using. AMD64 is the primary architecture, others could work for parts of the engine....
 
-## Q: Nothing works, I can not even build projects using aardvark.media.
+### Q: Nothing works, I can not even build projects using aardvark.media.
 
-## A: VisualStudio 2015 + F# Power Tools + `Aardvark.Compiler.DomainTypes` is incompatible.
+### A: VisualStudio 2015 + F# Power Tools + `Aardvark.Compiler.DomainTypes` is incompatible.
 
 F# power tools use similar tooling as `Aardvark.Compiler.DomainTypes` which is used as MSBuild plugin for automatically generating incremental datatypes. Whenever F# power tools loads the wrong version of `FSharp.CompilerServies`, our msbuild plugin fails with errors like: `Preprecessing failed... missing method excpetion ...`.
+
+
+### Q: My project works on my pc but not on my colleague's setup.
+
+### A: Make sure you did not confuse build install with build restore.
+
+
+### Q: What does `shader functions may not access their vertex-input statically` mean?
+
+### A: The expression, which creates an FShade shader fails. 
+
+This happens if shader inputs are accessed in the shader expression outside of a shader builder (e.g. `vertex`).
+If this is not the case, enable first chance exceptions in your debugger in order to find the real reason.
+
+![alt text](images/FShadeError.jpg "Logo Title Text 1")
+
+Since there is no obvious problem with our shaders (we are using standard shaders here), let us investigate the problem using thrown first chance exceptions (`Debug/Windows/Exceptions`).
+
+![alt text](images/FirstChance.jpg "Logo Title Text 1")
+
+Note that, in order to get first chance exceptions in third party code you need to disable `just my code` in visual studio:
+
+![alt text](images/EnableJustMyCode.jpg "Logo Title Text 1")
+
+With this we end up with the real reason (see next question).
+
+### Q: Nothing works, something with hmap fails.
+
+![alt text](images/hmap.jpg "Logo Title Text 1")
+
+This is a nasty exception, similarly to the dreaded `MissingMethodExcpetion`. See the next question.
+
+### Q: Nothing works. Something with `MissingMethod`. 
+
+### A: This error occurs if semantic versioning of libraries is not messed up, and we are using an incompatible version of a library. 
+
+The solution here is (this really happens super rarely) to pin the problematic library to a specific version.
+
+In the case of this hmap problem, mentioned a few questions earlier, the proper version constraint is:
+`nuget Aardvark.Base                        = 3.0.45`

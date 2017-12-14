@@ -15,6 +15,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Quickstart (Windows)](Quickstart-Windows)
 * [Quickstart (Linux)](Quickstart-Linux)
 * [Visual Studio Code](Visual-Studio-Code)
+* [Setup using VisualStudio](Visual-Studio)
 
 ## Tooling
 * [Common Problems](Common-Problems)
@@ -23,10 +24,12 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Quickstart
 * [Hello World](Hello-World-Tutorial)
-* [Setup a new project](Setup-a-project)
+* [Setup a new project](https://www.youtube.com/watch?v=QjVRJworUOw&t=68s)
+
+## Demos
+* [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw&t=68s)
 
 ## Tutorials
-* [Hello World](Hello-World-Tutorial)
 * [Aardvark.Media](Aardvark.Media)
   * [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231)
   * [Learning Aardvark.Media #2](Learning-Aardvark.Media-%232)
