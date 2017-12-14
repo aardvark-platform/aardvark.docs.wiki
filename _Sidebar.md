@@ -5,6 +5,9 @@
 * [Quickstart (Linux)](Quickstart-Linux)
 * [Visual Studio Code](Visual-Studio-Code)
 
+## Tooling
+* [Common problems](Common-Problems)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
