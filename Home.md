@@ -18,6 +18,12 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Tooling
 * [Common Problems](Common-Problems)
+* [The build system](Build-System)
+* [The runtime system](Runtime-System)
+
+# Quickstart
+* [Hello World](Hello-World-Tutorial)
+* [Setup a new project](Setup-a-project)
 
 ## Tutorials
 * [Hello World](Hello-World-Tutorial)
