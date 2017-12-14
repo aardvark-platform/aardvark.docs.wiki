@@ -24,10 +24,10 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Quickstart
 * [Hello World](Hello-World-Tutorial)
-* [Setup a new project](https://www.youtube.com/watch?v=QjVRJworUOw&t=68s)
+* [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
 
 ## Demos
-* [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw&t=68s)
+* [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
 
 ## Tutorials
 * [Aardvark.Media](Aardvark.Media)
