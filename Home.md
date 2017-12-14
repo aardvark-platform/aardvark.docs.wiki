@@ -40,6 +40,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
 * [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
+* [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
@@ -51,7 +52,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Incremental Computation](Incremental-Computation)
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
-* [Physics](Physics)
 * [Applications](Applications)
 
 
@@ -65,7 +65,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Functional Language Fundamentals](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/functional-language-fundamentals.html)
 * [Functional Data Structure Concepts](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/fundamental-data-structure-concepts.html)
 * [Functional Programming & F# Speak](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
-* [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
 * [PixImageDemo (C#)](https://github.com/aardvark-platform/aardvark.base/blob/master/src/Demo/PixImageDemo/Program.cs)
