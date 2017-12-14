@@ -37,7 +37,7 @@ As you can see, if no condition holds, the variable ```$(FSharpTargetsPath)``` r
 
 ## Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
 
-## A: You are most likely running the application in 64bit mode.
+## A: You are most likely running the application in 32bit mode.
 
 Most Aardvark components currently only work on 64bit!
 
