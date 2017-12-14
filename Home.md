@@ -1,5 +1,7 @@
 [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
 
+![alt text](images/aard.png "Logo Title Text 1")
+
 **Aardvark is an open-source platform for visual computing, real-time graphics and visualization.**
 
 As a research platform, Aardvark has a very strong emphasis on advancing the state-of-the-art in visual computing systems. Some unique features include
