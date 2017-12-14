@@ -55,7 +55,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Applications](Applications)
 
 ## API Documentation
-* [aardvark.base,aardvark.rendering,aardvark.media](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
+* [automatically generated documentation for aardvark.base, aardvark.rendering, aardvark.media](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
 * [Aardvark.Media API](Aardvark.Media-API)
 
 ## Resources
