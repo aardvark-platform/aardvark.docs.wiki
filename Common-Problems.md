@@ -1,4 +1,4 @@
-## MSBuild prints strange error messages
+## Q: MSBuild prints strange error messages
 
 When building, msbuild complains about import attribues as such: ```...The value "" of the "Project" attrib
 ute in element <Import> is invalid....```
@@ -11,4 +11,85 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 C:\Users\Harald\Desktop\aardvark.docs\src\Utils\Utils.fsproj(56,3): error MSB4020: The value "" of the "Project" attrib
 ute in element <Import> is invalid.
 C:\Users\Harald\Desktop\aardvark.docs\src\AdaptiveWorld\AdaptiveWorld.fsproj(56,3): error MSB4020: The value "" of the
-"Project" attribute in element <Import> is invalid.```
+"Project" attribute in element <Import> is invalid.
+```
+
+## A: Most likely you have no F# tools installed. 
+
+A starting point for analysis is the F# import clause which can be found in .fsproj files. It typically looks like this: 
+```
+  <Choose>
+    <When Condition="'$(VisualStudioVersion)' == '11.0'">
+      <PropertyGroup Condition="Exists('$(MSBuildExtensionsPath32)\..\Microsoft SDKs\F#\3.0\Framework\v4.0\Microsoft.FSharp.Targets')">
+        <FSharpTargetsPath>$(MSBuildExtensionsPath32)\..\Microsoft SDKs\F#\3.0\Framework\v4.0\Microsoft.FSharp.Targets</FSharpTargetsPath>
+      </PropertyGroup>
+    </When>
+    <Otherwise>
+      <PropertyGroup Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\FSharp\Microsoft.FSharp.Targets')">
+        <FSharpTargetsPath>$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\FSharp\Microsoft.FSharp.Targets</FSharpTargetsPath>
+      </PropertyGroup>
+    </Otherwise>
+  </Choose>
+  <Import Project="$(FSharpTargetsPath)" />
+```
+As you can see, if no condition holds, the variable ```$(FSharpTargetsPath)``` remains empty, which leakds to those empty string erros during build.
+
+
+## Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
+
+## A: You are most likely running the application in 64bit mode.
+
+Most Aardvark components currently only work on 64bit!
+
+Please check our stdout or the `Aardvark.log` file which is automatically created besides your application.
+Typically it runs like this:
+``` 0: initializing aardvark ....................................................
+ 0:   System Information:
+ 0:     OSVersion: Microsoft Windows NT 6.2.9200.0
+ 0:     SystemArchitecture: 64-bit
+ 0:     Environment.Version: 4.0.30319.42000
+ 0:   Unpacking native dependencies .................................. 0.007 s
+ 0:   Loading plugins ................................................ 0.011 s
+ 0:   initializing PixImage .......................................... 0.070 s
+ 0:   initializing ModModule .................................................
+ 0:     initializing mod system ...................................... 0.001 s
+ 0:   initializing ModModule ......................................... 0.002 s
+ 0:   initializing NewAg ............................................. 0.005 s
+ 0:   initializing Ag ................................................ 0.000 s
+ 0:   initializing SceneGraphCompletenessCheck ....................... 0.060 s
+ 0: initializing aardvark ............................................ 0.179 s
+ 0: initializing OpenGL runtime ..............................................
+ 0:   vendor:   "NVIDIA Corporation"
+ 0:   renderer: "GeForce GTX 1080 Ti/PCIe/SSE2"
+ 0:   version:  OpenGL 4.3.0 / GLSL 4.3
+ 0: initializing OpenGL runtime ...................................... 0.149 s
+ ```
+ 
+As you can see, the system architecture here is 64-bit. 
+Depending on what components you are using, 32bit leads to different errors:
+![alt text](images/32bitFail2.jpg "Logo Title Text 1")
+Here for example you used the OpenGL backend combined with our native optimized code generator, which only works in 64bit. Note that depending on your backend configuration, 32bit might work --- it really depends on the used features.
+In Vulkan for example you would currently get: `Unhandled Exception: System.Exception: [Vulkan] could not create instance`. 
+
+## Q: Why is my application in 32bit anyways?
+
+## A: In VisualStudio, new F# Projects accidentally run in 32bit due to visual studio oddness.
+
+Check your configuration in `Project Properties/Build`:
+
+![alt text](images/prefer32Bit.png "Logo Title Text 1")
+
+Important: in order to fix this problem you need to 
+ * manually edit the project file, i.e. set the property manually to false <Prefer32bit>false</Prefer32bit>
+ * delete the output directory, since during the first and most likely unsuccessful start, 32bit dlls might have been copied beside your application (TODO explain this in a separate article)
+
+
+## Q: Most features need 64bit, so why does not aardvark check for the bitness and stop if 32bit is detected?
+
+## A: It depends on the features you are using. AMD64 is the primary architecture, others could work for parts of the engine....
+
+## Q: Nothing works, I can not even build projects using aardvark.media.
+
+## A: VisualStudio 2015 + F# Power Tools + `Aardvark.Compiler.DomainTypes` is incompatible.
+
+F# power tools use similar tooling as `Aardvark.Compiler.DomainTypes` which is used as MSBuild plugin for automatically generating incremental datatypes. Whenever F# power tools loads the wrong version of `FSharp.CompilerServies`, our msbuild plugin fails with errors like: `Preprecessing failed... missing method excpetion ...`.
