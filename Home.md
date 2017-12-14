@@ -16,6 +16,8 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Quickstart (Linux)](Quickstart-Linux)
 * [Visual Studio Code](Visual-Studio-Code)
 
+* [Common Problems](Common-Problems)
+
 ## Tutorials
 * [Hello World](Hello-World-Tutorial)
 * [Aardvark.Media](Aardvark.Media)
