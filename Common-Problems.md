@@ -41,7 +41,7 @@ F# setup...
 
 ### Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
 
-### A: You are most likely running the application in 64bit mode.
+### A: You are most likely running the application in 32bit mode.
 
 Most Aardvark components currently only work on 64bit!
 
@@ -131,7 +131,7 @@ This is a nasty exception, similarly to the dreaded `MissingMethodExcpetion`. Se
 
 ### Q: Nothing works. Something with `MissingMethod`. 
 
-### A: This error occurs if semantic versioning of libraries is not messed up, and we are using an incompatible version of a library. 
+### A: This error occurs if semantic versioning of libraries is messed up, and we are using an incompatible version of a library. 
 
 The solution here is (this really happens super rarely) to pin the problematic library to a specific version.
 
