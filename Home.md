@@ -37,6 +37,9 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [General Debugging Technqiues and how to submit patches](patches)
 * [OpenGL Backend - Debugging](GLDebugging)
 
+## FAQ Aardvark Programming
+* [Aardvark vs Mainloop vs Animation](animation)
+
 ## FShade
 * [Overview](FShadeOverview)
 * [The FShade Debugger](FShadeDebugger)
