@@ -17,6 +17,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Quickstart (Windows)](Quickstart-Windows)
 * [Quickstart (Linux)](Quickstart-Linux)
 * [Visual Studio Code](Visual-Studio-Code)
+* [Supported Platforms](Supported Platforms)
 
 ## Install - Using Visual Studio
 * [Setup using VisualStudio](Visual-Studio)
