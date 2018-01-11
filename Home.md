@@ -56,6 +56,9 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 
+## Gotchas
+* [Windows/git/ssh configuration](ssh)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
