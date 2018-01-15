@@ -35,16 +35,16 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Examples](Examples)
 * [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
 
-## Debugging Technqiues & How to Contribute
-* [General Debugging Technqiues and how to submit patches](patches)
-* [OpenGL Backend - Debugging](GLDebugging)
+## Debugging Techniques & How to Contribute
+* [General Debugging Development Techniques (TODO)](patches)
+* [OpenGL Backend - Debugging (TODO)](GLDebugging)
 
 ## FAQ Aardvark Programming
-* [Aardvark vs Mainloop vs Animation](animation)
+* [Aardvark vs Mainloop vs Animation (TODO)](animation)
 
 ## FShade
-* [Overview](FShadeOverview)
-* [The FShade Debugger](FShadeDebugger)
+* [Overview (TODO)](FShadeOverview)
+* [The FShade Debugger (TODO)](FShadeDebugger)
 
 ## Tutorials
 * [Aardvark.Media](Aardvark.Media)
