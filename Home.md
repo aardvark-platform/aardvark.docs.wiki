@@ -31,7 +31,8 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Hello World](Hello-World-Tutorial)
 * [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
 
-## Demos
+## Demos & Examples
+* [Examples](Examples)
 * [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
 
 ## Debugging Technqiues & How to Contribute
