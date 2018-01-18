@@ -142,4 +142,4 @@ In the case of this hmap problem, mentioned a few questions earlier, the proper 
 
 ### A: make sure to disable prefer32bit in your project settings!
 
-![alt text](images/Prefer32Bit.png "Logo Title Text 1")
+![alt text](images/badImageFormat.png "Logo Title Text 1")
