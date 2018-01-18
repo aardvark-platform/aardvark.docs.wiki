@@ -137,3 +137,9 @@ The solution here is (this really happens super rarely) to pin the problematic l
 
 In the case of this hmap problem, mentioned a few questions earlier, the proper version constraint is:
 `nuget Aardvark.Base                        = 3.0.45`
+
+### Q: Nothing works. Something with bad image 
+
+### A: make sure to disable prefer32bit in your project settings!
+
+![alt text](images/Prefer32Bit.png "Logo Title Text 1")
