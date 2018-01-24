@@ -91,4 +91,4 @@ This seems to create an error that is written in the file debug.log, but doesn't
 
 ## Reinitialize after Shutdown
 This is not possible with [[Cef|https://bitbucket.org/chromiumembedded/cef/issues/1237/trying-to-re-initialize-after-a]]. After first initialization there will always be one Cef process running in background.   
-But disposing CefWebBrowser controls will remove their rendering process.
+But disposing CefWebBrowser controls will remove their rendering process. Don't forget to decouple from parent, otherwise the whole form might get a shutdown message (or is it just me?).
