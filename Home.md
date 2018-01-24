@@ -89,6 +89,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [PixImageDemo (C#)](https://github.com/aardvark-platform/aardvark.base/blob/master/src/Demo/PixImageDemo/Program.cs)
 * [[Embedded Browser|Embedded-Browser]]
+* [type constraints and inline calls in F#](http://theburningmonk.com/2011/12/f-inline-functions-and-member-constraints/)
 
 ## Publications
 
