@@ -1,6 +1,8 @@
 # Available Embedded Browsers
 * **Cef** - Chromium Embedded Framework (Aardvark Platforms Default)
 * **Gecko** - Browser Engine used in Firefox
+  * GeckoFX - Gecko 45, C# Lib, Nuget package available
+  * XulFx - Gecko 52, C# Lib, no Nuget package available
 
 ## not tested
 * **[[Servo|https://servo.org]]** - Browser Engine, base for new Gecko used in FF-57-Quantum
