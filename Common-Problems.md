@@ -152,4 +152,5 @@ In the case of this hmap problem, mentioned a few questions earlier, the proper 
 
 ### A: Make sure you have set up SSH for git properly. When using tortoise git make sure to tick OpenSSH while installation (for pushing packages you need proper ssh setup)
 
-![](images/tortoiseGit.png)
+
+![alt text](images/tortoiseGit.png "Logo Title Text 1")
