@@ -44,7 +44,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## FShade
 * [Overview (TODO)](FShadeOverview)
-* [The FShade Debugger (TODO)](FShadeDebugger)
+* [The FShade EffectDebugger](FShadeDebugger)
 
 ## Tutorials
 * [Aardvark.Media](Aardvark.Media)
