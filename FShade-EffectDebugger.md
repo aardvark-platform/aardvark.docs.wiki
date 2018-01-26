@@ -4,7 +4,8 @@ The EffectDebugger lets you interactively edit FShade effects at runtime. ðŸ”¥ ð
 
 What you need:
 
-* Reference recent FShade version
+* Update to a recent FShade version
+* Add a reference to FShade.Debug (in paket.dependencies and the project you would like to debug)
 * In code, open FShade, FShade.Imperative, Aardvark.Base.ShaderReflection
 * Define an effect in a named function locally, also define the Vertex type locally
 * Use the named effect
