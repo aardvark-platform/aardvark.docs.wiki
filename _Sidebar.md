@@ -41,3 +41,4 @@
 * [Compilation Scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
 * [type constraints and inline calls in F#](http://theburningmonk.com/2011/12/f-inline-functions-and-member-constraints/)
+* [FShade shader editor](FShade-EffectDebugger)
