@@ -146,11 +146,13 @@ In the case of this hmap problem, mentioned a few questions earlier, the proper 
 
 ### Q: I cannot push packages
 
-### A: Make sure to have a nuget key registered for the feed defined in deploy.targets. The key needs to be in USERDIR\.ssh
+### A: Make sure to have a nuget key registered for the feed defined in deploy.targets. 
+
+The key needs to be in USERDIR/.ssh/
 
 ### Q: I cannot push packages
 
-### A: Make sure you have set up SSH for git properly. When using tortoise git make sure to tick OpenSSH while installation (for pushing packages you need proper ssh setup)
+### A: Make sure you have set up SSH for git properly.
 
-
+When using tortoise git make sure to tick OpenSSH while installation (for pushing packages you need proper ssh setup)
 ![alt text](images/tortoiseGit.png "Logo Title Text 1")
