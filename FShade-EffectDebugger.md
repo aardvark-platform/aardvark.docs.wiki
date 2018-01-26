@@ -13,7 +13,7 @@ What you need:
 
 What you can do:
 
-* When you run the program, a folder `[name of your startup-Project]` is created on your Desktop
+* When you run the program, a folder `[name of your startup-Project]` is created on your Desktop (make sure not to let you overwrite your actual project!)
    * the folder contains `.fsx` shader files with the FShade code that created your shaders
    * there is a file watch on the folder. It triggers every time you modify a file
    * the folder is also a local git repository
@@ -112,3 +112,7 @@ module IGPrimitives =
 
         win.Run()
 ```
+
+Common Problems
+
+- if ``attach`` fails somewhere in FSharpCompiler services, copy ``FSharp.Core.sigdata`` and ``FSharp.Core.opdata`` beside your binaries.
