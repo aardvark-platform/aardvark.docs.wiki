@@ -48,4 +48,4 @@ Then just open `src\aardvark.docs.sln` with visual studio. The demos discussed i
 ```
 ... and follow the instructions in the command window. Please be sure to push modifications into your own repo ;)
 
-continue with the [next page](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%231)
+continue with the [Learning Aardvark.Media #1](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%231)
