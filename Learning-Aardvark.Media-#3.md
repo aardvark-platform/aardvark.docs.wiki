@@ -110,3 +110,5 @@ This can have implications on the performance as we have seen in adaptive blocks
 https://xyncro.tech/aether/guides/lenses.html
 
 # Config Lenses
+
+continue with [Aardvark.Media Demos](https://github.com/aardvark-platform/aardvark.docs/wiki/Aardvark.Media.Demos)
