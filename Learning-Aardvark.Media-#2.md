@@ -1,5 +1,7 @@
 # Repos and The build system
 
+(work in progress)
+
 # Adaptive Datastructures
 
 In the previous sections only dealt with very limited scene modifications, namely the change of a single value or property e.g. the scale of a box. In this section we will focus on how to handle structural changes to our scene. Our leading example will be the BoxSelectionDemo, also availabe in Aardvark.Media. Our application can add and remove boxes and further offers interaction to select and hover boxes in 3D as well as in a GUI list view. Adaptive datastructures are crucial for dealing with structural change, but we will also cover other relevant topics along the way, such as integrating a camera controler,...
@@ -145,8 +147,9 @@ let color =
 ```
 
 
-
+## open topics
 * Incremental Domnodes and Attribute maps
 * performance implications
 * BoxSelection Demo
 
+continue with [Aardvark.Media #3](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%233)
