@@ -231,3 +231,7 @@ Here the incremental loop is illustrated with actual code. Our model contains a 
 * adaptive pendants of datastructures (alist, aset, amap, ...)
 
 ## Scaling 3D Objects
+
+(work in progress)
+
+continue with [Learning Aardvark.Media #2](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%232)
