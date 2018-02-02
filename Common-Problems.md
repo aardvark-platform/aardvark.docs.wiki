@@ -15,6 +15,7 @@ C:\Users\Harald\Desktop\aardvark.docs\src\AdaptiveWorld\AdaptiveWorld.fsproj(56,
 
 ### A: Most likely you have no F# tools installed. 
 
+
 A starting point for analysis is the F# import clause which can be found in .fsproj files. It typically looks like this: 
 ```
   <Choose>
@@ -37,6 +38,15 @@ The obvious solution is to install F# tools. Currently we use F# 4.0 which is sh
 Note that starting with VisualStudio 2017, F# tools are not installed by default anymore.
 This brings along a simple implication: by installing VisualStudio 2017, you can destroy your working VisualStudio 2015 
 F# setup...
+
+### Q: Nothing works, cannot even build aardvark.media
+
+```
+  1) Building src/Aardvark.Media.sln failed with exitcode 1.
+  2) MSB4062: ...aardvark.media\packages\Aardvark.Compiler.DomainTypes.MSBuild\build\Aardvark.Compiler.DomainTypes.MSBuild.targets(7,5): The "Aardvark.Compiler.DomainTypes.Preprocess" task could not be loaded from the assembly Z:\repos\aardvark.media\packages\Aardvark.Compiler.DomainTypes.MSBuild\build\Aardvark.Compiler.DomainTypes.MSBuild.dll. Could not load file or assembly 'FSharp.Core, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. Confirm that the <UsingTask> declaration is correct, that the assembly and all its dependencies are available, and that the task contains a public class that implements Microsoft.Build.Framework.ITask.
+```
+
+### A: Most likely you have no F# tools installed. 
 
 
 ### Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
