@@ -30,6 +30,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 ## Quickstart
 * [Hello World](Hello-World-Tutorial)
 * [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
+* [Add project to existing Solution](Add-new-project-to-existing-Solution)
 
 ## Demos & Examples
 * [Examples](Examples)
