@@ -8,7 +8,7 @@ let pix = PixImage<byte>()
 let res = PixImage<byte>(Col.Format.Gray, a.Size)
 res.GetChannel(0L).Set(pix.GetChannel(1L))
 
-//view color channel 1 as PixImage without copying anything
+//view color channel 1 as greyscale PixImage without copying anything
 //WARNING: both pix images view the same data. mutation will destroy everything
 let pix = PixImage<byte>()
 let res = PixImage<byte>(pix.GetChannel(1L))
