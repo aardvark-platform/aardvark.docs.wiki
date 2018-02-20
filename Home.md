@@ -42,6 +42,8 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## FAQ Aardvark Programming
 * [Aardvark vs Mainloop vs Animation (TODO)](animation)
+* [Traceable data types in the incremental system](traceable)
+* [Push Pull vs the incremental system (TODO)](pushPull)
 
 ## FShade
 * [Overview (TODO)](FShadeOverview)
