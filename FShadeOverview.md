@@ -7,3 +7,4 @@ clean FShade docs is WIP, some resources are:
  * Geometry shaders & Composition: https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/14%20-%20GeometryShaders/Program.fs
  * Tesselation Shaders: https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/09%20-
  * Compute Shaders https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/ComputeShader.fs
+ * Post processing, image filters, render 2 texture (TODO extract nice example): https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/PostProcessing.fs
