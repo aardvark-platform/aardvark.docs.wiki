@@ -46,8 +46,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Push Pull vs the incremental system (TODO)](pushPull)
 
 ## FShade
-* [Overview (TODO)](FShadeOverview)
-* [FShade Resources](FShadeResources)
+* [Overview (in Progress)](FShadeOverview)
 * [The FShade EffectDebugger](FShade-EffectDebugger)
 
 ## Tutorials
