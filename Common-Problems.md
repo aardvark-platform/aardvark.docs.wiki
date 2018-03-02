@@ -167,3 +167,11 @@ The key needs to be in USERDIR/.ssh/
 When using tortoise git make sure to tick OpenSSH while installation (for pushing packages you need proper ssh setup)
 
 ![alt text](images/tortoiseGit.png "Logo Title Text 1")
+
+### Q: Nothing works in media. something with cef. again
+``` 0: skipping CEF installation of version 3.3282.1741 (found in $TEMP\cef_3.3282.1741)
+
+Unhandled Exception: Xilium.CefGlue.CefVersionMismatchException: CEF runtime version mismatch: loaded version API hash "7ece9a94eb706c0814b34b3bb4dc227edf46fdec", but supported "b881890cc9f9ab64382aee812d483a6873d8b1af" (3.3282.1741.gcd94615).
+```
+
+### A: delete your output folder in order to get rid of wrong cef versions which are automatically preferred instead of our custom download.
