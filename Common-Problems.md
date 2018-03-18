@@ -56,13 +56,17 @@ F# setup...
 
 ![](images/wrongCef.png)
 
-### A: at some point we copied the correct cef version besides your application. this one is still preferred by assembly resolution which might lead to such exceptions as we switched to newer cef versions. (see debugging dll problems)
+### A: 
+
+at some point we copied the correct cef version besides your application. this one is still preferred by assembly resolution which might lead to such exceptions as we switched to newer cef versions. (see debugging dll problems)
 
 ### Q: Nothing works, seems like dll hell
 
-### A: Managed: If you end up with missingmethodexcpetions, check the expected and actual ABI using ILSpy
+### A: Managed
+If you end up with missingmethodexcpetions, check the expected and actual ABI using ILSpy
 
-### A: Unmanged: Check what native dll is loaded by using visual studio output window or assembly bind logging (fuslogvwr)
+### A: Unmanged
+ Check what native dll is loaded by using visual studio output window or assembly bind logging (fuslogvwr)
 
 
 ### Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
