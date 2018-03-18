@@ -46,7 +46,23 @@ F# setup...
   2) MSB4062: ...aardvark.media\packages\Aardvark.Compiler.DomainTypes.MSBuild\build\Aardvark.Compiler.DomainTypes.MSBuild.targets(7,5): The "Aardvark.Compiler.DomainTypes.Preprocess" task could not be loaded from the assembly Z:\repos\aardvark.media\packages\Aardvark.Compiler.DomainTypes.MSBuild\build\Aardvark.Compiler.DomainTypes.MSBuild.dll. Could not load file or assembly 'FSharp.Core, Version=4.4.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified. Confirm that the <UsingTask> declaration is correct, that the assembly and all its dependencies are available, and that the task contains a public class that implements Microsoft.Build.Framework.ITask.
 ```
 
-### A: Most likely you have no F# tools installed. 
+### A: Most likely you have no F# tools installed. @mikemay: this is your problem should be fixed by now?
+
+### Q: Nothing works, cannot find glvm.dll or vkvm.dll
+
+### A: make sure the dlls are beside your application. UnpackNativeDependencies in Aardvark.Init puts them there if possible. make sure you called aardvark.init if you don't package them with your deploy
+
+### Q: Nothing works, something with cef, again cef problems!
+
+![](images/wrongCef.png)
+
+### A: at some point we copied the correct cef version besides your application. this one is still preferred by assembly resolution which might lead to such exceptions as we switched to newer cef versions. (see debugging dll problems)
+
+### Q: Nothing works, seems like dll hell
+
+### A: Managed: If you end up with missingmethodexcpetions, check the expected and actual ABI using ILSpy
+
+### A: Unmanged: Check what native dll is loaded by using visual studio output window or assembly bind logging (fuslogvwr)
 
 
 ### Q: Nothing works. I always get messages crazy exceptions such as `BadImageFormat`....
