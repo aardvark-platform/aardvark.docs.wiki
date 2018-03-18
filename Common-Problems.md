@@ -13,7 +13,7 @@ C:\Users\Harald\Desktop\aardvark.docs\src\AdaptiveWorld\AdaptiveWorld.fsproj(56,
 "Project" attribute in element <Import> is invalid.
 ```
 
-### A: Most likely you have no F# tools installed. 
+### A: Maybe you have no F# tools installed. 
 
 
 A starting point for analysis is the F# import clause which can be found in .fsproj files. It typically looks like this: 
@@ -39,7 +39,7 @@ Note that starting with VisualStudio 2017, F# tools are not installed by default
 This brings along a simple implication: by installing VisualStudio 2017, you can destroy your working VisualStudio 2015 
 F# setup...
 
-### Q: Nothing works, cannot even build aardvark.media
+### Q: Build fails in Aardvark.Compiler.DomainTypes...
 
 ```
   1) Building src/Aardvark.Media.sln failed with exitcode 1.
@@ -48,11 +48,11 @@ F# setup...
 
 ### A: Most likely you have no F# tools installed. @mikemay: this is your problem should be fixed by now?
 
-### Q: Nothing works, cannot find glvm.dll or vkvm.dll
+### Q: Startup problems: cannot find glvm.dll or vkvm.dll
 
-### A: make sure the dlls are beside your application. UnpackNativeDependencies in Aardvark.Init puts them there if possible. make sure you called aardvark.init if you don't package them with your deploy
+### A: make sure the dlls are beside your application. `UnpackNativeDependencies` in `Aardvark.Init` puts them there if possible. make sure you called aardvark.init if you don't package them with your deploy. (seealso https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System)
 
-### Q: Nothing works, something with cef, again cef problems!
+### Q: Oh nooooes, cef problems
 
 ![](images/wrongCef.png)
 
@@ -60,7 +60,7 @@ F# setup...
 
 at some point we copied the correct cef version besides your application. this one is still preferred by assembly resolution which might lead to such exceptions as we switched to newer cef versions. (see debugging dll problems)
 
-### Q: Nothing works, seems like dll hell
+### Q: DLL hell?
 
 ### A: Managed
 If you end up with missingmethodexcpetions, check the expected and actual ABI using ILSpy
@@ -73,7 +73,7 @@ If you end up with missingmethodexcpetions, check the expected and actual ABI us
 
 ### A: You are most likely running the application in 32bit mode.
 
-Most Aardvark components currently only work on 64bit!
+Most Aardvark components currently only work on 64bit...
 
 Please check our stdout or the `Aardvark.log` file which is automatically created besides your application.
 Typically it looks like this:
