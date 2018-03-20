@@ -12,7 +12,7 @@ Aardvark.Rendering lets you inspect the call that produces such an error. To ena
 
 ![](https://raw.githubusercontent.com/aardvark-platform/aardvark.docs/master/data/wiki/app.png)
 
-* In the Aardvark.Rendering code (addsource it if needed!) go to the file `Aardvark.Renderin.GL/Core/Config.fs` and find the function called `Error.debug`. Breakpoints in this function will hit when a GL call produces errors. 
+* In the Aardvark.Rendering code (addsource it if needed!) go to the file `Aardvark.Renderin.GL/Core/Config.fs` and find the function called `Error.debug` (around line 90). Breakpoints in this function will hit when a GL call produces errors. 
 
 ![](https://raw.githubusercontent.com/aardvark-platform/aardvark.docs/master/data/wiki/debug.png)
 
