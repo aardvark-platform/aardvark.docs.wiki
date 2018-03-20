@@ -5,3 +5,4 @@
   - remove "prefer 32 bit" (All configurations)
   - fix output paths from [local directory] to \..\..\bin\[Debug|Release]
   - (remove .xml output - XML documentation file)
+  - Set Target Framework to ".NET Framework 4.5"
