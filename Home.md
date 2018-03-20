@@ -38,7 +38,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Debugging Techniques & How to Contribute
 * [General Debugging Development Techniques (TODO)](patches)
-* [OpenGL Backend - Debugging (TODO)](GLDebugging)
+* [OpenGL Backend - Debugging](GLDebugging)
 
 ## FAQ Aardvark Programming
 * [Aardvark vs Mainloop vs Animation (TODO)](animation)
