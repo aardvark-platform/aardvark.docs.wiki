@@ -36,8 +36,8 @@
     <td width="33%">Model Loading<br>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/04%20-%20ModelLoading/Program.fs"><img width="256" src="gallery/ModelLoading.jpg"></a>
     </td>
-    <td width="33%">Adaptive World<br>
+    <td width="33%"><br>
     </td>
-    <td width="50%">Background Color<br>
+    <td width="50%"><br>
   </tr>
 </table>
