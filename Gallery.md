@@ -17,7 +17,8 @@
     <td width="33%">Mandelbrot<br>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/13%20-%20Mandelbrot/Program.fs"><img width="256" src="gallery/Mandelbrot.jpg"></a>
     </td>
-    <td width="33%"><br>
+    <td width="33%">Geometry Shaders<br>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/14%20-%20GeometryShaders/Program.fs"><img width="256" src="gallery/GeometryShaders.jpg"></a>
     </td>
   </tr>
   <tr valign="top">
