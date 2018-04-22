@@ -1,35 +1,35 @@
 <table>
   <tr valign="top">
     <td width="33%">Hello World<br>
-      <a href="Tutorial---Hello-World"><img height="256" src="gallery/HelloWorld.jpg"></a>
+      <a href="Tutorial---Hello-World"><img width="256" src="gallery/HelloWorld.jpg"></a>
     </td>
     <td width="33%">Adaptive World<br>
-      <a href="Tutorial---Adaptive-World"><img height="256" src="gallery/AdaptiveWorld.jpg"></a>
+      <a href="Tutorial---Adaptive-World"><img width="256" src="gallery/AdaptiveWorld.jpg"></a>
     </td>
     <td width="50%">Background Color<br>
-      <a href="Tutorial---Background-Color"><img height="256" src="gallery/BackgroundColor.jpg"></a>
+      <a href="Tutorial---Background-Color"><img width="256" src="gallery/BackgroundColor.jpg"></a>
     </td>
   </tr>
   <tr valign="top">
     <td width="33%">Gravity<br>
-      <a href="Tutorial---Gravity"><img width="height" src="gallery/Gravity.jpg"></a>
+      <a href="Tutorial---Gravity"><img width="width" src="gallery/Gravity.jpg"></a>
     </td>
     <td width="33%">Mandelbrot<br>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/13%20-%20Mandelbrot/Program.fs"><img height="256" src="gallery/Mandelbrot.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/13%20-%20Mandelbrot/Program.fs"><img width="256" src="gallery/Mandelbrot.jpg"></a>
     </td>
     <td width="33%">Geometry Shaders<br>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/14%20-%20GeometryShaders/Program.fs"><img height="256" src="gallery/GeometryShaders.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/14%20-%20GeometryShaders/Program.fs"><img width="256" src="gallery/GeometryShaders.jpg"></a>
     </td>
   </tr>
   <tr valign="top">
     <td width="33%">Samy the Salmon<br>
-      <a href="https://github.com/gnufu/SamyTheSalmon"><img height="256" src="gallery/SamyTheSalmon.jpg"></a>
+      <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
     <td width="33%">Terrain Generator<br>
-      <a href="https://aszabo314.github.io/stuff/terraingenerator.html"><img height="256" src="gallery/TerrainGenerator.jpg"></a>
+      <a href="https://aszabo314.github.io/stuff/terraingenerator.html"><img width="256" src="gallery/TerrainGenerator.jpg"></a>
     </td>
     <td width="33%">FSI Turtle Graphics<br>
-      <a href="https://github.com/aszabo314/template"><img height="256" src="gallery/Turtle.jpg"></a>
+      <a href="https://github.com/aszabo314/template"><img width="256" src="gallery/Turtle.jpg"></a>
     </td>
   </tr>
 </table>
