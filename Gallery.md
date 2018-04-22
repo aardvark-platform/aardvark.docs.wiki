@@ -32,4 +32,12 @@
       <a href="https://github.com/aszabo314/template"><img width="256" src="gallery/Turtle.jpg"></a>
     </td>
   </tr>
+  <tr valign="top">
+    <td width="33%">Model Loading<br>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/04%20-%20ModelLoading/Program.fs"><img width="256" src="gallery/ModelLoading.jpg"></a>
+    </td>
+    <td width="33%">Adaptive World<br>
+    </td>
+    <td width="50%">Background Color<br>
+  </tr>
 </table>
