@@ -29,9 +29,10 @@
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/LevelOfDetail.fs"><img width="256" src="gallery/LevelOfDetail.jpg"></a>
     </td>
     <td width="33%">Triangle<br/>
-<a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/01%20-%20Triangle/Program.fs"><img width="256" src="gallery/Triangle.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/01%20-%20Triangle/Program.fs"><img width="256" src="gallery/Triangle.jpg"></a>
     </td>
-    <td width="33%"><br/>
+    <td width="33%">IGPrimitives<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/IGPrimitives.fs"><img width="256" src="gallery/IGPrimitives.jpg"></a>
     </td>
   </tr>
 
