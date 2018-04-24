@@ -83,7 +83,7 @@
 
   <tr valign="top">
     <td colspan="3">Virtual Geodetic Mapper (VGM)<br>
-      <a href="https://www.vrvis.at/research/projects/vamos/"><img height="205" src="gallery/Vgm.jpg"></a>
+      <a href="https://www.vrvis.at/research/projects/sharc/"><img height="205" src="gallery/Vgm.jpg"></a>
     </td>
   </tr>
 
