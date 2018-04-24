@@ -61,13 +61,13 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Hilite<br/>
+    <td colspan="3">HILITE - High Quality Lighting Simulation<br/>
       <a href="https://www.vrvis.at/research/projects/hilite/"><img height="256" src="gallery/Hilite.jpg"></a>
     </td>
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Mars Pro3D<br>
+    <td colspan="3">Planetary Robotics 3D Viewer (Pro3D)<br>
       <a href="https://vrvis.github.io/pro3d/"><img height="256" src="gallery/Pro3D.jpg"></a>
     </td>
   </tr>
