@@ -73,6 +73,29 @@
   </tr>
 
   <tr valign="top">
+    <td width="33%">Render Model<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/09%20-%20RenderModel/Program.fs"><img width="256" src="gallery/Media_RenderModel.jpg"></a>
+    </td>
+    <td width="33%">Drawing 3D<br/>
+<a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/10%20-%20Drawing3D/Program.fs"><img width="256" src="gallery/Media_Drawing3d.jpg"></a>
+    </td>
+    <td width="33%">Box Selection<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/11%20-%20BoxSelection/Program.fs"><img width="256" src="gallery/Media_BoxSelection.jpg"></a>
+    </td>
+  </tr>
+
+  <tr valign="top">
+    <td width="33%">Pages<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/13%20-%20Pages/Program.fs"><img width="256" src="gallery/Media_Pages.jpg"></a>
+    </td>
+    <td width="33%">Open File<br/>
+<a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/14%20-%20OpenFile/Program.fs"><img width="256" src="gallery/Media_OpenFile.jpg"></a>
+    </td>
+    <td width="33%"><br/>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
       <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
