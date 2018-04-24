@@ -62,25 +62,25 @@
 
   <tr valign="top">
     <td colspan="3">HILITE - High Quality Lighting Simulation<br/>
-      <a href="https://www.vrvis.at/research/projects/hilite/"><img height="256" src="gallery/Hilite.jpg"></a>
+      <a href="https://www.vrvis.at/research/projects/hilite/"><img height="205" src="gallery/Hilite.jpg"></a>
     </td>
   </tr>
 
   <tr valign="top">
     <td colspan="3">Planetary Robotics 3D Viewer (Pro3D)<br>
-      <a href="https://vrvis.github.io/pro3d/"><img height="256" src="gallery/Pro3D.jpg"></a>
+      <a href="https://vrvis.github.io/pro3d/"><img height="205" src="gallery/Pro3D.jpg"></a>
     </td>
   </tr>
 
   <tr valign="top">
     <td colspan="3">Vamos (Visual Analytics for Modelling and Simulation)<br>
-      <a href="https://www.vrvis.at/research/projects/vamos/"><img height="256" src="gallery/Vamos.jpg"></a>
+      <a href="https://www.vrvis.at/research/projects/vamos/"><img height="205" src="gallery/Vamos.jpg"></a>
     </td>
   </tr>
 
   <tr valign="top">
     <td colspan="3">Virtual Geodetic Mapper<br>
-      <a href="https://www.vrvis.at/research/projects/vamos/"><img height="256" src="gallery/Vgm.jpg"></a>
+      <a href="https://www.vrvis.at/research/projects/vamos/"><img height="205" src="gallery/Vgm.jpg"></a>
     </td>
   </tr>
 
