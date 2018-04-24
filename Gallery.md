@@ -61,7 +61,7 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">HILITE - High Quality Lighting Simulation<br/>
+    <td colspan="3">Hilite - High Quality Lighting Simulation<br/>
       <a href="https://www.vrvis.at/research/projects/hilite/"><img height="205" src="gallery/Hilite.jpg"></a>
     </td>
   </tr>
