@@ -61,6 +61,18 @@
   </tr>
 
   <tr valign="top">
+    <td width="33%">Drag Div<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/06%20-%20DragDiv/Program.fs"><img width="256" src="gallery/Media_DragDiv.jpg"></a>
+    </td>
+    <td width="33%">Simple 2D Drawing<br/>
+<a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/07%20-%20Simple2DDrawing/Program.fs"><img width="256" src="gallery/Media_Simple2dDrawing.jpg"></a>
+    </td>
+    <td width="33%">Async Animation<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/08%20-%20AnimationAsyncExample/Program.fs"><img width="256" src="gallery/Media_AnimationAsync.jpg"></a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
       <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
