@@ -49,6 +49,18 @@
   </tr>
 
   <tr valign="top">
+    <td width="33%">RenderControl<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/02%20-%20RenderControl/Program.fs"><img width="256" src="gallery/Media_RenderControl.jpg"></a>
+    </td>
+    <td width="33%">D3 Integration<br/>
+<a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/03%20-%20D3Integration/Program.fs"><img width="256" src="gallery/Media_D3Integration.jpg"></a>
+    </td>
+    <td width="33%">Drag/Drop Html5<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples/04%20-%20DragDropHtml5/Program.fs"><img width="256" src="gallery/Media_DragDropHtml5.jpg"></a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
       <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
