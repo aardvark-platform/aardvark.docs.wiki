@@ -61,7 +61,7 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Hilite - High Quality Lighting Simulation<br/>
+    <td colspan="3">High Quality Lighting Simulation (HILITE)<br/>
       <a href="https://www.vrvis.at/research/projects/hilite/"><img height="205" src="gallery/Hilite.jpg"></a>
     </td>
   </tr>
@@ -73,13 +73,13 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Vamos (Visual Analytics for Modelling and Simulation)<br>
+    <td colspan="3">Visual Analytics for Modelling and Simulation (VAMOS)<br>
       <a href="https://www.vrvis.at/research/projects/vamos/"><img height="205" src="gallery/Vamos.jpg"></a>
     </td>
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Virtual Geodetic Mapper<br>
+    <td colspan="3">Virtual Geodetic Mapper (VGM)<br>
       <a href="https://www.vrvis.at/research/projects/vamos/"><img height="205" src="gallery/Vgm.jpg"></a>
     </td>
   </tr>
