@@ -65,7 +65,7 @@
       <a href="https://vrvis.github.io/pro3d/"><img width="256" src="gallery/Pro3D.jpg"></a>
     </td>
     <td width="66%" colspan="2"><br/>
-      <a href="https://www.vrvis.at/research/projects/hilite/"><img width="256" src="gallery/Hilite.jpg"></a>
+      <a href="https://www.vrvis.at/research/projects/hilite/"><img height="256" src="gallery/Hilite.jpg"></a>
     </td>
   </tr>
 
