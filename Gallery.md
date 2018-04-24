@@ -68,7 +68,7 @@
 
   <tr valign="top">
     <td colspan="3">Mars Pro3D<br>
-      <a href="https://vrvis.github.io/pro3d/"><img width="256" src="gallery/Pro3D.jpg"></a>
+      <a href="https://vrvis.github.io/pro3d/"><img height="256" src="gallery/Pro3D.jpg"></a>
     </td>
   </tr>
 
