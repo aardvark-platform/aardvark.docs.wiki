@@ -6,3 +6,4 @@
   - fix output paths from [local directory] to \..\..\bin\[Debug|Release]
   - (remove .xml output - XML documentation file)
   - Set Target Framework to ".NET Framework 4.5"
+  - Set Target F# runtime to "4.4.0.0"
