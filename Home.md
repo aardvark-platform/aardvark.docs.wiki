@@ -36,6 +36,9 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Examples](Examples)
 * [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
 
+## Showcases
+* [Photogrammetry library & tooling](https://www.youtube.com/watch?v=8POjKsNhEdQ)
+
 ## Debugging Techniques & How to Contribute
 * [General Debugging Development Techniques (TODO)](patches)
 * [OpenGL Backend - Debugging](GLDebugging)
