@@ -64,7 +64,8 @@ Note that on some systems the settings.json trick did not work. What worked howe
             "console": "internalConsole",
             "stopAtEntry": false,
             "internalConsoleOptions": "openOnSessionStart"
-        },``` 
+        },
+``` 
 
 ### WorkingDirectory
 .NET-Core applications will (by default) use your current directory as working directory when started via the command line. 
