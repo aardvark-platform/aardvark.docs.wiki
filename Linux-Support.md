@@ -44,6 +44,28 @@ If you don't like the global variable you can just use `LD_LIBRARY_PATH=. dotnet
 
 All Templates take care of setting that variable via VS-Code settings.json but when running projects from the command-line you will still need to set it manually.
 
+Note that on some systems the settings.json trick did not work. What worked however was to use launch.json + environment [(found the info here)](https://github.com/Microsoft/vscode-cpptools/issues/616):
+```
+    "configurations": [
+        {
+            "name": ".NET Core Launch (console)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/bin/Debug/netcoreapp2.0/yeah.dll",
+            "args": [],
+            "environment": [
+                {
+                    "name": "LD_LIBRARY_PATH",
+                    "value": "${workspaceFolder}/bin/Debug/netcoreapp2.0/"
+                }
+            ],
+            "cwd": "${workspaceFolder}/bin/Debug/netcoreapp2.0/",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "internalConsoleOptions": "openOnSessionStart"
+        },``` 
+
 ### WorkingDirectory
 .NET-Core applications will (by default) use your current directory as working directory when started via the command line. 
 This also doesn't play well with Aardvark components and we therefore recommend adding
