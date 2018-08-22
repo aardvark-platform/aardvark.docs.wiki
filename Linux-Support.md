@@ -76,3 +76,15 @@ This also doesn't play well with Aardvark components and we therefore recommend 
 </PropertyGroup>
 ``` 
 to your project files. This ensures that the apps working directory is always in the output-folder when using `dotnet run` or similar commands.
+
+
+### Troubleshooting
+
+```Exception has occurred: CLR/System.TypeInitializationException
+An unhandled exception of type 'System.TypeInitializationException' occurred in Aardvark.Rendering.Vulkan.dll: 'The type initializer for 'Aardvark.Rendering.Vulkan.Instance' threw an exception.'
+ Inner exceptions found, see $exception in variables window for more details.
+ Innermost exception 	 System.DllNotFoundException : Unable to load shared library 'vulkan-1' or one of its dependencies. In order to help diagnose loading problems, consider setting the LD_DEBUG environment variable: libvulkan-1: cannot open shared object file: No such file or directory
+   at Aardvark.Rendering.Vulkan.VkRaw.vkEnumerateInstanceLayerProperties(UInt32* pPropertyCount, VkLayerProperties* pProperties)
+   at <StartupCode$Aardvark-Rendering-Vulkan>.$Platform..cctor()```
+
+
