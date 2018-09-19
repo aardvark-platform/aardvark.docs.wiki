@@ -100,6 +100,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [PixImage usage](PixImage-usage)
 * [Embedded Browser](Embedded-Browser)
 * [type constraints and inline calls in F#](http://theburningmonk.com/2011/12/f-inline-functions-and-member-constraints/)
+* [Handling Keyboard Inputs with Active Patterns](Handling-Keyboard-Inputs-with-Active-Patterns)
 
 ## Publications
 
