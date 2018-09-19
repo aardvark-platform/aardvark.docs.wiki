@@ -23,7 +23,7 @@ With boolean expressions, the active pattern could analyse even more complex inp
 ```FSharp
 | Fulfills (Keys.X && Keys.c && (Keys.LeftShift || Keys.RightShift)) ->
 ```
-Infix functions seem not to work with pattern matching, but member functions should allow following code:
+Infix functions seem not to work with pattern matching, but member functions should allow the following code:
 ```FSharp
 | Fulfills (Keys.X .And Keys.c .And (Keys.LeftShift .Or Keys.RightShift)) ->
 ```
