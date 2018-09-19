@@ -18,7 +18,7 @@ match pressedKeys with
 ```
 
 ## Future Improvements
-* Boolean Queries
+### Boolean Queries
 With boolean expressions, the active pattern could analyse even more complex inputs, like:
 ```FSharp
 | Fulfills (Keys.X && Keys.c && (Keys.LeftShift || Keys.RightShift)) ->
@@ -48,4 +48,4 @@ let (|Fulfills|_|) (query : Node) (keys : Set<Keys>) : unit option =
 '''
 
 
-* List to keep KeyPress order
+### List to keep KeyPress order
