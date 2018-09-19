@@ -45,7 +45,12 @@ let (|Fulfills|_|) (query : Node) (keys : Set<Keys>) : unit option =
     match fulfills keys query with
     | true  -> Some ()
     | false -> None
-'''
+```
 
 
 ### List to keep KeyPress order
+By using _List_ instead of _Set_ for the pressed keys you can make queries on the order of pressed keys, like:
+```FSharp
+| [ Keys.V; Keys.X ] -> ()
+| [ Keys.X; Keys.V ] -> ()
+```
