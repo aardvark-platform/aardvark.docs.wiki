@@ -8,7 +8,7 @@ let (|ContainsKeys|_|) (keys : List<Keys>) (pressedKeys : Set<Keys>) : unit opti
     | false -> None
 ```
 
-**Match expression:**
+**Example match expression:**
 ```FSharp
 match pressedKeys with
 | ContainsKeys [ Keys.P; Keys.LeftCtrl ]
