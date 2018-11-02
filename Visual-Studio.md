@@ -2,15 +2,9 @@
 
 ## Visual Studio and F#
 
-Although the complete platform works with Visual Studio 2015 and 2017, the recommended version is still 2015 (at least the core team still uses 2015).
+We now use VisualStudio 2017 on windows. Most repositories are based on dotnetcore but some are using .net 4.7.1. So make sure to install both platform independent development packages and .net framework SDK 4.7.1.
 
-We still use traditional .NET environment (as opposed to .netcore) with F# 4.0.
-
-For both installations, make sure to tick the `Visual F#` checkbox (you can modify the installation at any time):
-
-![alt text](images/visualStudio2015.png)
-
-and
+Make sure to tick the `Visual F#` checkbox (you can modify the installation at any time):
 
 ![alt text](images/visualStudio2017.png)
 
