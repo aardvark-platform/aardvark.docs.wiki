@@ -2,7 +2,7 @@
 
 ## Visual Studio and F#
 
-We now use VisualStudio 2017 on windows. Most repositories are based on dotnetcore but some are using .net 4.7.1. So make sure to install both platform independent development packages and .net framework SDK 4.7.1.
+We now use VisualStudio 2017 on windows. Most repositories are based on dotnetcore but some are using .net 4.7.2. So make sure to install both platform independent development packages and .net framework SDK 4.7.2.
 
 Make sure to tick the `Visual F#` checkbox (you can modify the installation at any time):
 
