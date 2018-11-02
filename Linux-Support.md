@@ -4,12 +4,9 @@
 1. install [Mono >= 5.0](https://www.mono-project.com/download/stable/) (used for paket and build script)
 2. install [DotNet](https://www.microsoft.com/net/learn/get-started/linux/ubuntu16-04)
 3. install [VS Code](https://code.visualstudio.com/docs/setup/linux) + ionide (optional)
+4. newest graphics driver
 
-## Linux
-
-### Runtime Requirements
-
-newest graphics driver.. of course
+## Distro specific information
 
 ### Ubuntu Dependencies
 `apt-get install libvulkan-dev libdevil-dev libassimp-dev libturbojpeg0-dev`
@@ -17,14 +14,14 @@ newest graphics driver.. of course
 
 ### Arch Dependencies
 
-### Build dependencies
+#### Build dependencies
 1. mono `pacman -S mono ` (tested on 5.10.1)
 2. `pacman -S dotnet-sdk`
 3. `yaourt -S msbuild-stable` (msbuild not included in mono package)
 4. at the time of writing there is no official fsharp package. I used `yaourt -S fsharp`
 5. vscode via `yaourt -S visual-studio-code-bin` (optional)
 
-### Runtime dependencies
+#### Runtime dependencies
 2. for rendering you need graphics driver
 1. runtime dependencies `pacman -S vulkan-icd-loader libjpeg-turbo devil` (note that the devil package does not include )
 2. there is a bug in dotnet core. i use the following `TERM=xterm` according to, https://github.com/dotnet/core/issues/1284
