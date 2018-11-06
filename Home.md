@@ -98,6 +98,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Functional Programming & F# Speak](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
 * [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [PixImage usage](PixImage-usage)
+* [[Aardvark.Media] Custom Events for communicating between DomNodes](Custom-Events)
 * [Embedded Browser](Embedded-Browser)
 * [type constraints and inline calls in F#](http://theburningmonk.com/2011/12/f-inline-functions-and-member-constraints/)
 * [Handling Keyboard Inputs with Active Patterns](Handling-Keyboard-Inputs-with-Active-Patterns)
