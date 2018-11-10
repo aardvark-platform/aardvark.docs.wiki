@@ -1,6 +1,3 @@
 Since the aardvark platforms contains numerous repositories there are also several entry points for documentation and examples. This section serves as meeting point for various different repositories. 
-* [Technical walk through and examples](https://github.com/aardvark-platform/walkthrough)
+* [Technical walk through examples and link collection](https://github.com/aardvark-platform/walkthrough)
 * [Platform examples (deprecated)](https://github.com/aardvark-platform/aardvark.docs/wiki/Gallery): based on the rendering engine but higher level stuff such as games, demos and other applications
-* [Examples in aardvark.rendering](https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Examples (netcore)): Examples focusing on the rendering engine. There is also old stuff around, e.g. [the demo folder](https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Demo), and [the chaotic old examples project](https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Demo/Examples)
-* [Examples in aardvark.media](https://github.com/aardvark-platform/aardvark.media/tree/master/src/Aardvark.Service.Demo): Examples focusing on user interface creation and 3D interaction
-* [Examples in aardvark.base](https://github.com/aardvark-platform/aardvark.base/tree/master/src/Demo)
