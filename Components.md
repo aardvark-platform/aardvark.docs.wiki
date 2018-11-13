@@ -3,24 +3,18 @@
 ## Aardvark Foundation Layer
 Aardvark is an open-source platform for visual computing, real-time graphics and visualization. The foundation layer provides a large number of common types and building blocks for all other components.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * none
 ### nuget packages
-* Aardvark.Base
-* Aardvark.Base.Essentials
-* Aardvark.Base.FSharp
-* Aardvark.Base.IO
-* Aardvark.Base.Runtime
-* Aardvark.Geometry
+* Aardvark.Base, Aardvark.Base.Essentials, Aardvark.Base.FSharp, Aardvark.Base.IO, Aardvark.Base.Runtime, Aardvark.Geometry
 ### License
 * Apache-2.0
-----------
 ## Incremental Computation Engine
-A high-performance incremental computation engine. This is a corner stone of Aardvark's unique incremental rendering VM.
+A high-performance incremental computation engine. This is a corner stone of Aardvark’s unique incremental rendering VM.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Aardvark Foundation Layer
@@ -28,79 +22,70 @@ A high-performance incremental computation engine. This is a corner stone of Aar
 * Aardvark.Base.Incremental
 ### License
 * Apache-2.0
-----------
 ## Rendering Foundation Layer
 Aardvark's high-performance, fully [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Aardvark Foundation Layer
 * Incremental Computation Engine
 ### nuget packages
-* Aardvark.Base.Rendering
-* Aardvark.SceneGraph
-* Aardvark.SceneGraph.IO
+* Aardvark.Base.Rendering, Aardvark.SceneGraph, Aardvark.SceneGraph.IO
 ### License
 * Apache-2.0
-----------
 ## OpenGL/WPF Rendering Kernel
 OpenGL/WPF bindings for Aardvark's incremental rendering VM.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater; AMD Vega64, RX400, or greater
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
 ### depends on components
 * Rendering Foundation Layer
+* FShade (OpenGL)
 ### nuget packages
-* Aardvark.Application
-* Aardvark.Application.WPF
-* Aardvark.Application.WPF.GL
-* Aardvark.Rendering.GL
+* Aardvark.Application, Aardvark.Application.WPF, Aardvark.Application.WPF.GL, Aardvark.Rendering.GL
 ### License
 * Apache-2.0
-----------
-## OpenGL/WinForms Rendering Kernel
-OpenGL/WinForms bindings for Aardvark's incremental rendering VM.
-### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater; AMD Vega64, RX400, or greater
-### depends on components
-* Rendering Foundation Layer
-### nuget packages
-* Aardvark.Application
-* Aardvark.Application.WinForms
-* Aardvark.Application.WinForms.GL
-* Aardvark.Rendering.GL
-### License
-* Apache-2.0
-----------
 ## Out-of-Core Rendering Foundation Layer
 Asynchronous, high-performance host to GPU data transfer.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater; AMD Vega64, RX400, or greater
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
 ### depends on components
 * Rendering Foundation Layer
+* FShade (OpenGL)
 ### nuget packages
+* Aardvark.SceneGraph
 ### License
 * Apache-2.0
-----------
 ## Out-of-Core Point Cloud Rendering Kernel (OpenGL)
 A high-performance point cloud rendering engine based on the out-of-core persistent point cloud data structure and applicable to the OpenGL/* Rendering Kernels.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater; AMD Vega64, RX400, or greater
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
 ### depends on components
 * Out-of-Core Rendering Foundation Layer
-* OpenGL/WPF Rendering Kernel or OpenGL/WinForms Rendering Kernel
+* OpenGL/WPF Rendering Kernel
 ### nuget packages
+* Aardvark.Rendering.GL
 ### License
 * Apache-2.0
-----------
-## Point rkd-Tree
-A high-performance in-memory rkd-tree implementation for points, including multiple highly optimized tree construction algorithms allowing to choose various time/space trade-offs.
+## Text Rendering Kernel
+Adds high-quality glyph generation and basic text layouting capabilities to Aardvark rendering kernels for incremental 2d- and 3d-rendering.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
+### depends on components
+* Rendering Foundation Layer
+### nuget packages
+* Aardvark.Rendering.Text
+### License
+* Apache-2.0
+* This component is an external contribution. Copyright (c) Georg Haaser.
+## Aardvark Point Queries
+A high-performance in-memory point rkd-tree implementation including multiple highly optimized tree construction algorithms allowing to choose various time/space trade-offs. Highly optimized k-nearest points-to-point and points-to-ray queries.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Aardvark Foundation Layer
@@ -108,23 +93,23 @@ A high-performance in-memory rkd-tree implementation for points, including multi
 * Aardvark.Geometry.PointTree
 ### License
 * AGPL-3.0
-----------
 ## Out-of-Core Persistent Point Cloud Data Structure
 A high-performance out-of-core persistent point cloud data structure.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Aardvark Foundation Layer
+* Aardvark Point Queries
+* SimpleStore
 ### nuget packages
 * Aardvark.Geometry.PointSet
 ### License
 * AGPL-3.0
-----------
 ## Out-of-Core Map/Reduce Processing Pipeline for Pointclouds
 An out-of-core map/reduce processing pipeline for point clouds of arbitrary size.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Out-of-Core Persistent Point Cloud Data Structure
@@ -132,11 +117,10 @@ An out-of-core map/reduce processing pipeline for point clouds of arbitrary size
 * Aardvark.Geometry.PointSet
 ### License
 * AGPL-3.0
-----------
 ## Out-of-Core LoD Generation for Point Clouds
 An out-of-core level-of-detail generator for point clouds.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Out-of-Core Persistent Point Cloud Data Structure
@@ -144,11 +128,10 @@ An out-of-core level-of-detail generator for point clouds.
 * Aardvark.Geometry.PointSet
 ### License
 * AGPL-3.0
-----------
-## Out-of-Core Contained-In Queries for Point Clouds
-High-performance out-of-core *contained-in queries* for point clouds, e.g. points inside or outside boxes or convex hulls.
+## Out-of-Core Ray/Line Queries for Point Clouds
+High-performance out-of-core ray and line queries for point clouds, e.g. querying points near rays or line segments.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Out-of-Core Persistent Point Cloud Data Structure
@@ -156,11 +139,21 @@ High-performance out-of-core *contained-in queries* for point clouds, e.g. point
 * Aardvark.Geometry.PointSet
 ### License
 * AGPL-3.0
-----------
+## Out-of-Core Contained-In Queries for Point Clouds
+High-performance out-of-core *contained-in queries* for point clouds, e.g. points inside/outside convex hulls, or points (not) near planes or polygons.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: none
+### depends on components
+* Out-of-Core Persistent Point Cloud Data Structure
+### nuget packages
+* Aardvark.Geometry.PointSet
+### License
+* AGPL-3.0
 ## Out-of-core Plane/Polygon Queries for Point Clouds
 High-performance out-of-core plane and polygon queries for point clouds, e.g. querying points (not) near planes or polygons.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Out-of-Core Persistent Point Cloud Data Structure
@@ -168,11 +161,10 @@ High-performance out-of-core plane and polygon queries for point clouds, e.g. qu
 * Aardvark.Geometry.PointSet
 ### License
 * AGPL-3.0
-----------
 ## ASTM E57 Point Cloud Importer
-A point cloud importer for the ASTM E57 3D file format, version 1.0. Integrates with out-of-core persistent point cloud data structure.
+A point cloud importer for the ASTM E57 3D file format, version 1.0. Supports cartesian and spherical positions, colors and intensities. Integrates with out-of-core persistent point cloud data structure.
 ### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v1709), .NET Standard 2.0
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
 * Graphics: none
 ### depends on components
 * Out-of-Core Persistent Point Cloud Data Structure
@@ -180,4 +172,62 @@ A point cloud importer for the ASTM E57 3D file format, version 1.0. Integrates 
 * Aardvark.Data.E57
 ### License
 * AGPL-3.0
-----------
+## PTS Point Cloud Importer
+A point cloud importer for the PTS file format. Supports cartesian positions and colors. Integrates with out-of-core persistent point cloud data structure.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: none
+### depends on components
+* Out-of-Core Persistent Point Cloud Data Structure
+### nuget packages
+* Aardvark.Data.E57
+### License
+* AGPL-3.0
+## ASCII Point Cloud Importer
+A parametrizable point cloud importer for line-based point-cloud ASCII file formats (like .pts, .xyh, .xyz, …). Supports cartesian positions, colors and intensities. Integrates with out-of-core persistent point cloud data structure.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: none
+### depends on components
+* Out-of-Core Persistent Point Cloud Data Structure
+### nuget packages
+* Aardvark.Data.E57
+### License
+* AGPL-3.0
+## FShade Foundation Layer
+FShade is a library that extends F# with a domain specific language for shaders. It provides high-level utilities for working with first-class shaders including composition-, modification- and preprocessing-tools. It focuses on graphics shaders but also provides reusable utilities for compiling F# functions to other C-like languages.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: none
+### depends on components
+* Aardvark Foundation Layer
+### nuget packages
+* FShade.Core, FShade.Imperative
+### License
+* Apache-2.0
+* This component is an external contribution. Copyright (c) Georg Haaser.
+## FShade (OpenGL)
+FShade OpenGL code generator and integration with Aardvark OpenGL rendering kernels.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
+### depends on components
+* FShade Foundation Layer
+* OpenGL/WPF Rendering Kernel
+### nuget packages
+* FShade.GLSL
+### License
+* Apache-2.0
+* This component is an external contribution. Copyright (c) Georg Haaser.
+## SimpleStore
+A high-performance out-of-core storage engine optimized for visual computing workloads.
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v1709), .NET Framework 4.5 or greater
+* Graphics: none
+### depends on components
+* none
+### nuget packages
+* Uncodium.SimpleStore
+### License
+* MIT
+* This component is an external contribution. Copyright (c) Stefan Maierhofer.
