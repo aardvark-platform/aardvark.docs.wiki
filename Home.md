@@ -89,7 +89,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Aardvark.Media API](Aardvark.Media-API)
 * [Custom Events for communicating between DomNodes](Custom-Events)
 * [Obtaining ClientValues (viewTrafo, projTrafo, etc.)](client-values)
-* [Deploying embedded resources](Deployment-of-WebResource)
+* [Deploying embedded resources](Deployment-of-WebResources)
 
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
