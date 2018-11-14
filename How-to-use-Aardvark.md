@@ -1,6 +1,7 @@
 # Outline
 
-The aardvark platform consists of ~12 core and community packages. Thus, the term "using aardvark" reaches from using aardvark utilities up to using full power of the platform for commercial and industry projects benefiting from experience, research results and libraries originated from the community and ecosystem. 
+The aardvark platform consists of ~12 core and community repositories hosting more than 70 packages. Thus, the term "using aardvark" reaches from using aardvark utilities up to using full power of the platform for commercial and industry projects benefiting from experience, research results and libraries originated from the community and ecosystem. 
+Next, we give severeal answers on how to use aardvark...
 
 ## Using aardvark utilities, algorithms and data-structures
 
