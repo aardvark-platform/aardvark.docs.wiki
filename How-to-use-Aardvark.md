@@ -11,6 +11,10 @@ The environment and all base packages are open source (Apache 2.0 licenced) and 
 
 TODO screenshot
 
+## How to contribute
+
+Additionally to standard fork/pull request system, we provide discussion platforms on [gitter](https://gitter.im/aardvark-platform/Lobby).
+
 ## Using aardvark's incremental system
 
 Although also the incremental system can be used using C# [see here](todo), we recommend using F# at least for modules focusing on incremental evaluation and rendering.
