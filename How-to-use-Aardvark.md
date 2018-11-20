@@ -5,9 +5,9 @@ Next, we give severeal answers on how to use aardvark...
 
 ## Using aardvark utilities, algorithms and data-structures
 
-[nuget](https://www.nuget.org/packages?q=aardvark) currently lists ~70 aardvark packages. You can simple use them using nuget directly or paket.
-All packages are published in netstandard 2.0 which means they can be used from C#/F# or any other language running in the dotnetcore/netframework.
-The environment and all base packages are open source (Apache 2.0 licenced) and platform independent. For using aardvark packages in a pure open source environment (without visual studio), see [here](todo).
+[nuget](https://www.nuget.org/packages?q=aardvark) currently lists ~70 aardvark packages. You can simple use them using [nuget](https://www.nuget.org) directly or [paket](https://fsprojects.github.io/Paket/).
+All packages are published in [netstandard 2.0](https://docs.microsoft.com/en-us/dotnet/standard/net-standard) which means they can be used from C#/F# or any other language running in the dotnetcore/netframework.
+The environment and all base packages are open source (Apache 2.0 licenced) and platform independent. Aardvark.Base is just like any other nuget package, all standard, docs on how to use f# with vscode for example can be found [here].(https://docs.microsoft.com/en-us/dotnet/fsharp/get-started/get-started-vscode).
 
 TODO screenshot
 
