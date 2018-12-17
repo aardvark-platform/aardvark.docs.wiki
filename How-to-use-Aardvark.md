@@ -21,7 +21,13 @@ Although also the incremental system can be used using C# [see here](https://git
 For F# setup etc. we refer to the officianl [F# web site](https://fsharp.org/).
 The incremental system is part of [aardvark.base](https://github.com/aardvark-platform/aardvark.base) and licenced under Apache 2.0.
 
-TODO screenshot
+Aardvark.Base includes packages for:
+ - Aardvark.Base Math, Math data types such as vectors, matrices, transformations and much much more....
+ - Aardvark.Base.FSharp: Algorithms and datastructures, Persistent data structures, Attribute Grammar Implementation, Native Interop helpers, AMD64 assembler,....
+- Aardvark.Base.Incremental: our incremental system which is the main driver for our high-performance rendering engine..... 
+- Aardvark.Base.Runtime interesting tools such for code generation/JIT etc
+
+![mod system usage](images/mod.png)
 
 ## Using aardvark for graphics or general purpose GPU programming
 
