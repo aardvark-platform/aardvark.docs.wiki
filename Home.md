@@ -66,6 +66,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Gravity](Gravity-Tutorial)
 * [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
+* [Publish dotnet project to .exe](Publishing-dotnet-project-to-self-contained-.exe-file)
 
 ## Gotchas
 * [Windows/git/ssh configuration](ssh)
