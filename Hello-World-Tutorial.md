@@ -1,10 +1,15 @@
 ## Getting started
   
-Clone the `aardvark.docs` repository and run `build` to install all packages:
+Clone the `aardvark.docs` repository and run `dotnet build` to install all packages and build examples:
 ```
 > git clone https://github.com/aardvarkplatform/aardvark.docs.git
 > cd aardvark.docs
-> build
+> dotnet build .\src\aardvark.docs.sln
+```
+
+To run the examples use `dotnet run`, e.g. for Hello World:
+```
+> dotnet run -c Release -p .\src\HelloWorld\HelloWorld.fsproj
 ```
 
 Open the source code in your favorite editor.
