@@ -27,6 +27,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Common Problems](Common-Problems)
 * [The build system](Build-System)
 * [The runtime system](Runtime-System)
+* [Running rendering in interactive shell](interactive-rendering)
 
 ## Quickstart
 * [Hello World](Hello-World-Tutorial)
