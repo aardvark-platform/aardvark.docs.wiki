@@ -40,8 +40,8 @@ Ag.initialize(); Aardvark.Init()
 Next, we create an OpenGL-based application and a simple render window.
 ```fsharp
 use app = new OpenGlApplication()
-let win = app.CreateSimpleRenderWindow()
-win.Text <- "Hello World (aardvark.docs)"
+let win = app.CreateGameWindow(8)
+win.Title <- "Hello World (aardvark.docs)"
 ```
 
 ```fsharp
@@ -84,7 +84,6 @@ let sg =
 // specify render task
 let task =
     app.Runtime.CompileRender(win.FramebufferSignature, sg)
-        |> DefaultOverlays.withStatistics
 
 // start
 win.RenderTask <- task
