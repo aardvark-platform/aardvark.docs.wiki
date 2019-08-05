@@ -1,6 +1,6 @@
 ![alt text](images/aard.png "Logo Title Text 1")
 
-[Gallery](Gallery) | [Status](Status) | [Blog](http://blog.aardvark.graphics) | [Ask](http://ask.aardvark.graphics)
+[The community website](https://aardvarkians.com) | [Gallery](Gallery) | [Status](Status) | [Blog](http://blog.aardvark.graphics) | [Ask](http://ask.aardvark.graphics)
 
 **Aardvark is an open-source platform for visual computing, real-time graphics and visualization.**
 
