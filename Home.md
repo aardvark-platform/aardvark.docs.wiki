@@ -69,6 +69,10 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Publish dotnet project to .exe](Publishing-dotnet-project-to-self-contained-.exe-file)
 
+## Cool university and community projects
+* [Philipp Erler's thesis on Haptic Feedback in Room Scale VR](https://philipperler.net/2017/06/13/haptic-feedback-in-room-scale-vr/) and [here](https://github.com/ErlerPhilipp/VR_DA). Notably, this is based on ELM style app with physics and vr integration
+* [Samy the salmon by Martin Mautner and Lisa Kellner](https://github.com/gnufu/SamyTheSalmon) shows realtime rendering in effects in aardvark.rendering
+
 ## Gotchas
 * [Windows/git/ssh configuration](ssh)
 
