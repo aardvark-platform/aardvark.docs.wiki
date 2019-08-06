@@ -15,11 +15,15 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 ## Install - Open Source Development Environment
 * [Visual Studio Code](Visual-Studio-Code)
+* [Setup using VisualStudio](Visual-Studio)
 * [Supported Platforms](Supported-Platforms)
 * [Linux Support](Linux-Support)
 
-## Install - Using Visual Studio
-* [Setup using VisualStudio](Visual-Studio)
+## Quickstart
+* [Hello World](Hello-World-Tutorial)
+* [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
+* [Add project to existing Solution](Add-new-project-to-existing-Solution)
+
 
 ## Tooling
 * [Common Problems](Common-Problems)
@@ -27,10 +31,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [The runtime system](Runtime-System)
 * [Running rendering in interactive shell](interactive-rendering)
 
-## Quickstart
-* [Hello World](Hello-World-Tutorial)
-* [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
-* [Add project to existing Solution](Add-new-project-to-existing-Solution)
 
 ## Demos & Examples
 * [Examples](Examples)
