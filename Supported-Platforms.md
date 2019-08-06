@@ -1,8 +1,8 @@
 ## Supported platforms
 
 * aardvark.base is platform-independent (except for the assemblers).
-* aardvark.rendering works on Windows, Linux support is rather sketchy.
-* aardvark.media works on Windows, Linux support needs some love.
+* aardvark.rendering works on Windows, Linux support might need some love.
+* aardvark.media works on Windows, Linux support might need some love.
 
 ## Supported GPUs
 
