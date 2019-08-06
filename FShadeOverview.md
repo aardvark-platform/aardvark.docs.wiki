@@ -1,6 +1,6 @@
 clean FShade docs is WIP, some resources are:
 
- * concept: http://fshade.org/test/
+ * concept: http://fshade.org/
  * Default Surfaces: https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Aardvark.Base.Rendering/DefaultSurfaces
  * Lecture slides: https://www.cg.tuwien.ac.at/courses/RendEng/slides/09-ComposableShaders.pdf
  * Lecture videos: https://www.cg.tuwien.ac.at/courses/RendEng/videos/2017-11-20_16-13.mp4
