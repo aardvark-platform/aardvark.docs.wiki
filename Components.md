@@ -1,5 +1,6 @@
 
 # Component Descriptions
+Version 2019-08-19
 ## Aardvark Foundation Layer
 Aardvark is an open-source platform for visual computing, real-time graphics and visualization. The foundation layer provides a large number of common types and building blocks for all other components.
 ### system requirements (subscription)
