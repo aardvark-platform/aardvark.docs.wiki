@@ -1,3 +1,4 @@
+
 # Component Descriptions
 *Version 2019-08-19*
 ## Aardvark Foundation Layer
@@ -40,32 +41,6 @@ Aardvark's high-performance, fully [incremental rendering VM](https://www.resear
 * Apache-2.0
 * Copyright (c) VRVis Research Center.
 ---
-## OpenGL/WPF Rendering Kernel Bindings
-OpenGL/WPF bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
-### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
-### depends on components
-* OpenGL Rendering Kernel
-### nuget packages
-* `Aardvark.Application, Aardvark.Application.WPF, Aardvark.Application.WPF.GL, Aardvark.Rendering.GL`
-### License
-* Apache-2.0
-* Copyright (c) VRVis Research Center.
----
-## OpenGL/WinForms Rendering Kernel Bindings
-OpenGL/WinForms bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
-### system requirements (subscription)
-* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
-### depends on components
-* OpenGL Rendering Kernel
-### nuget packages
-* `Aardvark.Application, Aardvark.Application.WinForms, Aardvark.Application.WinForms.GL, Aardvark.Rendering.GL`
-### License
-* Apache-2.0
-* Copyright (c) VRVis Research Center.
----
 ## OpenGL Rendering Kernel
 OpenGL rendering backend (headless) for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM). This is also a foundational package for various UI bindings and remote rendering components.
 ### system requirements (subscription)
@@ -80,13 +55,39 @@ OpenGL rendering backend (headless) for Aardvark's [incremental rendering VM](ht
 * Apache-2.0
 * Copyright (c) VRVis Research Center.
 ---
+## OpenGL/WPF Rendering Kernel Bindings
+OpenGL/WPF bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
+### depends on components
+* OpenGL/WinForms Rendering Kernel Bindings
+### nuget packages
+* `Aardvark.Application, Aardvark.Application.WPF, Aardvark.Application.WPF.GL, Aardvark.Rendering.GL`
+### License
+* Apache-2.0
+* Copyright (c) VRVis Research Center.
+---
+## OpenGL/WinForms Rendering Kernel Bindings
+OpenGL/WinForms bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
+### system requirements (subscription)
+* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
+### depends on components
+* OpenGL/WinForms Rendering Kernel Bindings
+### nuget packages
+* `Aardvark.Application, Aardvark.Application.WinForms, Aardvark.Application.WinForms.GL, Aardvark.Rendering.GL`
+### License
+* Apache-2.0
+* Copyright (c) VRVis Research Center.
+---
 ## Aardvark Local Rendering Service
 A localhost rendering service layer for integration of GPU-accelerated high-performance rendering with applications and user interfaces.
 ### system requirements (subscription)
 * OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
 * Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
 ### depends on components
-* OpenGL Rendering Kernel
+* OpenGL/WinForms Rendering Kernel Bindings
 ### nuget packages
 * `Aardvark.Service`
 ### License
@@ -153,7 +154,7 @@ A high-performance point cloud rendering engine based on the out-of-core persist
 ### depends on components
 * Out-of-Core Rendering Foundation Layer
 * Out-of-Core Persistent Point Cloud Data Structure
-* OpenGL Rendering Kernel
+* OpenGL/WinForms Rendering Kernel Bindings
 ### nuget packages
 * `Aardvark.Rendering.GL`
 ### License
