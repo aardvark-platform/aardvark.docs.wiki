@@ -1,6 +1,7 @@
-# points
-
 A simple command line interface for point cloud stores.
+
+- [Example: Importing a point cloud](#example-importing-a-point-cloud)
+- [Example: Exporting a point cloud to another store](#example-exporting-a-point-cloud-to-another-store)
 
 ## Install
 1. Clone the https://github.com/aardvark-platform/aardvark.algodat repository.
@@ -8,7 +9,7 @@ A simple command line interface for point cloud stores.
 
 On first use, everything will be built automatically.
 
-## Example: Importing a Point Cloud
+## Example: Importing a point cloud
 
 The following command will import the `scan.e57` file into a store at `C:\Data\teststore`.
 
@@ -39,3 +40,6 @@ arg               | description
 -okey <string>    | a custom `pointCloudId`
 -minDist <float>  | point density will be normalized to this distance, default is `0.0`, which means that **all** points are kept  
 -splitLimit <int> | custom octree split limit, default is `8192`
+
+## Example: Exporting a point cloud to another store
+
