@@ -37,9 +37,9 @@ After a successful import, some **important** info will be printed:
 
 arg               | description
 ------------------|-------------------------
--okey <string>    | a custom `pointCloudId`
--minDist <float>  | point density will be normalized to this distance, default is `0.0`, which means that **all** points are kept  
--splitLimit <int> | custom octree split limit, default is `8192`
+`-okey <string>`    | a custom `pointCloudId`
+`-minDist <float>`  | point density will be normalized to this distance, default is `0.0`, which means that **all** points are kept  
+`-splitLimit <int>` | custom octree split limit, default is `8192`
 
 ## Example: Exporting a point cloud to another store
 
