@@ -49,6 +49,8 @@ The following command will export the point cloud with key `mykey` from store `C
 
 This can be used to *compact* a store, by extracting all the relevant data for a specific point cloud and leave all irrelevant data behind.
 
+This can also be used to *convert* old node formats to the newest one, as old formats are converted on read, but only the newest format will be written.
+
 ## Experimental
 
 ### stores
