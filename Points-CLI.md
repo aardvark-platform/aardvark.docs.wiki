@@ -60,7 +60,7 @@ An alternative syntax can be used to specify stores for `-i` and `-o`.
 
 type   | description
 -------|------------
-store  | *default**, an Uncodium.SimpleStore, the same as if no `type` is specified
+store  | *default*, an Uncodium.SimpleStore, the same as if no `type` is specified
 folder | all entries will be stored as single files inside the given path/folder, for debugging purposes
 
 ### export
