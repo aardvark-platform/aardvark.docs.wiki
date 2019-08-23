@@ -72,3 +72,4 @@ experimental arg  | description
 ------------------|-------------------------
 `-inline`         | can be used with `export` and will inline all references to per-point property arrays (e.g. positions, colors, ...); this means, that all node data is stored in a single blob (less fragmentation) and loaded all together (unused properties now consume memory)
 `-z`              | can be used with `export` and `-inline` and will store compressed (gzipped) inlined octree nodes
+`-meta <key>`     | will add metadata of an imported or exported point cloud to the store as UTF8-encoded JSON using the given key
