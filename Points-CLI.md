@@ -43,3 +43,30 @@ arg               | description
 
 ## Example: Exporting a point cloud to another store
 
+The following command will export the point cloud with key `mykey` from store `C:\Data\teststore` to store `C:\Data\teststore2`.
+
+`points export -ikey mykey -i C:\Data\teststore -o C:\Data\teststore2`
+
+This can be used to *compact* a store, by extracting all the relevant data for a specific point cloud and leave all irrelevant data behind.
+
+## Experimental
+
+### stores
+An alternative syntax can be used to specify stores for `-i` and `-o`.
+
+`-i <type> <path>`, where `<type>` is 
+
+type   | description
+-------|------------
+store  | *default**, an Uncodium.SimpleStore, the same as if no `type` is specified
+folder | all entries will be stored as single files inside the given path/folder, for debugging purposes
+
+### export
+The `export` command also takes a number of experimental parameters.
+
+**Important! When using the following parameters, results are most probably incompatible with most other code.**
+
+experimental arg  | description
+------------------|-------------------------
+`-inline`         | can be used with `export` and will inline all references to per-point property arrays (e.g. positions, colors, ...); this means all node data is loaded at once (less fragmentation) but unused properties now consume memory (more memory intensive)
+`-z`              | can be used with `export` and `-inline` and will store compressed (gzipped) inlined octree nodes
