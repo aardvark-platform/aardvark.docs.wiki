@@ -68,5 +68,5 @@ The `export` command also takes a number of experimental parameters.
 
 experimental arg  | description
 ------------------|-------------------------
-`-inline`         | can be used with `export` and will inline all references to per-point property arrays (e.g. positions, colors, ...); this means all node data is loaded at once (less fragmentation) but unused properties now consume memory (more memory intensive)
+`-inline`         | can be used with `export` and will inline all references to per-point property arrays (e.g. positions, colors, ...); this means, that all node data is stored in a single blob (less fragmentation) and loaded all together (unused properties now consume memory)
 `-z`              | can be used with `export` and `-inline` and will store compressed (gzipped) inlined octree nodes
