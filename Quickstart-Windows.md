@@ -14,15 +14,16 @@ Let's start with the list of required tools, before cloning, building and runnin
 2. Build
   ```
   > cd aardvark.docs
-  > build
+  > dotnet build .\src\aardvark.docs.sln
   ```
 
 3. Run
   ```
-  > bin\Release\HelloWorld.exe
+  > cd bin\Debug\netcoreapp2.0
+  > dotnet HelloWorld.dll
   ```
 
 4. Look at the source code
   ```
-  > code . src\HelloWorld\Program.fs
+  > code . ..\..\..\src\HelloWorld\Program.fs
   ```
