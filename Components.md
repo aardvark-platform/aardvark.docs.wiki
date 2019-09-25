@@ -572,7 +572,7 @@ High-performance out-of-core rendering of OPC data.
 
 **license**
 
-* Proprietary VRVis
+* VRVis
 * VRVis Research Center.
 ---
 ## Text Rendering Kernel
@@ -657,7 +657,7 @@ A high-performance out-of-core storage engine optimized for visual computing wor
 
 **license**
 
-* MIT 
+* Apache-2.0 
 * Aardworx.
 ---
 ## Clustering
@@ -721,7 +721,7 @@ Implementation of physical sky models (CIE, Preetham, Hosek-Wilkie), algorithms 
 
 **license**
 
-* Proprietary VRVis
+* VRVis
 * VRVis Research Center.
 ---
 ## VRML97 Parser
@@ -746,7 +746,7 @@ A fast and robust VRML97 parser.
 * VRVis Research Center.
 ---
 ## VRML97 Importer
-A VRML97 importer provding a strongly typed VRML scene graph using Aardvark data structures.
+A VRML97 importer providing a strongly typed VRML scene graph using Aardvark data structures.
 
 **system requirements (subscription)**
 
@@ -764,7 +764,7 @@ A VRML97 importer provding a strongly typed VRML scene graph using Aardvark data
 
 **license**
 
-* Proprietary VRVis
+* VRVis
 * VRVis Research Center.
 ---
 ## OBJ Importer/Exporter
@@ -785,7 +785,7 @@ A parser and generator for OBJ Wavefront geometry files.
 
 **license**
 
-* Proprietary VRVis
+* VRVis
 * VRVis Research Center.
 ---
 ## Photometry Data
@@ -806,6 +806,112 @@ Parser for IES and LDT photometric reports and a generalized representation for 
 
 **license**
 
-* Proprietary VRVis
+* VRVis
+* VRVis Research Center.
+---
+## Collada Importer
+A Collada parser and importer providing a strongly typed Collada scene graph using Aardvark data structures.
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (AMD64, v10.0.17763), .NET Standard 2.0
+* Graphics: none
+
+**depends on components**
+
+* PolyMesh
+
+**nuget packages**
+
+* `Aardvark.Data.Collada`
+
+**license**
+
+* VRVis
+* VRVis Research Center.
+---
+## Aardvark FBX Exporter Bindings
+Aardvark bindings for FBX SDK export.
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (AMD64, v10.0.17763), .NET Standard 2.0
+* Graphics: none
+
+**depends on components**
+
+* Aardvark Foundation Layer
+
+**nuget packages**
+
+* `Aardvark.Data.Fbx`
+
+**license**
+
+* VRVis
+* VRVis Research Center.
+---
+## Aardvark Tensor Bindings for IPP
+High performance operations based on IPP for Aardvark Tensors (e.g. morphological operations, filters, transformations, ...).
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (AMD64, v10.0.17763), .NET Standard 2.0
+* Graphics: none
+
+**depends on components**
+
+* Aardvark Foundation Layer
+
+**nuget packages**
+
+* `Aardvark.VRVis.Images`
+
+**license**
+
+* VRVis
+* VRVis Research Center.
+---
+## Plane Fitting
+Various plane fitting algorithms.
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (AMD64, v10.0.17763), .NET Standard 2.0
+* Graphics: none
+
+**depends on components**
+
+* Clustering
+* Aardvark Polygon kd-Tree
+
+**nuget packages**
+
+* `Aardvark.Fitting.Base, Aardvark.Fitting.Planes`
+
+**license**
+
+* VRVis
+* VRVis Research Center.
+---
+## Aardvark Foundation Layer (VRVis)
+The foundation layer provides a large number of common types and building blocks for all other components.
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (AMD64, v10.0.17763), .NET Standard 2.0
+* Graphics: none
+
+**depends on components**
+
+* Aardvark Foundation Layer
+
+**nuget packages**
+
+* `Aardvark.VRVis.Base`
+
+**license**
+
+* VRVis
 * VRVis Research Center.
 ---
