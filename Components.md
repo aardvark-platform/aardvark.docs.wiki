@@ -129,6 +129,27 @@ OpenGL/WinForms bindings for Aardvark's [incremental rendering VM](https://www.r
 * Apache-2.0
 * VRVis Research Center.
 ---
+## OpenGL/OpenVR Rendering Kernel Bindings
+OpenGL/OpenVR bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
+
+**system requirements (subscription)**
+
+* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
+* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
+
+**depends on components**
+
+* OpenGL Rendering Kernel
+
+**nuget packages**
+
+* `Aardvark.Application, Aardvark.Application.OpenVR, Aardvark.Application.OpenVR.GL, Aardvark.Rendering.GL`
+
+**license**
+
+* Apache-2.0
+* VRVis Research Center.
+---
 ## Aardvark Local Rendering Service
 A localhost rendering service layer for integration of GPU-accelerated high-performance rendering with applications and user interfaces.
 
@@ -322,7 +343,7 @@ A high-performance out-of-core persistent point cloud data structure.
 * AGPL-3.0
 * VRVis Research Center.
 ---
-## Workspaces and Views for Out-of-Core Persistent Point Cloud Data Structure
+## Out-of-Core Workspaces and Views for Point Clouds
 Virtual workspaces and views with many types of filters onto out-of-core point clouds.
 
 **system requirements (subscription)**
@@ -343,7 +364,7 @@ Virtual workspaces and views with many types of filters onto out-of-core point c
 * AGPL-3.0
 * VRVis Research Center.
 ---
-## Out-of-Core Map/Reduce Processing Pipeline for Pointclouds
+## Out-of-Core Map/Reduce Pipeline for Point Clouds
 An out-of-core map/reduce processing pipeline for point clouds of arbitrary size.
 
 **system requirements (subscription)**
@@ -448,7 +469,7 @@ High-performance out-of-core ray and line queries for point clouds, e.g. queryin
 * AGPL-3.0
 * VRVis Research Center.
 ---
-## Out-of-core Plane/Polygon Queries for Point Clouds
+## Out-of-Core Plane/Polygon Queries for Point Clouds
 High-performance out-of-core plane and polygon queries for point clouds, e.g. querying points (not) near planes or polygons.
 
 **system requirements (subscription)**
@@ -786,26 +807,5 @@ Parser for IES and LDT photometric reports and a generalized representation for 
 **license**
 
 * Proprietary VRVis
-* VRVis Research Center.
----
-## OpenGL/OpenVR Rendering Kernel Bindings
-OpenGL/OpenVR bindings for Aardvark's [incremental rendering VM](https://www.researchgate.net/publication/281104016_An_Incremental_Rendering_VM).
-
-**system requirements (subscription)**
-
-* OS/Runtime: Windows 10 (64bit, v10.0.17763), .NET Standard 2.0 
-* Graphics: NVIDIA Kepler Architecture (GTX 6*) or greater
-
-**depends on components**
-
-* OpenGL Rendering Kernel
-
-**nuget packages**
-
-* `Aardvark.Application, Aardvark.Application.OpenVR, Aardvark.Application.OpenVR.GL, Aardvark.Rendering.GL`
-
-**license**
-
-* Apache-2.0
 * VRVis Research Center.
 ---
