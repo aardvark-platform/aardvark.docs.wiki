@@ -77,3 +77,47 @@ QueryPointsInsideConvexHull(Hull3d convexHull)
 // All points outside convex hull (excluding boundary).
 QueryPointsOutsideConvexHull(Hull3d convexHull)
 ```
+
+### Enumerate Cells
+
+```csharp
+// Enumerates (out-of-core) all points in a point cloud in chunks.
+// A chunk corresponds to an octree cell of size given by by cellExponent.
+// Cell size is 2^cellExponent, e.g. -2 gives 0.25, -1 gives 0.50, 0 gives 1.00, 1 gives 2.00, and so on.
+EnumerateCells(int cellExponent)
+```
+
+#### Filtering
+The `EnumerateCells` function returns a sequence of `CellQueryResult` objects (one per cell).
+A `CellQueryResult` does not contain actual point data, so it is very cheap and fast to generate, and the sequence can be used for filtering out relevant cells (e.g. cells in a certain region).
+
+```csharp
+// get all cells of size 1 (=2^0) with a Z location between -1 and +1
+var xs = pointcloud
+           .EnumerateCells(0)
+           .Where(x => x.Cell.Z >= -1 && x.Cell.Z <= +1)
+           ;
+```
+
+
+#### Extracting point data
+
+Use `GetPoints` on a `CellQueryResult` to extract points located within the cell,
+where the `fromRelativeDepth` parameter controls the density of the extracted points.
+You can use a large value (e.g. int.MaxValue) to extract the most detailed LoD.
+
+```csharp
+// Returns points inside cell from LoD at given relative depth,
+// where 0 means points in cell itself, 1 means points from subcells, aso.
+Chunk GetPoints(int fromRelativeDepth)
+````
+
+You can also include points from neighboring cells by specifying an additional `kernel` size,
+
+```csharp
+Chunk GetPoints(int fromRelativeDepth, Box3i kernel)
+```
+where `Box3i(V3i(-1,-1,-1), V3i(+1,+1,+1))` will include all direct neighbours, i.e. a total of `3 x 3 x 3 = 27` cells.
+
+The kernel size does not need to be the same in all directions.
+For example, if you want to include an additional ring of 2 cells in X- and Y-direction, but none in Z-direction, you would use `Box3i(V3i(-2,-2,-0), V3i(+2,+2,0))`. This would include a total of `5 x 5 x 1 = 25` cells.
