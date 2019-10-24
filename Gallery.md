@@ -1,6 +1,14 @@
 <table>
 
   <tr valign="top">
+    <td colspan="3">SSAO example using aardvark.rendering and aardvark.media powered by FShade<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/SSAO">
+        <img height="205" src="gallery/ssao.png">
+      </a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td width="33%">Hello World<br/>
       <a href="Tutorial---Hello-World"><img width="256" src="gallery/HelloWorld.jpg"></a>
     </td>
@@ -94,6 +102,7 @@
     <td width="33%"><br/>
     </td>
   </tr>
+
 
   <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
