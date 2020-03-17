@@ -17,9 +17,8 @@
       <li>Physical based rendering</li>
       <li>Tone mapping</li>
     </ul>
-    <br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
-        <img height="210" src="gallery/sky.jpg">
+        <img height="215" src="gallery/sky.jpg">
       </a>
     </td>
   </tr>
