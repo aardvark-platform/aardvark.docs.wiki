@@ -19,7 +19,7 @@
     </ul>
     <br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
-        <img height="205" src="gallery/sky.jpg">
+        <img height="210" src="gallery/sky.jpg">
       </a>
     </td>
   </tr>
