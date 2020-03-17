@@ -9,6 +9,22 @@
   </tr>
 
   <tr valign="top">
+    <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:
+    <ul>
+      <li>Atmospheric scattering models</li>
+      <li>Sun/Moon/Planet position algorithms</li>
+      <li>Star map</li>
+      <li>Physical based rendering</li>
+      <li>Tone mapping</li>
+    </ul>
+    <br/>
+      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
+        <img height="205" src="gallery/sky.jpg">
+      </a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td width="33%">Hello World<br/>
       <a href="Tutorial---Hello-World"><img width="256" src="gallery/HelloWorld.jpg"></a>
     </td>
