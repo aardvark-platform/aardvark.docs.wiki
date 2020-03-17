@@ -9,7 +9,7 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Sattering models, sun/moon/planet position algorithms, star map, physical based rendering, tone mapping
+    <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Sattering Models, Position Algorithms, Tone Mapping, ...
     </ul>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
         <img height="215" src="gallery/sky.jpg">
