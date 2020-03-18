@@ -12,7 +12,7 @@
     <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Scattering Models, Position Algorithms, Physically based rendering, Tone Mapping, ...
     </ul>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
-        <img height="212" src="gallery/sky.jpg">
+        <img height="213" src="gallery/sky.jpg">
       </a>
     </td>
   </tr>
