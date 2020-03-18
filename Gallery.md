@@ -34,10 +34,10 @@
       <a href="Tutorial---Gravity"><img width="width" src="gallery/Gravity.jpg"></a>
     </td>
     <td width="33%">Mandelbrot<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/13%20-%20Mandelbrot/Program.fs"><img width="256" src="gallery/Mandelbrot.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/13%20-%20Mandelbrot/Program.fs"><img width="256" src="gallery/Mandelbrot.jpg"></a>
     </td>
     <td width="33%">Geometry Shaders<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/14%20-%20GeometryShaders/Program.fs"><img width="256" src="gallery/GeometryShaders.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/14%20-%20GeometryShaders/Program.fs"><img width="256" src="gallery/GeometryShaders.jpg"></a>
     </td>
   </tr>
 
@@ -46,7 +46,7 @@
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/LevelOfDetail.fs"><img width="256" src="gallery/LevelOfDetail.jpg"></a>
     </td>
     <td width="33%">Triangle<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/01%20-%20Triangle/Program.fs"><img width="256" src="gallery/Triangle.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/01%20-%20Triangle/Program.fs"><img width="256" src="gallery/Triangle.jpg"></a>
     </td>
     <td width="33%">IGPrimitives<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/IGPrimitives.fs"><img width="256" src="gallery/IGPrimitives.jpg"></a>
@@ -55,10 +55,10 @@
 
   <tr valign="top">
     <td width="33%">Model Loading<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/04%20-%20ModelLoading/Program.fs"><img width="256" src="gallery/ModelLoading.jpg"></a>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/04%20-%20ModelLoading/Program.fs"><img width="256" src="gallery/ModelLoading.jpg"></a>
     </td>
     <td width="33%">Render to Texture<br/>
-<a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples/07%20-%20RenderToTexture/Program.fs"><img width="256" src="gallery/RenderToTexture.jpg"></a>
+<a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/07%20-%20RenderToTexture/Program.fs"><img width="256" src="gallery/RenderToTexture.jpg"></a>
     </td>
     <td width="33%">LoD<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/LoD.fs"><img width="256" src="gallery/LoD.jpg"></a>
