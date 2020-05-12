@@ -49,7 +49,6 @@ The static class `Fun`, containing essential math and other various methods, was
 * `Fun.Smoothstep` added
 * `Fun.AcosC` -> `Fun.AcosClamped`
 * `Fun.AsinC` -> `Fun.AsinClamped`
-* `Fun.CopySign` added
 * `Fun.FloatToBits` and `Fun.FloatFromBits` added
 * `Fun.IsFinite` added
 * `Fun.MultiplyAdd` added
