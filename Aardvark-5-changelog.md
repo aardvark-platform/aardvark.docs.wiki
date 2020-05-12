@@ -46,7 +46,6 @@ The static class `Fun`, containing essential math and other various methods, was
 
 * Moved some static methods of `Complex*` to `Fun`. Use `Fun.Csqrt` to compute the complex square roots.
 * Float overloads of certain `Fun` methods use `System.MathF` instead of `System.Math` when available
-* `Fun.Signum` added
 * `Fun.Smoothstep` added
 * `Fun.AcosC` -> `Fun.AcosClamped`
 * `Fun.AsinC` -> `Fun.AsinClamped`
