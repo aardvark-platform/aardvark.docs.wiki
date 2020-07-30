@@ -8,6 +8,7 @@ The following changes are especially critical as they only affect the implementa
 * Static creators and constructors for rotations in all transformation types and matrix types (e.g. `Rot3d(from, into)` and `Rot3d(axis, angle)`) used to work with unnormalized vectors as input. They require normalized vectors now.
 * Indexer of `Rot3d` uses the quaternion layout (w, (x, y, z)) now instead of (x, y, z, w).
 * `GetScale()` of `M44*` uses the 4D basis now. Use `GetScale3()` for 3D basis.
+* 2D rotations are now counter-clockwise instead of clockwise (e.g. `Rot2d(float)`, `M33d.Rotation(float)`)
 * Multiplication of two `Rot2*` trafos is a concatenation now (addition of angles). Previously it merely multiplied the contained angles.
 * Equals method and (==) operator of `Rot**` types use angular distance now. E.g. r and -r for any (r : `Rot3d`) are equal.
 * Added missing `CultureInfo.InvariantCulture` to format and parse methods in
