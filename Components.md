@@ -1,6 +1,6 @@
 
 # Component Descriptions
-*Version 2020-09-21*
+*Version 2020-09-22*
 ## Aardvark Foundation Layer
 Aardvark is an open-source platform for visual computing, real-time graphics and visualization. The foundation layer provides a large number of common types and building blocks for all other components.
 
@@ -342,7 +342,7 @@ A high-performance in-memory polygon kd-tree implementation for fast ray-mesh in
 * VRVis Research Center.
 ---
 ## Out-of-Core Persistent Quadtree Data Structure
-An out-of-core persistent quadtree data structure including out-of-core build, merge and serialization. Includes the following basic quadtree queries: InsideCell, IntersectsCell, InsideBox, NearLine, Exhaustive.
+An out-of-core persistent quadtree data structure including out-of-core build, merge and serialization. Includes the following basic quadtree queries: InsideCell, IntersectsCell, InsideBox, NearLine.
 
 **system requirements (subscription)**
 
