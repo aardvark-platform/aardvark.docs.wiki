@@ -2,28 +2,29 @@ Let's start with the list of required tools, before cloning, building and runnin
 
 0. Tools
   * git
-  * mono ([download](http://www.mono-project.com/download/#download-lin))
-  * F# ([download](http://fsharp.org/use/linux/))
+  * [.NET Core SDK](dotnet-core-sdk)
   * (optional) Visual Studio Code ([download](https://code.visualstudio.com/Download))
     * extensions: Ionide-fsharp, Ionide-FAKE, Ionide-Paket
 
 1. Clone
-  ```
-  > git clone https://github.com/aardvarkplatform/aardvark.docs.git
+  ```shell
+  $ git clone https://github.com/aardvarkplatform/aardvark.docs.git
   ```
   
 2. Build
-  ```
-  > cd aardvark.docs
-  > dotnet build ./src/aardvark.docs.sln
+  ```shell
+  $ cd aardvark.docs
+  $ ./build.sh
   ```
   
 3. Run
-  ```
-  > (cd bin/Debug/netcoreapp2.0 && dotnet HelloWorld.dll)
+  ```shell
+  $ dotnet run -c Release -p ./src/HelloWorld/HelloWorld.fsproj
   ```
 
 4. Look at the source code
+  ```shell
+  $ code . src/HelloWorld/Program.fs
   ```
-  > code . src/HelloWorld/Program.fs
-  ```
+
+[dotnet-core-sdk]: https://dotnet.microsoft.com/download
