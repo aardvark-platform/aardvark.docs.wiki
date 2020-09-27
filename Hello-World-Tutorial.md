@@ -1,21 +1,31 @@
 ## Getting started
   
-Clone the `aardvark.docs` repository and run `dotnet build` to install all packages and build examples:
+Clone the `aardvark.docs` repository and run the build:
+```console
+$ git clone https://github.com/aardvarkplatform/aardvark.docs.git
+$ cd aardvark.docs
+
+# mac / linux
+$ ./build.sh
+
+# windows
+$ build.cmd
 ```
-> git clone https://github.com/aardvarkplatform/aardvark.docs.git
-> cd aardvark.docs
-> dotnet build .\src\aardvark.docs.sln
+
+If you're on macOS, you'll need to install the DevIL image library:
+```bash
+$ brew install devil
 ```
 
 To run the examples use `dotnet run`, e.g. for Hello World:
-```
-> dotnet run -c Release -p .\src\HelloWorld\HelloWorld.fsproj
+```console
+$ dotnet run -c Release -p .\src\HelloWorld\HelloWorld.fsproj
 ```
 
 Open the source code in your favorite editor.
 In this tutorial we use [Visual Studio Code](Visual-Studio-Code):
 ```
-> code . src\HelloWorld\Program.fs
+$ code . src\HelloWorld\Program.fs
 ```
 ## Idea
 Render colored cubes arranged in a three-dimensional grid and add simple mouse navigation.
