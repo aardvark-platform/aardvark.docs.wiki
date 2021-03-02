@@ -16,8 +16,8 @@ Specifying update is a two-fold effort of first defining actions of what does ou
 
 ```fsharp
 type Action = 
-    | Increment
-    | Decrement
+| Increment
+| Decrement
 ```
 
 ... and second of defining how do these actions affect our model.
@@ -25,11 +25,11 @@ type Action =
 ```fsharp
 let update (m : Model) (a : Action) =
     match a with 
-        | Increment -> { m with value = m.value + 0.1 }
-        | Decrement -> { m with value = m.value - 0.1 }                
+    | Increment -> { m with value = m.value + 0.1 }
+    | Decrement -> { m with value = m.value - 0.1 }
 ```
 
-The typical signature of update is Model->Action->Model, taking the current model and an action and returning an updated version of our model. Although, actions can in principle come from anywhere our actions for now will originate from our app's UI, which we specify in the view function. Consequently, the view function defines how our model is visualized and how the user can manipulate the model via UI elements.
+The typical signature of update is `Model -> Action -> Model`, taking the current model and an action and returning an updated version of our model. Although, actions can in principle come from anywhere our actions for now will originate from our app's UI, which we specify in the view function. Consequently, the view function defines how our model is visualized and how the users can manipulate the model via UI elements.
 
 First, we create two buttons , one for incrementing and one for decrementing  our model's value.
 
