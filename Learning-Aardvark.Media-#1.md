@@ -1,14 +1,14 @@
 # 'Model-Update-View': Apps in Aardvark.Media
 
-The following example shall lead us through all topics relevant to building powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a **declarative and functional** way. We will render a couple of 3D objects and transform them with controls we write from scratch. We demonstrate how the Model-Update-View paradigma works for generating **GUI and 3D views** and how to build powerful apps by **composition**. In the later chapters we we will demonstrate how our **mod system and adaptive data structures** handle change and are essential to tame complexity in larger apps.
+The following example shall lead us through all topics relevant to building powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a **declarative and functional** way. We will render a couple of 3D objects and transform them with controls we write from scratch. We demonstrate how the Model-Update-View paradigma works for generating **GUI and 3D views** and how to build powerful apps by **composition**. In the later chapters we we will demonstrate how our **incremental evaluation system and its adaptive data structures** handle change and are essential to tame complexity in larger apps.
 
 ## Building a Numeric Control
-First, we will build a numeric control, which lets the users increment and decrement an float value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
+First, we will build a numeric control, which lets users increment and decrement a float value. We will approach this problem in the sequence of Model-Update-View, starting with the model. 
 
-We simply build a record type holding our float value. For future use, we also attribute it with 'DomainType'.
+We simply build a record type holding our float value. For future use, we also attribute it with `ModelType`.
 
 ```fsharp
-[<DomainType>]
+[<ModelType>]
 type Model = { value : float }
 ```
 
