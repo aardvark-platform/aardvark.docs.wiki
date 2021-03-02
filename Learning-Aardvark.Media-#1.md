@@ -38,16 +38,16 @@ button [clazz "ui button"; onClick (fun _ -> Increment)] [text "+"]
 button [clazz "ui button"; onClick (fun _ -> Decrement)] [text "-"]
 ```
 
-Besides the architecture of ELM we were also inspired by ELMs way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists. This allows us to emit HTML code for our views directly from F# code. The code above roughly equivalents to:
+Besides the architecture of ELM we were also inspired by ELM's way of constructing DOM (Document Object Model) elements, such as divs, buttons, and unordered lists. This allows us to emit HTML code for our views directly from F# code. The code above roughly equivalents to:
 
 ```html
 <button class="ui button" onClick=Increment()>+</button>
 <button class="ui button" onClick=Decrement()>-</button>
 ```
-You may notice that we write the 'class' attribute as 'clazz'. This is not because we are the cool kids, but naturally 'class' is a reserved keyword in F#. Most of the html and Aardvark.UI tags are 'elems' consisting of an attribute list and a child list, while 'voidelems' such as 'br' only have attributes. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html). The finished view function, also containing a visualization for our model, looks like the following:
+You may notice that we write the `class` attribute as `clazz`. This is not because we are the cool kids, but naturally `class` is a reserved keyword in F#. Most of the HTML and Aardvark.UI tags are `elems` consisting of an attribute list and a child list, while `voidelems` such as `br` only have attributes. A list of all available tags can be found [here](https://rawgit.com/vrvis/aardvark.media/docs/docs/api/Aardvark.UI/aardvark-ui-static.html). The finished view function, which also contains a visualization for our model, may look like the following:
 
 ```fsharp
-let view (m : MModel) =
+let view (m : AdaptiveModel) =
     require Html.semui ( 
         body [] (        
             [
@@ -57,15 +57,15 @@ let view (m : MModel) =
                         br []
                         text "my value:"
                         br []
-                        Incremental.text (m.value |> Mod.map(fun x -> sprintf "%.1f" x))
+                        Incremental.text (m.value |> AVal.map(fun x -> sprintf "%.1f" x))
                     ]
             ]
         )
     )
 ```
-'require Html.semui' enables the emitted html code to refer to web ressources such as css style sheets or javascript libraries. In this case we emit a script reference for the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore MModel, Incremental.text, and Mod.map which will be discussed in later sections.
+`require Html.semui` enables the emitted HTML code to refer to web resources such as CSS style sheets or JavaScript libraries. In this case we emit a script reference for the UI styling library [Semantic UI](https://semantic-ui.com/). For now we ignore `AdaptiveModel`, `Incremental.text`, and `AVal.map` which will be discussed in the next section.
 
-The final lines of every app is putting the individual parts together...
+The final lines of every app are connecting the individual parts:
 ```fsharp
 let app =
     {
@@ -85,10 +85,10 @@ let start() = App.start app
 
 ## Building a Vector Control
 
-Our vector control shall allow us to manipulate XYZ of a 3D vector. Naturally, we want to reuse our previous example and just combine three numeric controls via **composition**. First, we create a composed VectorModel by using a record type consisting of individual NumericModels for X,Y and Z. 
+Our vector control shall allow us to manipulate XYZ of a 3D vector. Naturally, we want to reuse our previous example and just combine three numeric controls via **composition**. First, we create a composed `VectorModel` by using a record type consisting of individual `NumericModels` for `x`,`y` and `z`. 
 
 ```fsharp
-[<DomainType>]
+[<ModelType>]
 type VectorModel = { 
     x : NumericModel
     y : NumericModel
@@ -96,50 +96,51 @@ type VectorModel = {
 }
 ```
 
-Our composed app now has a composed model and of course needs a composed action describing what our VectorControl can do. If we come accross an action in this control either X,Y or Z is incremented or decremented. However, increment and decrement are already captured in the NumericControl.Action, so we don't want to specify that again. Since an action is either an update on x or on y or on z our composed action is a union type.
+Our composed app now has a composed model and of course needs a composed action describing what our `VectorControl` can do. If we come across an action in this control either `x`,`y` or `z` is incremented or decremented. However, increment and decrement are already captured in the `NumericControl.Action`, so we don't want to specify that again. Since an action is either an update on `x` or on `y` or on `z` our composed action is the following union type.
 
 ```fsharp
 type Action = 
-    | UpdateX of NumericControl.Action
-    | UpdateY of NumericControl.Action
-    | UpdateZ of NumericControl.Action
+| UpdateX of NumericControl.Action
+| UpdateY of NumericControl.Action
+| UpdateZ of NumericControl.Action
 ```
 
-Looking at Model and Action, our VectorControl is quite limited, it can't do anything by itself really. Therefore, our update funciton just simply calls update functions from the NumericControl.
+Looking at `Model` and `Action`, our `VectorControl` is quite limited, it can't do anything by itself really. Therefore, our update function just simply calls update functions from the `NumericControl`.
 
 ```fsharp
 let update (m : VectorModel) (a : Action) =
     match a with
-        | UpdateX a -> { m with x = NumericControl.update m.x a }
-        | UpdateY a -> { m with y = NumericControl.update m.y a }
-        | UpdateZ a -> { m with z = NumericControl.update m.z a }
+    | UpdateX a -> { m with x = NumericControl.update m.x a }
+    | UpdateY a -> { m with y = NumericControl.update m.y a }
+    | UpdateZ a -> { m with z = NumericControl.update m.z a }
 ```
-The results are handed to the relevant part of our composed model, e.g. the X coordinate. The match on UpdateX unpacks the composed action a and we can directly pass a NumericControl.Action to update. Update returns a new NumericModel which we then use to update the VectorModel.
+The results are handed to the relevant part of our composed model, e.g. the x coordinate. The match on `UpdateX` unpacks the composed action a and we can directly pass a `NumericControl.Action` to update. Update returns a new `NumericModel` which we then use to update the `VectorModel`.
 
-Such pure composition apps are quite frequent, for instance when making a property control consisting of numeric, bool, and string values, or when making a sidebar app consisting of multiple property apps. But more often composing apps add their own actions. In this case we could add Normalize and Reset to our VectorControl.
+Such pure composition apps are quite frequent, for instance when making a property control consisting of numeric, bool, and string values, or when making a sidebar app consisting of multiple property apps. But more often composing apps add their own actions. In this case we could add `Normalize` and `Reset` to our `VectorControl`.
+
 ```fsharp
 type Action = 
-    | UpdateX of NumericControl.Action
-    | UpdateY of NumericControl.Action
-    | UpdateZ of NumericControl.Action
-    | Normalize
-    | Reset
+| UpdateX of NumericControl.Action
+| UpdateY of NumericControl.Action
+| UpdateZ of NumericControl.Action
+| Normalize
+| Reset
 
 let update (m : VectorModel) (a : Action) =
     match a with
-        | UpdateX a -> { m with x = NumericControl.update m.x a }
-        | UpdateY a -> { m with y = NumericControl.update m.y a }
-        | UpdateZ a -> { m with z = NumericControl.update m.z a }
-        | Normalize -> 
-                let v = V3d(m.x.value,m.y.value,m.z.value)
-                v.Normalized |> toVectorModel                                
-        | Reset -> VectorModel.initial
+    | UpdateX a -> { m with x = NumericControl.update m.x a }
+    | UpdateY a -> { m with y = NumericControl.update m.y a }
+    | UpdateZ a -> { m with z = NumericControl.update m.z a }
+    | Normalize -> 
+        let v = V3d(m.x.value,m.y.value,m.z.value)
+        v.Normalized |> toVectorModel                                
+    | Reset -> VectorModel.initial
 ```
 
-Before starting with the view, we will adapt the viewing code of the NumericControl a bit. In the way we programmed it above it is not very suitable to be stacked together into a VectorControl. That being said, a composing app is responsible for how the composed parts should be viewed together.
+Before starting with the view, we will adapt the viewing code of the `NumericControl` a bit. In the way we programmed it above it is not very suitable to be stacked together into a `VectorControl`. That being said, a composing app is responsible for how the composed parts should be viewed together.
 
 ```fsharp
-let view' (m : MNumericModel) =
+let view' (m : AdaptiveNumericModel) =
     require Html.semui (         
         table [][ 
             tr[] [
@@ -152,14 +153,14 @@ let view' (m : MNumericModel) =
         ]        
     )
 ```
-This is our updated view function view', which uses an html table to align things more neatly. The result looks like this: 
+This is our updated view function view', which uses an HTML table to align things more neatly. The result looks like this: 
 
 ![improved numeric control](https://image.ibb.co/gXKwG5/Step1_impr.png)
 
-Our VectorControl's view function should now call the individual NumericControl view functions and put them in a nice table layout.
+Our `VectorControl`'s view function should now call the individual `NumericControl` view functions and put them in a nice table layout.
 
 ```fsharp
-let view (m : MVectorModel) =
+let view (m : AdaptiveVectorModel) =
     require Html.semui (             
         div[][
             table [] [
@@ -187,11 +188,11 @@ let view (m : MVectorModel) =
         ]
     )
 ```
-Everything looks quite familiar, except for UI.map. The view function of the VectorControl is supposed to return DomNode<Action>, while NumericControl.view' returns a DomNode<NumericControl.Action> resulting in a type mismatch. UI.map resolves this problem by lifting the action type of the subapp to the action type of the composing app by simply mapping it to the respective composing action.
+Everything looks quite familiar, except for UI.map. The view function of the `VectorControl` is supposed to return `DomNode<Action>`, while `NumericControl.view` returns a `DomNode<NumericControl.Action>` resulting in a type mismatch. `UI.map` resolves this problem by lifting the action type of the sub app to the action type of the composing app by simply mapping it to the respective composing action.
     
 ![VectorControl](http://image.ibb.co/c3MFR5/vectorcontrol.png)
 
-The deep nesting of domnodes results from the quite cumbersome way to specify tables in html. Further, the vector control is probably not the most elegant control you have ever seen. However, we will stick to the this level of verbosity for explanatory reasons. Using the UI primitives of Aardvark.Media results in something more like this:
+The deep nesting of DOM nodes results from the quite cumbersome way to specify tables in HTML. Further, the vector control is probably not the most elegant control you have ever seen. However, we will stick to the this level of verbosity for explanatory reasons. Using the UI primitives of Aardvark.Media results in something more like this:
 
 ```fsharp
 Html.SemUi.accordion "Scale" "Expand" true [
