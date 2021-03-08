@@ -222,7 +222,7 @@ Aardvark.Rendering is a powerful rendering engine which supports incremental upd
 
 Within our nice unidirectional dataflow we don't want to use the mod system directly. Therefore, a compile step generates an MModel from our Model, translating every data field to a mod field which is aware of being changed. Most Sg nodes take mod version and for GUI elements there are incremental tags, such as Incremental.Text taking an IMod<string>.
 
-![incremental elm loop with code](https://image.ibb.co/gGvqtk/Incremental2.png)
+![incremental elm loop with code](https://i.ibb.co/DKqbPbz/2-Incremental-Example.png)
 
 Here the incremental loop is illustrated with actual code. Our model contains a 3D vector (V3d) specifying a scale. Our compiler, **the diff generator**, generates an MModel wrapping the V3d into a mod. Our 3D view shows a cube which is transformed and further triggers a reset action on double click. Sg.trafo takes Mod<Trafo3d>. To generate a Mod<Trafo3d> we use Mod.map and speficy a mapping Mod<V3d> -> Mod<Trafo3d>. The Sg view and the domnode view can both trigger a reset action which changes our model. This change is reflected in an update of MModel.value which only triggers a reevaluation of Sg.trafo.
 
