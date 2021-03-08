@@ -204,7 +204,9 @@ Html.SemUi.accordion "Scale" "Expand" true [
 
 In the described implementation we used composition to build a vector control by just reusing our numeric control code. In the same way we can compose a transformation app for manipulating 3 vectors for translation, rotation, and scale. Instead of implementing this step by step we use it to revisit the composition illustration from earlier filling it with actual code.
 
-![nice vector control](http://image.ibb.co/diQA36/elmcomposition.png)
+![Elm architecture using composition](https://ibb.co/m965wKN)
+
+
 
 In this chapter we covered how the meaning of model-update-view and what apps look like in Aardvark.Media. We built a small app from scratch and composed a more powerful app from that. We further illustrated how to use domnodes which ultimately emit html and javascript code for our GUI.
 
