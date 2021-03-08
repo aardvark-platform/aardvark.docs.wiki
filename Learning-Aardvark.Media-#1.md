@@ -216,7 +216,7 @@ Before expanding our example with a 3D view we will revisit the ELM architecture
 
 When naively implementing the ELM architecture illustrated above we execute the whole view function on every update of the model. This does not scale well with larger DOM trees, larger SceneGraphs, nor high frequency updates, such as camera movement. We actually want to only update those parts of the scene which have actually changed - so we want **incremental updates**.
 
-![incremental elm loop](http://image.ibb.co/cTDUm5/Incremental.png)
+![incremental elm loop](https://i.ibb.co/DVcJ7qz/Incremental.png)
 
 Aardvark.Rendering is a powerful rendering engine which supports incremental updates of 3D scenes, while Aardvark.Media does the same thing for DomNodes. We will not go into details here (refer to publications) but at the heart of all this is the **Mod System**. Instead of specifying on how to react to change explicitly a dependency is created between a data field in the model and a visual representation, e.g. a color : C4b and the rendering color of an Sg.Cube.
 
