@@ -204,7 +204,7 @@ Html.SemUi.accordion "Scale" "Expand" true [
 
 In the described implementation we used composition to build a vector control by just reusing our numeric control code. In the same way we can compose a transformation app for manipulating 3 vectors for translation, rotation, and scale. Instead of implementing this step by step we use it to revisit the composition illustration from earlier filling it with actual code.
 
-![Elm architecture using composition](https://i.ibb.co/YcpBMS0/elmcomposition.png)
+![Elm architecture using composition](https://i.ibb.co/kcnnVp2/0-elmcomposition.png)
 
 
 
