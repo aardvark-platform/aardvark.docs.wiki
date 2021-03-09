@@ -1,4 +1,4 @@
-For an overview and setup guide to Aardvark.Media please refer to [Aardvark.Media Getting Startet](https://github.com/aardvark-platform/aardvark.docs/wiki/Aardvark.Media)
+For an overview and setup guide to Aardvark.Media please refer to [Aardvark.Media Getting Started](https://github.com/aardvark-platform/aardvark.docs/wiki/Aardvark.Media)
 
 # 'Model-Update-View': Apps in Aardvark.Media
 
