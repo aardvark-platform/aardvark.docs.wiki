@@ -1,3 +1,5 @@
+For an overview and setup guide to Aardvark.Media please refer to [Aardvark.Media Getting Startet](https://github.com/aardvark-platform/aardvark.docs/wiki/Aardvark.Media)
+
 # 'Model-Update-View': Apps in Aardvark.Media
 
 The following example shall lead us through all topics relevant to building powerful apps in Aardvark.Media combining 3D graphics and a web-based GUI in a **declarative and functional** way. We will render a couple of 3D objects and transform them with controls we write from scratch. We demonstrate how the Model-Update-View paradigma works for generating **GUI and 3D views** and how to build powerful apps by **composition**. In the later chapters we we will demonstrate how our **incremental evaluation system and its adaptive data structures** handle change and are essential to tame complexity in larger apps.
