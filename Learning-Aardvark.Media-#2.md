@@ -121,7 +121,7 @@ Sg.box color box.geometry
     do! DefaultSurfaces.trafo
     do! DefaultSurfaces.vertexColor
     do! DefaultSurfaces.simpleLighting
-    }                
+}                
 |> Sg.requirePicking
 |> Sg.noEvents
 |> Sg.withEvents [
