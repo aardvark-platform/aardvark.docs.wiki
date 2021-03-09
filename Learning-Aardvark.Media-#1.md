@@ -239,4 +239,4 @@ Here the incremental loop is illustrated with actual code. Our model contains a 
 
 (work in progress)
 
-continue with [Learning Aardvark.Media #2](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%232)
+continue with [Learning Aardvark.Media #2](https://github.com/aardvark-platform/aardvark.docs/wiki/Learning-Aardvark.Media-%232) or back to [Aardvark.Media Getting Started](https://github.com/aardvark-platform/aardvark.docs/wiki/Aardvark.Media)
