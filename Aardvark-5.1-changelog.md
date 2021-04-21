@@ -1,5 +1,3 @@
-# Aardvark 5.1 changelog
-
 Aardvark 5.1 introduces a fair amount of changes and features, especially in Aardark.Rendering where a few aspects about the code base and the API have been reworked and cleaned up. This document is intended as a reference to make the process of porting from 5.0 to 5.1 easier for developers.
 
 ## Base 5.1
