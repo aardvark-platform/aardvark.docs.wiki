@@ -98,7 +98,7 @@ Animation.path       : IAnimation<_, 'Value> seq -> IAnimation<_, 'Value>
 ```
 `Animation.sequential` takes a sequence of untyped animations and thus can combine animations of different types (e.g. one that produces `float` and another that produces `V3d`). The resulting animation is of type `unit` and thus does not produce any values itself.
 
-In contrast, `Animation.path` takes a sequence of animations of the same type and produces an animation of that type. For example, this function is used internally to combine multiple spline segment animations in a continuous smooth path animation.
+In contrast, `Animation.path` takes a sequence of animations of the same type and produces an animation of that type. For example, this function is used internally to combine multiple spline segment animations into a continuous smooth path animation.
 
 ### Concurrent animations
 The other way of combining animations is concurrently. As the name implies the members of a concurrent group run at the same time. Again, concurrent animations can be untyped or typed:
