@@ -61,6 +61,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
   * [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231)
   * [Learning Aardvark.Media #2](Learning-Aardvark.Media-%232)
   * [Learning Aardvark.Media #3](Learning-Aardvark.Media-%233)
+  * [Animations](Aardvark.Media-Animations)
   * [Aardvark.Media Demos](Aardvark.Media.Demos)
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
