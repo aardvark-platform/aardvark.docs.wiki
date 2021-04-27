@@ -39,7 +39,7 @@ Animation.Primitives.lerp src dst
 ### Iterations and loop mode
 The number of iterations and loop mode determine what happens when the animation end `u = 1.0` is reached after the given duration. By default the animation ends after a single such iteration. If the animation consists of more than one iteration, it is restarted depending on the set loop mode. If `LoopMode.Repeat` is set, the animation starts at `u = 0.0` again after each iteration. This is useful for looping animations where the values at `u = 0.0` and `u = 1.0` are identical in some way (e.g. a rotation animation about 2π). The other mode `LoopMode.Mirror` reverses the direction of the animation after each iteration. So, when `u = 1.0` is reached, the next animation iteration goes from `u = 1.0` to `u = 0.0`. The following two functions control the number of iterations and loop mode of an animation:
 ```fsharp
-Animation.loop  : LoopMode -> IAnimation -> IAnimation  // loop indefinitely
+Animation.loop  : LoopMode -> IAnimation -> IAnimation        // loop indefinitely
 Animation.loopN : LoopMode -> int -> IAnimation -> IAnimation // loop N times
 ```
 In our example, we want to mirror our lerp animation and end at the beginning again:
@@ -121,7 +121,9 @@ let interpolate (src : CameraView) (dst : CameraView) : IAnimation<'Model, Camer
 You can use composite animations like any simple animation (e.g. change duration and easing), including using them as members in other composite animations. Hence, a composite animation effectively has its own distance-time function that is separate of its members DTFs.
 
 #### Duration
-The duration of a composite animation is implicitly defined by the total duration of its members. In this context, total duration refers to the duration times the number of iterations. Consequently, the total duration may be infinite if there is an unlimited number of iterations. Changing the duration of a composite animation (e.g. with `Animation.seconds`) also scales the member animations accordingly.
+The duration of a composite animation is implicitly defined by the total duration of its members. In this context, total duration refers to the duration times the number of iterations. Consequently, the total duration may be infinite if there is an unlimited number of iterations. The duration of a sequential animation is the sum of the total duration of its members. For concurrent animations, their duration is equal to the maximum total duration of their members.
+
+Changing the duration of a composite animation (e.g. with `Animation.seconds`) also scales the member animations accordingly.
 ```fsharp
 let a = someAnim |> Animation.seconds 1
 let b = someAnim |> Animation.seconds 2 | Animation.loopN LoopMode.Mirror 2
