@@ -250,7 +250,7 @@ Animator.resume : ^Name -> 'Model -> 'Model
 Animator.isRunning ^Name -> 'Model -> bool
 ...
 ```
-You can use these functions inside the callbacks of animations as well. For example, a possible application is to loop animations until some condition is met:
+Note that an animation instance is not removed from its slot automatically even if it is finished. You can use these functions inside the callbacks of animations as well. For example, a possible application is to loop animations until some condition is met:
 ```fsharp
 Animation.Primitives.lerp src dst
 |> Animation.onFinalize (fun name value model ->
