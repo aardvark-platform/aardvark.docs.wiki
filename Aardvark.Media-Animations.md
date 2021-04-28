@@ -1,7 +1,5 @@
 The animations framework in `Aardvark.UI.Anewmation` (to be renamed in the future) lets developers create and integrate animations into their media applications. This document is an introduction to get you started with the framework.
 
-Note: Currently, the framework only lives in the `animation` branch of the `Aardvark.Media` repository.
-
 ## Defining domains
 An animation can be defined for any type `'Value` as long as you provide a function that describes how its values are computed based on the position of the animation. This function `spaceFunction: float -> 'Value` is called space curve and defines the domain of the animation. The `float` parameter is the position of the animation, i.e. the distance traveled along the space curve. The distance is normalized so that `spaceFunction 0.0` and `spaceFunction 1.0` define the start and end of the space curve respectively. Despite this, a valid space function has to be defined for any real number as the animation position may exceed the interval [0, 1] in some cases.
 
@@ -269,6 +267,6 @@ Animator.createAndStartDelayed -> name: ^Name -> animation: ('Model -> #IAnimati
 Using this function will not replace any running animation instances in the slot but enqueue the animation instead. Note that the animation is actually defined by a creator function taking the model as argument. When an enqueued animation is to become active, its creator function is called using the current model, and an instance is created and started. This mechanism is useful in some dynamic scenarios, if the specific domain of the animation is not known completely when the animation is added to the animator slot.
 
 ## Example
-Take a look at [26 - Animation](https://github.com/aardvark-platform/aardvark.media/tree/animation/src/Examples%20(dotnetcore)/26%20-%20Animation) for an example game that uses some more advanced animations that are coupled with the application logic.
+Take a look at [26 - Animation](https://github.com/aardvark-platform/aardvark.media/tree/v51/src/Examples%20(dotnetcore)/26%20-%20Animation) for an example game that uses some more advanced animations that are coupled with the application logic.
 
 [[images/anewmation.png]]
