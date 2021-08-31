@@ -87,6 +87,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
 * [Applications](Applications)
+* [F# Tips & Tricks](F%23-Tips-&-Tricks)
 
 ## API Documentation
 * [Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
