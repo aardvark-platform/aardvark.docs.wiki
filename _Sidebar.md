@@ -20,6 +20,7 @@
 * [Shaders](Shaders)
 * [Physics](Physics)
 * [Applications](Applications)
+* [F# Tips & Tricks](F%23-Tips-&-Tricks)
 
 ## Tutorials
 * [Hello World](Hello-World-Tutorial)
