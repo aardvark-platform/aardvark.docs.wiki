@@ -13,7 +13,7 @@ returning an animation of type `IAnimation<_, V3d>`. The type of the animation v
 ```fsharp
 Animation.Primitives.lerp src dst
 ```
-Currently, simple primitives reside in the `Animation.Primitives` module, whereas camera related components reside in the `Animation.Camera` module. If you have ideas for useful primitives, let me know!
+Currently, simple primitives reside in the `Animation.Primitives` module, whereas camera related components reside in the `Animation.Camera` module. If you have ideas for useful primitives, let us know!
 
 ## Timing animations
 The space curve describing the domain is only half of what constitutes a complete animation definition. The other half is the so-called distance-time function (DTF), which simply describes how the position on the space curve changes over time. In contrast to the space curve, you do not directly specify the DTF of an animation. Instead, the distance-time function is controlled via the duration, iterations, loop mode, and easing function of the animation.
@@ -267,6 +267,6 @@ Animator.createAndStartDelayed -> name: ^Name -> animation: ('Model -> #IAnimati
 Using this function will not replace any running animation instances in the slot but enqueue the animation instead. Note that the animation is actually defined by a creator function taking the model as argument. When an enqueued animation is to become active, its creator function is called using the current model, and an instance is created and started. This mechanism is useful in some dynamic scenarios, if the specific domain of the animation is not known completely when the animation is added to the animator slot.
 
 ## Example
-Take a look at [26 - Animation](https://github.com/aardvark-platform/aardvark.media/tree/v51/src/Examples%20(dotnetcore)/26%20-%20Animation) for an example game that uses some more advanced animations that are coupled with the application logic.
+Take a look at [26 - Animation](https://github.com/aardvark-platform/aardvark.media/tree/master/src/Examples%20(dotnetcore)/26%20-%20Animation) for an example game that uses some more advanced animations that are coupled with the application logic.
 
 [[images/anewmation.png]]
