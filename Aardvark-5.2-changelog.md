@@ -1,4 +1,3 @@
-# Aardvark 5.2 changelog
 This release focuses on Aardvark.Base and Aardvark.Rendering, tidying up the API but also bringing new features such as Raytracing with Vulkan. This document is mainly intended as a reference to make the process of porting from 5.1 to 5.2 easier for developers.
 
 ## Base 5.2 ##
