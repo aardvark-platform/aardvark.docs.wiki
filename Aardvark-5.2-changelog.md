@@ -94,7 +94,6 @@ This release focuses on Aardvark.Base and Aardvark.Rendering, tidying up the API
 - Removed direct DevIL dependency. DevIL was used for block-compressed texture upload. This functionality is replaced with our own implementation:
     - Upload BC1-5 data from DDS files directly
     - Download (i.e. decode) compressed textures into a `PixImage`
-    - On-the-fly compression is *not* implemented at the time of writing. E.g. the `wantCompression` field in `TextureParams` is ignored for `PixTexture2d` and `FileTexture`. This will be implemented in the hopefully not too distant future. For the time being, loading a compressd DDS file or using an `INativeTexture` are the only options to upload compressed textures. 
 - `TextureAspect` is a bit field now
 - Improved `Aardvark.Application.Slim` (GLFW) implementation
 - Moved `GL.Config.UseNewRenderTask` to `GL.RuntimeConfig.UseNewRenderTask`
