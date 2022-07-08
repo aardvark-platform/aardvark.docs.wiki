@@ -1,4 +1,4 @@
-Here is a short summary how the Aardvark logging works and can be configured:
+Here is a short summary of how the Aardvark logging works and can be configured:
 * In `Aardvark.Base` there is the static class `Report` which is used to log something and logging can be configured
 * The log output is defined by `Report.Targets` which is a `MultiLogTarget` and has a `ConsoleLogTarget` and `LogTarget` (log file) as default
 * `Report.LogFileName` sets the file for the `LogTarget` and the default is "Aardvark.log" right next to the startup location (needs to be set before first log output)
