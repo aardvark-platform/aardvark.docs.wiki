@@ -33,7 +33,7 @@ This major version update comes with various backend fixes and improvements.  Th
 - ManagedTracePool improvements:
     - Added some utility functions for `TraceGeometryInfo`
     - Added face attributes
-    - Optimized geometry attribute caching`
+    - Optimized geometry attribute caching
 - Changed type of `INativeBuffer.SizeInBytes` from `int` to `nativeint`
 - Removed obsolete `MultiApplication`
 - Renamed `BufferUsage.Default` to `BufferUsage.All`
