@@ -41,13 +41,10 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Photogrammetry library & tooling](https://www.youtube.com/watch?v=8POjKsNhEdQ)
 
 ## Debugging Techniques & How to Contribute
-* [General Debugging Development Techniques (TODO)](patches)
 * [OpenGL Backend - Debugging](GLDebugging)
 
 ## FAQ Aardvark Programming
-* [Aardvark vs Mainloop vs Animation (TODO)](animation)
 * [Traceable data types in the incremental system](traceable)
-* [Push Pull vs the incremental system (TODO)](pushPull)
 
 ## FShade
 * [Overview (in Progress)](FShadeOverview)
