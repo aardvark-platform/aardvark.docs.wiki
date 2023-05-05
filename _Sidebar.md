@@ -32,7 +32,6 @@
 * [Using FsPickler](Using-FsPickler)
 * [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
 * [Functional Language Fundamentals](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/functional-language-fundamentals.html)
-* [Functional Data Structure Concepts](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/fundamental-data-structure-concepts.html)
 * [Functional Programming & F#](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Compilation Scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
