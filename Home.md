@@ -43,9 +43,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 ## Debugging Techniques & How to Contribute
 * [OpenGL Backend - Debugging](GLDebugging)
 
-## FAQ Aardvark Programming
-* [Traceable data types in the incremental system](traceable)
-
 ## FShade
 * [Overview (in Progress)](FShadeOverview)
 * [The FShade EffectDebugger](FShade-EffectDebugger)
