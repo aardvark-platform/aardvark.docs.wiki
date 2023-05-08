@@ -14,6 +14,4 @@ Press **\<Ctrl\>-\<Shift\>-\<B\>** to build all projects.
 
 ## Running specific tutorials or projects:
 
-Press **\<F1\>**, then type **"FAKE"** and press **\<Enter\>**.
-
-**Select** the desired **target** from the list and press **\<Enter\>** again.
+Either use standard VS code `launch.json` config for running things or the integrated F# solution explorer.
