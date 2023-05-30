@@ -87,6 +87,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 * [Aardvark 5.1 changelog](Aardvark-5.1-changelog)
 * [Aardvark 5.2 changelog](Aardvark-5.2-changelog)
 * [Aardvark Rendering 5.3 changelog](Aardvark-Rendering-5.3-changelog)
+* [Aardvark Rendering 5.4 changelog](Aardvark-Rendering-5.4-changelog)
 
 ## Aardvark.Media
 * [Aardvark.Media API](Aardvark.Media-API)
