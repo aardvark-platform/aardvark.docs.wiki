@@ -36,4 +36,4 @@
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Compilation Scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
-* [FShade shader editor](FShade-EffectDebugger)
+* [FShade shader editor](FShade-ShaderDebugger)
