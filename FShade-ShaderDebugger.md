@@ -33,9 +33,5 @@ When you modify any file of a project that contains a registered shader, the pro
 
 * Interface changes to compute shaders are generally not allowed. This is because the interface layout is used to create input bindings, which cannot be modified afterwards. If the interface of the updated shader is incompatible, a warning is printed and the updated shader is ignored. Some interface changes are permitted, for example removing the last field of a uniform buffer.
 
-## Known issues
-
-* Accessing a non-existent uniform in the updated shader, will lead to an unhandled exception when the shader is reinjected.
-
 ## Further reading
 * [Legacy Effect Debugger](https://github.com/aardvark-platform/aardvark.docs/wiki/FShade-EffectDebugger)
