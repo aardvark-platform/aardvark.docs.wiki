@@ -35,10 +35,10 @@ When you modify any file of a project that contains a registered shader, the pro
 
 ## Known issues
 * The shader debugger copies assemblies of project dependencies to the output folder before starting the build process. Unfortunately, `dotnet build` does not seem to search the output folder to resolve assemblies when targeting `net6.0` or later. Instead, they are expected to be in the respective `obj` folders for the `Debug` configuration. If this is not the case, you may see an error similar to:
->FSC : error FS0078: Unable to find the file 'C:\aardvark.base\src\Aardvark.Base\obj\Debug\net6.0\ref\Aardvark.Base.dll' in any of↔ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\6.0.20\ref\net6.0↔
+  >FSC : error FS0078: Unable to find the file 'C:\aardvark.base\src\Aardvark.Base\obj\Debug\net6.0\ref\Aardvark.Base.dll' in any of↔ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\6.0.20\ref\net6.0↔
  C:\aardvark.base\src\Aardvark.Base.FSharp↔ C:\Program Files\dotnet\sdk\7.0.306\FSharp\
 
-As a workaround, build the affected projects manually with the `Debug` configuration.
+  As a workaround, build the affected projects manually with the `Debug` configuration.
 
 ## Further reading
 * [Legacy Effect Debugger](https://github.com/aardvark-platform/aardvark.docs/wiki/FShade-EffectDebugger)
