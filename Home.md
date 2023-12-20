@@ -14,7 +14,6 @@ Based on a functional-first programming paradigm, Aardvark is one of the most ef
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
 ## Quickstart
-* [Hello World](Hello-World-Tutorial)
 * [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
 * [Add project to existing Solution](Add-new-project-to-existing-Solution)
 
