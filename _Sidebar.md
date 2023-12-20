@@ -3,7 +3,6 @@
 ## Install
 * [Quickstart (Windows)](Quickstart-Windows)
 * [Quickstart (Linux)](Quickstart-Linux)
-* [Visual Studio Code](Visual-Studio-Code)
 
 ## Tooling
 * [Common problems](Common-Problems)
