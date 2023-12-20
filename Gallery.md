@@ -1,6 +1,14 @@
 <table>
 
   <tr valign="top">
+    <td colspan="3">Memory game (showcases animation system)<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.media/tree/9d0ccf18ac68b1f3467eba7212c1b9d3af1cb050/src/Examples%20(dotnetcore)/26%20-%20Animation">
+         <img height="205" src="gallery/memory.png">
+      </a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td colspan="3">SSAO example using aardvark.rendering and aardvark.media powered by FShade<br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/SSAO">
         <img height="205" src="gallery/ssao.png">
