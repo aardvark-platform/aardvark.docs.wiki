@@ -16,7 +16,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 ## Install - Open Source Development Environment
 * [Minimal development setup: dotnet sdk & f#](https://fsharp.org/)
 * [Notes on VS Code](Visual-Studio-Code)
-* [Notes on VisualStudio](Visual-Studio)
 * [Supported Platforms](Supported-Platforms)
 * [Notes on Linux Support](Linux-Support)
 
