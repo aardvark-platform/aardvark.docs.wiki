@@ -1,9 +1,5 @@
 [Home](Home) | [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
 
-## Install
-* [Quickstart (Windows)](Quickstart-Windows)
-* [Quickstart (Linux)](Quickstart-Linux)
-
 ## Tooling
 * [Common problems](Common-Problems)
 
