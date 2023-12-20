@@ -13,11 +13,6 @@ Based on a functional-first programming paradigm, Aardvark is one of the most ef
 
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
-## Install - Open Source Development Environment
-* [Minimal development setup: dotnet sdk & f#](https://fsharp.org/)
-* [Supported Platforms](Supported-Platforms)
-* [Notes on Linux Support](Linux-Support)
-
 ## Quickstart
 * [Hello World](Hello-World-Tutorial)
 * [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
