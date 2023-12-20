@@ -62,44 +62,20 @@
   </tr>
 
   <tr valign="top">
-    <td width="33%">Model Loading<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/04%20-%20ModelLoading/Program.fs"><img width="256" src="gallery/ModelLoading.jpg"></a>
-    </td>
     <td width="33%">Render to Texture<br/>
 <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/07%20-%20RenderToTexture/Program.fs"><img width="256" src="gallery/RenderToTexture.jpg"></a>
     </td>
     <td width="33%">LoD<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/LoD.fs"><img width="256" src="gallery/LoD.jpg"></a>
     </td>
-  </tr>
-
-  <tr valign="top">
-    <td width="33%">RenderControl<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/02%20-%20RenderControl/Program.fs"><img width="256" src="gallery/Media_RenderControl.jpg"></a>
-    </td>
     <td width="33%">D3 Integration<br/>
 <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/03%20-%20D3Integration/Program.fs"><img width="256" src="gallery/Media_D3Integration.jpg"></a>
     </td>
-    <td width="33%">Drag/Drop Html5<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/04%20-%20DragDropHtml5/Program.fs"><img width="256" src="gallery/Media_DragDropHtml5.jpg"></a>
-    </td>
   </tr>
 
   <tr valign="top">
-    <td width="33%">Drag Div<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/06%20-%20DragDiv/Program.fs"><img width="256" src="gallery/Media_DragDiv.jpg"></a>
-    </td>
     <td width="33%">Simple 2D Drawing<br/>
 <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/07%20-%20Simple2DDrawing/Program.fs"><img width="256" src="gallery/Media_Simple2dDrawing.jpg"></a>
-    </td>
-    <td width="33%">Async Animation<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/08%20-%20AnimationAsyncExample/Program.fs"><img width="256" src="gallery/Media_AnimationAsync.jpg"></a>
-    </td>
-  </tr>
-
-  <tr valign="top">
-    <td width="33%">Render Model<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/09%20-%20RenderModel/Program.fs"><img width="256" src="gallery/Media_RenderModel.jpg"></a>
     </td>
     <td width="33%">Drawing 3D<br/>
 <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/10%20-%20Drawing3D/Program.fs"><img width="256" src="gallery/Media_Drawing3d.jpg"></a>
@@ -108,18 +84,6 @@
       <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/11%20-%20BoxSelection/Program.fs"><img width="256" src="gallery/Media_BoxSelection.jpg"></a>
     </td>
   </tr>
-
-  <tr valign="top">
-    <td width="33%">Pages<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/13%20-%20Pages/Program.fs"><img width="256" src="gallery/Media_Pages.jpg"></a>
-    </td>
-    <td width="33%">Open File<br/>
-<a href="https://github.com/aardvark-platform/aardvark.media/blob/master/src/Examples (dotnetcore)/14%20-%20OpenFile/Program.fs"><img width="256" src="gallery/Media_OpenFile.jpg"></a>
-    </td>
-    <td width="33%"><br/>
-    </td>
-  </tr>
-
 
   <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
