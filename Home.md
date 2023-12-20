@@ -2,14 +2,7 @@
 
 [The community website](https://aardvarkians.com) | [Gallery](Gallery) | [Status](Status) | [Blog](http://blog.aardvark.graphics) | [Ask](http://ask.aardvark.graphics)
 
-**Aardvark is an open-source platform for visual computing, real-time graphics and visualization.**
-
-As a research platform, Aardvark has a very strong emphasis on advancing the state-of-the-art in visual computing systems. Some unique features include
-* a fully [incremental rendering](https://github.com/aardvarkplatform/aardvark.docs/wiki/Incremental-Rendering) VM,
-* semantic composition of language-integrated shaders, and
-* elm-style application development.
-
-Based on a functional-first programming paradigm, Aardvark is one of the most efficient platforms in terms of raw rendering performance, throughput, resource consumption, and rapid prototyping of complex visual computing applications.
+Aardvark is an open-source platform for visual computing, real-time graphics and visualization. It is based on a functional-first programming paradigm and is one of the most efficient platforms in terms of raw rendering performance, throughput, resource consumption, and rapid prototyping of complex visual computing applications. Some of its unique features include a fully incremental rendering VM, semantic composition of language-integrated shaders, and elm-style application development.
 
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
