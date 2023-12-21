@@ -1,4 +1,6 @@
-[Home](Home) | [Gallery](Gallery) | [Status](Status) | [FAQ](FAQ)
+[The Aardvark Platform](https://aardvarkians.com/) |
+[Gallery](https://github.com/aardvarkplatform/aardvark.docs/wiki/Gallery) | 
+[Packages](https://github.com/aardvarkplatform/aardvark.docs/wiki/Status)
 
 ## Tooling
 * [Common problems](Common-Problems)
