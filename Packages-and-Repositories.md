@@ -32,6 +32,7 @@ Repository | Package | NuGet | License
 | | `Aardvark.Data.Points.Ascii` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Data.Points.Ascii.svg)](https://www.nuget.org/packages/Aardvark.Data.Points.Ascii)
 | | `Aardvark.Data.Points.LasZip` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Data.Points.LasZip.svg)](https://www.nuget.org/packages/Aardvark.Data.Points.LasZip)
 | | `Aardvark.Data.Points.Ply` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Data.Points.Ply.svg)](https://www.nuget.org/packages/Aardvark.Data.Points.Ply)
+| | `Aardvark.Data.Photometry` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Data.Photometry.svg)](https://www.nuget.org/packages/Aardvark.Data.Photometry)
 | | `Aardvark.Physics.Sky` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Physics.Sky.svg)](https://www.nuget.org/packages/Aardvark.Physics.Sky)
 | | `Aardvark.Rendering.PointSet` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Rendering.PointSet.svg)](https://www.nuget.org/packages/Aardvark.Rendering.PointSet)
 | | `Aardvark.Geometry.PointSet` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Geometry.PointSet.svg)](https://www.nuget.org/packages/Aardvark.Geometry.PointSet)
