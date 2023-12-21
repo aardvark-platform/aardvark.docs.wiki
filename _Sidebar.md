@@ -1,6 +1,6 @@
 [The Aardvark Platform](https://aardvarkians.com/) |
 [Gallery](https://github.com/aardvarkplatform/aardvark.docs/wiki/Gallery) | 
-[Packages](https://github.com/aardvarkplatform/aardvark.docs/wiki/Status)
+[Packages](https://github.com/aardvark-platform/aardvark.docs/wiki/Packages-and-Repositories)
 
 ## Tooling
 * [Common problems](Common-Problems)
