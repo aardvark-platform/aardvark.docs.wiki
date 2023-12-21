@@ -2,14 +2,13 @@
 
 [The Aardvark Platform](https://aardvarkians.com/) |
 [Gallery](https://github.com/aardvarkplatform/aardvark.docs/wiki/Gallery) | 
-[Status](https://github.com/aardvarkplatform/aardvark.docs/wiki/Status)
+[Packages](https://github.com/aardvarkplatform/aardvark.docs/wiki/Status)
 
 Aardvark is an open-source platform for visual computing, real-time graphics and visualization. It is based on a functional-first programming paradigm and is one of the most efficient platforms in terms of raw rendering performance, throughput, resource consumption, and rapid prototyping of complex visual computing applications. Some of its unique features include a fully incremental rendering VM, semantic composition of language-integrated shaders, and elm-style application development.
 
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
 ## Quickstart
-* [Setup a new project](https://www.youtube.com/watch?v=uFtN9J52-nw)
 * [Add project to existing Solution](Add-new-project-to-existing-Solution)
 
 
