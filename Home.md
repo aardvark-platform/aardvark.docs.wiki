@@ -8,12 +8,7 @@ Aardvark is an open-source platform for visual computing, real-time graphics and
 
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
-## Quickstart
-* [Add project to existing Solution](Add-new-project-to-existing-Solution)
-
-
 ## Tooling
-* [Common Problems](Common-Problems)
 * [The build system](Build-System)
 * [The runtime system](Runtime-System)
 * [Running rendering in interactive shell](interactive-rendering)
