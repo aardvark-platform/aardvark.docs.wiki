@@ -1,5 +1,3 @@
-## Packages
-
 Repository | Package | NuGet | License  
 -----------|-------|:-------:|:-------:
 [Aardvark.Base](https://github.com/aardvark-platform/aardvark.base) | `Aardvark.Base.Essentials` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Base.Essentials.svg)](https://www.nuget.org/packages/Aardvark.Base.Essentials) | [![license](https://img.shields.io/github/license/aardvark-platform/aardvark.base.svg)](https://github.com/aardvark-platform/aardvark.base/blob/master/LICENSE)
