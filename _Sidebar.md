@@ -22,5 +22,4 @@
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Resources
-* [Aardvark.Media API](Aardvark.Media-API)
 * [FShade shader editor](FShade-ShaderDebugger)
