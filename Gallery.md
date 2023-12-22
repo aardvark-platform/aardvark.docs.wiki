@@ -10,15 +10,6 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">SSAO example using aardvark.rendering and aardvark.media powered by FShade<br/>
-      <i>Georg Haaser</i><br/>
-      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/SSAO">
-        <img height="205" src="gallery/ssao.png">
-      </a>
-    </td>
-  </tr>
-
-  <tr valign="top">
     <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Scattering Models, Position Algorithms, Physically based rendering, Tone Mapping, ...<br/>
     <i>Christian Luksch</i><br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
@@ -28,20 +19,35 @@
   </tr>
 
   <tr valign="top">
-    <td width="33%">Hello World<br/>
-      <a href="Tutorial---Hello-World"><img width="256" src="gallery/HelloWorld.jpg"></a>
-    </td>
-    <td width="33%">Adaptive World<br/>
-      <a href="Tutorial---Adaptive-World"><img width="256" src="gallery/AdaptiveWorld.jpg"></a>
-    </td>
-    <td width="33%">Background Color<br/>
-      <a href="Tutorial---Background-Color"><img width="256" src="gallery/BackgroundColor.jpg"></a>
+    <td colspan="3">Physically Based Rendering example<br/>
+      <i>Stefan Leng</i><br/>
+      <a href="https://github.com/aardvark-community/learningAardvark">
+        <img height="205" src="gallery/pbr.png">
+      </a>
     </td>
   </tr>
 
   <tr valign="top">
-    <td width="33%">Gravity<br/>
-      <a href="Tutorial---Gravity"><img width="width" src="gallery/Gravity.jpg"></a>
+    <td colspan="3">SSAO example using aardvark.rendering and aardvark.media powered by FShade<br/>
+      <i>Georg Haaser</i><br/>
+      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/SSAO">
+        <img height="205" src="gallery/ssao.png">
+      </a>
+    </td>
+  </tr>
+
+  <tr valign="top">
+    <td width="50%">Order-Independent Transparency<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Examples%20(netcore)/31%20-%20Transparency"><img width="256" src="gallery/oit.png"></a>
+    </td>
+    <td width="50%">Ray Tracing<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Examples%20(netcore)/36%20-%20Raytracing"><img width="256" src="gallery/raytracing.png"></a>
+    </td>
+  </tr>
+
+  <tr valign="top">
+    <td width="33%">Adaptive World<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/AdaptiveWorld"><img width="256" src="gallery/AdaptiveWorld.jpg"></a>
     </td>
     <td width="33%">Mandelbrot<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/13%20-%20Mandelbrot/Program.fs"><img width="256" src="gallery/Mandelbrot.jpg"></a>
@@ -55,8 +61,8 @@
     <td width="33%">Level of Detail<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/LevelOfDetail.fs"><img width="256" src="gallery/LevelOfDetail.jpg"></a>
     </td>
-    <td width="33%">Triangle<br/>
-      <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Examples (netcore)/01%20-%20Triangle/Program.fs"><img width="256" src="gallery/Triangle.jpg"></a>
+    <td width="33%">Gravity<br/>
+      <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Gravity"><img width="width" src="gallery/Gravity.jpg"></a>
     </td>
     <td width="33%">IGPrimitives<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/blob/master/src/Demo/Examples/IGPrimitives.fs"><img width="256" src="gallery/IGPrimitives.jpg"></a>
