@@ -143,4 +143,10 @@
     </td>
   </tr>
 
+  <tr valign="top">
+    <td colspan="3">Energy Efficiency and Sustainability (ENVIS)<br>
+      <a href="https://www.vrvis.at/en/research/research-projects/envis-energy-efficiency-and-sustainability"><img height="205" src="gallery/envis.png"></a>
+    </td>
+  </tr>
+
 </table>
