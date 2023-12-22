@@ -12,14 +12,6 @@ Aardvark's core repositories can be found in the above Packages&Repositories lin
 
 This wiki contains documentation for all other Aardvark repositories and links to their individual wikis.
 
-## Cheatsheets
-* [Incremental Computation](Incremental-Computation)
-* [Scene Graph](Scene-Graph)
-* [Shaders](Shaders)
-* [Applications](Applications)
-* [F# Tips & Tricks](F%23-Tips-&-Tricks)
-* [Logging](Logging)
-
 ## API Documentation
 * [Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
 * [Aardvark 5.0 changelog](Aardvark-5.0-changelog)
