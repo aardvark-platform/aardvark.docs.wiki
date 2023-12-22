@@ -98,6 +98,14 @@
   </tr>
 
   <tr valign="top">
+    <td colspan="3">Haptic Feedback in Room-Scale VR<br/>
+      <a href="https://philipperler.net/2017/06/13/haptic-feedback-in-room-scale-vr/">
+        <img height="205" src="gallery/Pointcloud.png">
+      </a>
+    </td>
+  </tr>
+
+  <tr valign="top">
     <td colspan="3">High Quality Lighting Simulation (HILITE)<br/>
       <a href="https://www.vrvis.at/en/research/research-projects/former-projects/hilite">
         <img height="205" src="gallery/Hilite.jpg">
