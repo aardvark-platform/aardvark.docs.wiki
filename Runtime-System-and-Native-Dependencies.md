@@ -10,7 +10,6 @@ Some aardvark components use reflection in order load Plugins such as:
 Those features are enabled by the `Aardvark.Init()` procedure. Since many
 aardvark components depend on those features it is absolute necessary to initialize the so called aardvark system as early as possible:
 ```
-Ag.initialize()
 Aardvark.Init()
 ```
 
