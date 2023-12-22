@@ -2,6 +2,9 @@
 [Gallery](https://github.com/aardvarkplatform/aardvark.docs/wiki/Gallery) | 
 [Packages](https://github.com/aardvark-platform/aardvark.docs/wiki/Packages-and-Repositories)
 
+## Technical Documentation
+* [The Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
