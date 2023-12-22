@@ -12,13 +12,6 @@ Aardvark's core repositories can be found in the above Packages&Repositories lin
 
 This wiki contains documentation for all Aardvark packages and links to their individual wikis.
 
-## Tutorials
-* [Adaptive World](Adaptive-World-Tutorial)
-* [Gravity](Gravity-Tutorial)
-* [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
-* [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
-* [Publish dotnet project to .exe](Publishing-dotnet-project-to-self-contained-.exe-file)
-
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
