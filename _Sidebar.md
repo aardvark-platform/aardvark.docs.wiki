@@ -19,9 +19,6 @@
 * [Applications](Applications)
 * [F# Tips & Tricks](F%23-Tips-&-Tricks)
 
-## Tutorials
-* [Hello World](Hello-World-Tutorial)
-
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
 * [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
