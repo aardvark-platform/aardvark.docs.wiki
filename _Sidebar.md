@@ -20,6 +20,3 @@
 * [Scientific Publications](https://github.com/aardvark-platform/aardvark.docs/wiki/Scientific-Publications)
 * [Incremental Rendering?](Incremental-Rendering)
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
-
-## Resources
-* [FShade shader editor](FShade-ShaderDebugger)
