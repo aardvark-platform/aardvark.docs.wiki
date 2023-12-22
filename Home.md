@@ -25,9 +25,6 @@ This wiki contains documentation for all Aardvark packages and links to their in
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Publish dotnet project to .exe](Publishing-dotnet-project-to-self-contained-.exe-file)
 
-## Gotchas
-* [Windows/git/ssh configuration](ssh)
-
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
