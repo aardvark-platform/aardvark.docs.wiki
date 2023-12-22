@@ -21,8 +21,6 @@ This wiki contains documentation for all other Aardvark repositories and links t
 * [Aardvark Rendering 5.4 changelog](Aardvark-Rendering-5.4-changelog)
 
 ## Aardvark.Media
-* [Aardvark.Media API](Aardvark.Media-API)
-* [Custom Events for communicating between DomNodes](Custom-Events)
 * [Obtaining ClientValues (viewTrafo, projTrafo, etc.)](client-values)
 * [Deploying embedded resources](Deployment-of-WebResources)
 
