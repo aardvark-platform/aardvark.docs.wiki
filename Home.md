@@ -13,12 +13,6 @@ Aardvark's core repositories can be found in the above Packages&Repositories lin
 This wiki contains documentation for all Aardvark packages and links to their individual wikis.
 
 ## Tutorials
-* [Aardvark.Media](Aardvark.Media)
-  * [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231)
-  * [Learning Aardvark.Media #2](Learning-Aardvark.Media-%232)
-  * [Learning Aardvark.Media #3](Learning-Aardvark.Media-%233)
-  * [Animations](Aardvark.Media-Animations)
-  * [Aardvark.Media Demos](Aardvark.Media.Demos)
 * [Adaptive World](Adaptive-World-Tutorial)
 * [Gravity](Gravity-Tutorial)
 * [Example Code and Demos - (old rendering-examples)](https://github.com/vrvis/aardvark.rendering/tree/master/src/Demo/Examples)
