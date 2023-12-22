@@ -8,18 +8,13 @@
 * [Guided Aardvark.Media Tutorial](https://github.com/aardvark-platform/aardvark.media/wiki/Guided-Aardvark.Media-Walkthrough)
 * [Point Cloud infrastructure](https://github.com/aardvark-platform/aardvark.algodat/wiki)
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
+* [Aardvark.Base API Reference](https://github.com/aardvark-platform/aardvark.base/wiki/API-Reference)
 
 ## Publications and Literature
 * [Scientific Publications](https://github.com/aardvark-platform/aardvark.docs/wiki/Scientific-Publications)
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Cheatsheets
-* [Vectors and Matrices](Vectors-and-Matrices)
-* [Transformations](Transformations)
-* [Images](Images)
-* [Colors and Color Spaces](Colors-and-Color-Spaces)
-* [Geometry](Geometry)
-* [Point Clouds](Point-Clouds)
 * [Incremental Computation](Incremental-Computation)
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
