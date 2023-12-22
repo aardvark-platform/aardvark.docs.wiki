@@ -1,3 +1,0 @@
-Since the aardvark platforms contains numerous repositories there are also several entry points for documentation and examples. This section serves as meeting point for various different repositories. 
-* [Technical walk through examples and link collection](https://github.com/aardvark-platform/walkthrough)
-* [Platform examples (deprecated)](https://github.com/aardvark-platform/aardvark.docs/wiki/Gallery): based on the rendering engine but higher level stuff such as games, demos and other applications
