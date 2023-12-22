@@ -3,6 +3,7 @@
 
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [F# Tips&Tricks](https://github.com/aardvark-platform/aardvark.docs/wiki/F%23-Tips-&-Tricks)
-* [Aardvark.Media API](Aardvark.Media-API)
+* [Aardvark.Media older API](Aardvark.Media-API)
 * [On ClientValues](https://github.com/aardvark-platform/aardvark.docs/wiki/client-values)
 * [Deploying embedded resources](Deployment-of-WebResources)
+* [Aardvark.Base old Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
