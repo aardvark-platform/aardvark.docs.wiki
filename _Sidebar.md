@@ -9,6 +9,10 @@
 * [Point Cloud infrastructure](https://github.com/aardvark-platform/aardvark.algodat/wiki)
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
 
+## Publications and Literature
+* [Scientific Publications](https://github.com/aardvark-platform/aardvark.docs/wiki/Scientific-Publications)
+* [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
+
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
 * [Transformations](Transformations)
