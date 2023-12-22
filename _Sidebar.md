@@ -6,6 +6,7 @@
 * [FShade Shader Debugger](https://github.com/krauthaufen/FShade/wiki/The-Shader-Debugger)
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
 * [Animation System in Aardvark.Media](https://github.com/aardvark-platform/aardvark.media/wiki/Animation-System-Technical-Documentation)
+* [Guided Aardvark.Media Tutorial](https://github.com/aardvark-platform/aardvark.media/wiki/Guided-Aardvark.Media-Walkthrough)
 
 ## Cheatsheets
 * [Vectors and Matrices](Vectors-and-Matrices)
