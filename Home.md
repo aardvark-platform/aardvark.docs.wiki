@@ -10,7 +10,7 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 Aardvark's core repositories can be found in the above Packages&Repositories link.
 
-This wiki contains documentation for all Aardvark packages and links to their individual wikis.
+This wiki contains documentation for all other Aardvark repositories and links to their individual wikis.
 
 ## Cheatsheets
 * [Incremental Computation](Incremental-Computation)
