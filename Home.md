@@ -13,12 +13,6 @@ Aardvark's core repositories can be found in the above Packages&Repositories lin
 This wiki contains documentation for all Aardvark packages and links to their individual wikis.
 
 ## Cheatsheets
-* [Vectors and Matrices](Vectors-and-Matrices)
-* [Transformations](Transformations)
-* [Images](Images)
-* [Colors and Color Spaces](Colors-and-Color-Spaces)
-* [Geometry](Geometry)
-* [Point Clouds](Point-Clouds)
 * [Incremental Computation](Incremental-Computation)
 * [Scene Graph](Scene-Graph)
 * [Shaders](Shaders)
