@@ -39,6 +39,3 @@ When you modify any file of a project that contains a registered shader, the pro
  C:\aardvark.base\src\Aardvark.Base.FSharp↔ C:\Program Files\dotnet\sdk\7.0.306\FSharp\
 
   As a workaround, build the affected projects manually with the `Debug` configuration.
-
-## Further reading
-* [Legacy Effect Debugger](https://github.com/aardvark-platform/aardvark.docs/wiki/FShade-EffectDebugger)
