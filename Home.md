@@ -10,12 +10,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 Aardvark's core repositories can be found in the above Packages&Repositories link.
 
-## Tooling
-* [The build system](Build-System)
-* [The runtime system](Runtime-System)
-* [Running rendering in interactive shell](interactive-rendering)
-
-
 ## Demos & Examples
 * [Examples](Examples)
 * [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
