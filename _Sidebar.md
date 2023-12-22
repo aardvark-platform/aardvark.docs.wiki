@@ -22,6 +22,5 @@
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Resources
-* [Compilation Scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
 * [FShade shader editor](FShade-ShaderDebugger)
