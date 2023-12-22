@@ -10,13 +10,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 Aardvark's core repositories can be found in the above Packages&Repositories link.
 
-## Demos & Examples
-* [Examples](Examples)
-* [Speed Coding](https://www.youtube.com/watch?v=QjVRJworUOw)
-
-## Showcases
-* [Photogrammetry library & tooling](https://www.youtube.com/watch?v=8POjKsNhEdQ)
-
 ## Debugging Techniques & How to Contribute
 * [OpenGL Backend - Debugging](GLDebugging)
 
