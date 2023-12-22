@@ -22,7 +22,6 @@
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Resources
-* [Using FsPickler](Using-FsPickler)
 * [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
 * [Functional Language Fundamentals](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/functional-language-fundamentals.html)
 * [Functional Programming & F#](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
