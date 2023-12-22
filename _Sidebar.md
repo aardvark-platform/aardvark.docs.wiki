@@ -10,6 +10,7 @@
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
 * [Aardvark.Base API Reference](https://github.com/aardvark-platform/aardvark.base/wiki/API-Reference)
 * [Logging](https://github.com/aardvark-platform/aardvark.base/wiki/Logging)
+* [PixImage demos](https://github.com/aardvark-platform/aardvark.base/blob/master/src/Demo/PixImageDemo/Program.cs)
 
 ## Changelogs
 * [Aardvark.Base changelogs](https://github.com/aardvark-platform/aardvark.base/wiki)
