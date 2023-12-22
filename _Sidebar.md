@@ -22,7 +22,6 @@
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Resources
-* [Functional Programming & F#](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
 * [The Almighty Mod System](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/adaptive-functional-programming.html)
 * [Compilation Scheme](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
 * [Aardvark.Media API](Aardvark.Media-API)
