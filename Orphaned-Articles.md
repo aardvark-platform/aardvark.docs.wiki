@@ -5,3 +5,4 @@
 * [F# Tips&Tricks](https://github.com/aardvark-platform/aardvark.docs/wiki/F%23-Tips-&-Tricks)
 * [Aardvark.Media API](Aardvark.Media-API)
 * [On ClientValues](https://github.com/aardvark-platform/aardvark.docs/wiki/client-values)
+* [Deploying embedded resources](Deployment-of-WebResources)
