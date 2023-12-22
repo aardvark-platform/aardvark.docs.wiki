@@ -1,0 +1,1 @@
+https://github.com/krauthaufen/FShade/wiki/The-Shader-Debugger
