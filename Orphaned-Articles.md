@@ -7,3 +7,4 @@
 * [On ClientValues](https://github.com/aardvark-platform/aardvark.docs/wiki/client-values)
 * [Deploying embedded resources](Deployment-of-WebResources)
 * [Aardvark.Base old Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
+* [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
