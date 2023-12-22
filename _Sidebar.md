@@ -22,7 +22,6 @@
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
 
 ## Resources
-* [Discriminated Unions in FShade](Discriminated-Unions-in-FShade)
 * [Vertex Indexing in FShade Geometry shader](Vertex-Indexing-in-FShade-Geometry-shader)
 * [Using FsPickler](Using-FsPickler)
 * [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
