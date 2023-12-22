@@ -11,20 +11,3 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 Aardvark's core repositories can be found in the above Packages&Repositories link. The above Gallery link contains completed community and industry projects using Aardvark.
 
 This wiki contains documentation for all other Aardvark repositories and links to their individual wikis.
-
-## Resources
-* [Incremental Rendering?](Incremental-Rendering)
-* [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
-* [Discriminated Unions in FShade](Discriminated-Unions-in-FShade)
-* [Vertex Indexing in FShade Geometry shader](Vertex-Indexing-in-FShade-Geometry-shader)
-* [Using FsPickler](Using-FsPickler)
-* [Elmish](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/Elmish.html)
-* [Functional Language Fundamentals](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/functional-language-fundamentals.html)
-* [Functional Data Structure Concepts](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/fundamental-data-structure-concepts.html)
-* [Functional Programming & F# Speak](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/base/concepts-and-names.html)
-* [Compilation Scheme - Aardvark.Compiler.DomainTypes](https://rawgit.com/wiki/aardvark-platform/aardvark.docs/docs/media/DomainTypeGeneration.html)
-* [PixImage usage](PixImage-usage)
-* [Embedded Browser](Embedded-Browser)
-* [type constraints and inline calls in F#](http://theburningmonk.com/2011/12/f-inline-functions-and-member-constraints/)
-* [Handling Keyboard Inputs with Active Patterns](Handling-Keyboard-Inputs-with-Active-Patterns)
-
