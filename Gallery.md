@@ -2,6 +2,7 @@
 
   <tr valign="top">
     <td colspan="3">Memory game (showcases animation system)<br/>
+      <i>Martin Mautner</i><br/>
       <a href="https://github.com/aardvark-platform/aardvark.media/tree/9d0ccf18ac68b1f3467eba7212c1b9d3af1cb050/src/Examples%20(dotnetcore)/26%20-%20Animation">
          <img height="205" src="gallery/memory.png">
       </a>
@@ -10,6 +11,7 @@
 
   <tr valign="top">
     <td colspan="3">SSAO example using aardvark.rendering and aardvark.media powered by FShade<br/>
+      <i>Georg Haaser</i><br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/SSAO">
         <img height="205" src="gallery/ssao.png">
       </a>
@@ -17,8 +19,8 @@
   </tr>
 
   <tr valign="top">
-    <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Scattering Models, Position Algorithms, Physically based rendering, Tone Mapping, ...
-    </ul>
+    <td colspan="3">Sky demo showcasing Aardvark.Physics.Sky features:<br>Scattering Models, Position Algorithms, Physically based rendering, Tone Mapping, ...<br/>
+    <i>Christian Luksch</i><br/>
       <a href="https://github.com/aardvark-platform/aardvark.docs/tree/master/src/Sky">
         <img height="213" src="gallery/sky.jpg">
       </a>
@@ -87,9 +89,11 @@
 
   <tr valign="top">
     <td width="33%">Samy the Salmon<br/>
+      <i>Martin Riegelnegg, Lisa Kellner</i><br/>
       <a href="https://github.com/gnufu/SamyTheSalmon"><img width="256" src="gallery/SamyTheSalmon.jpg"></a>
     </td>
     <td width="33%">Terrain Generator<br/>
+      <i>Attila Szabo</i><br/>
       <a href="https://aszabo314.github.io/stuff/terraingenerator.html"><img width="256" src="gallery/TerrainGenerator.jpg"></a>
     </td>
     <td width="33%">FSI Turtle Graphics<br/>
@@ -99,6 +103,7 @@
 
   <tr valign="top">
     <td colspan="3">Haptic Feedback in Room-Scale VR<br/>
+     <i>Philipp Erler</i><br/>
       <a href="https://philipperler.net/2017/06/13/haptic-feedback-in-room-scale-vr/">
         <img height="205" src="gallery/Pointcloud.png">
       </a>
