@@ -8,5 +8,6 @@
 * [Aardvark.Media older API](Aardvark.Media-API)
 * [On ClientValues](https://github.com/aardvark-platform/aardvark.docs/wiki/client-values)
 * [Deploying embedded resources](Deployment-of-WebResources)
+* [Embedded Browser and CEF](https://github.com/aardvark-platform/aardvark.docs/wiki/Embedded-Browser)
 * [Aardvark.Base old Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
 * [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
