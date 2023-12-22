@@ -9,17 +9,11 @@
 * [Point Cloud infrastructure](https://github.com/aardvark-platform/aardvark.algodat/wiki)
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
 * [Aardvark.Base API Reference](https://github.com/aardvark-platform/aardvark.base/wiki/API-Reference)
+* [Logging](https://github.com/aardvark-platform/aardvark.base/wiki/Logging)
 
 ## Publications and Literature
 * [Scientific Publications](https://github.com/aardvark-platform/aardvark.docs/wiki/Scientific-Publications)
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
-
-## Cheatsheets
-* [Incremental Computation](Incremental-Computation)
-* [Scene Graph](Scene-Graph)
-* [Shaders](Shaders)
-* [Applications](Applications)
-* [F# Tips & Tricks](F%23-Tips-&-Tricks)
 
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
