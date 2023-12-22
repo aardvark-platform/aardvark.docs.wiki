@@ -12,14 +12,6 @@ Aardvark's core repositories can be found in the above Packages&Repositories lin
 
 This wiki contains documentation for all other Aardvark repositories and links to their individual wikis.
 
-## API Documentation
-* [Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
-* [Aardvark 5.0 changelog](Aardvark-5.0-changelog)
-* [Aardvark 5.1 changelog](Aardvark-5.1-changelog)
-* [Aardvark 5.2 changelog](Aardvark-5.2-changelog)
-* [Aardvark Rendering 5.3 changelog](Aardvark-Rendering-5.3-changelog)
-* [Aardvark Rendering 5.4 changelog](Aardvark-Rendering-5.4-changelog)
-
 ## Resources
 * [Incremental Rendering?](Incremental-Rendering)
 * [Dependency Injection via 'Lens Configs'](Dependency-Injection-with-Lense-Configs)
