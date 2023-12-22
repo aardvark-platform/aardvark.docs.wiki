@@ -10,13 +10,6 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 Aardvark's core repositories can be found in the above Packages&Repositories link.
 
-## Debugging Techniques & How to Contribute
-* [OpenGL Backend - Debugging](GLDebugging)
-
-## FShade
-* [Overview (in Progress)](FShadeOverview)
-* [The FShade ShaderDebugger](FShade-ShaderDebugger)
-
 ## Tutorials
 * [Aardvark.Media](Aardvark.Media)
   * [Learning Aardvark.Media #1](Learning-Aardvark.Media-%231)
