@@ -8,7 +8,7 @@ Aardvark is an open-source platform for visual computing, real-time graphics and
 
 Aardvark is also used in industrial-scale real-world systems. It routinely handles terabytes of data, integrates sophisticated computer vision, graphics, and data management algorithms, and drives complex workflows and user interfaces.
 
-Aardvark's core repositories can be found in the above Packages&Repositories link. You can find completed community and industry projects in the above Gallery link.
+Aardvark's core repositories can be found in the above Packages&Repositories link. The above Gallery link contains completed community and industry projects using Aardvark.
 
 This wiki contains documentation for all other Aardvark repositories and links to their individual wikis.
 
