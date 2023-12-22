@@ -37,10 +37,10 @@
   </tr>
 
   <tr valign="top">
-    <td width="50%">Order-Independent Transparency<br/>
+    <td width="33%">Order-Independent Transparency<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Examples%20(netcore)/31%20-%20Transparency"><img width="256" src="gallery/oit.png"></a>
     </td>
-    <td width="50%">Ray Tracing<br/>
+    <td width="33%">Ray Tracing<br/>
       <a href="https://github.com/aardvark-platform/aardvark.rendering/tree/master/src/Examples%20(netcore)/36%20-%20Raytracing"><img width="256" src="gallery/raytracing.png"></a>
     </td>
   </tr>
