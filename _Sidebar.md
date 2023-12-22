@@ -11,6 +11,11 @@
 * [Aardvark.Base API Reference](https://github.com/aardvark-platform/aardvark.base/wiki/API-Reference)
 * [Logging](https://github.com/aardvark-platform/aardvark.base/wiki/Logging)
 
+## Changelogs
+* [Aardvark.Base changelogs](https://github.com/aardvark-platform/aardvark.base/wiki)
+* [Aardvark.Rendering changelogs](https://github.com/aardvark-platform/aardvark.rendering/wiki)
+* [Aardvark.Media changelogs](https://github.com/aardvark-platform/aardvark.media/wiki)
+
 ## Publications and Literature
 * [Scientific Publications](https://github.com/aardvark-platform/aardvark.docs/wiki/Scientific-Publications)
 * [Orphaned articles](https://github.com/aardvark-platform/aardvark.docs/wiki/Orphaned-Articles)
