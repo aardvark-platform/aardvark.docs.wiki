@@ -6,7 +6,7 @@
 * [FShade Shader Debugger](https://github.com/krauthaufen/FShade/wiki/The-Shader-Debugger)
 * [Animation System in Aardvark.Media](https://github.com/aardvark-platform/aardvark.media/wiki/Animation-System-Technical-Documentation)
 * [Guided Aardvark.Media Tutorial](https://github.com/aardvark-platform/aardvark.media/wiki/Guided-Aardvark.Media-Walkthrough)
-* [Point Cloud infrastructure](https://github.com/aardvark-platform/aardvark.algodat/wiki)
+* [Point Cloud infrastructure](https://github.com/aardvark-platform/aardvark.algodat/wiki/Aardvark-Point-Clouds-Quick-Reference)
 * [Runtime System and Native Dependencies](https://github.com/aardvark-platform/aardvark.docs/wiki/Runtime-System-and-Native-Dependencies)
 * [Aardvark.Base API Reference](https://github.com/aardvark-platform/aardvark.base/wiki/API-Reference)
 * [Logging](https://github.com/aardvark-platform/aardvark.base/wiki/Logging)
