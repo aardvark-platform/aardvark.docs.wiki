@@ -10,4 +10,4 @@ Aardvark is also used in industrial-scale real-world systems. It routinely handl
 
 Aardvark's core repositories can be found in the above Packages&Repositories link. The above Gallery link contains completed community and industry projects using Aardvark.
 
-This wiki contains documentation for all other Aardvark repositories and links to their individual wikis. Find the wiki pages in the custom sidebar on this page.
+This wiki contains documentation for all other Aardvark repositories and links to their individual wikis, which can be found in this wiki's custom sidebar.
