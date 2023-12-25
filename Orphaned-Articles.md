@@ -2,7 +2,6 @@
 > These articles may be inaccurate or outdated and are up for review by their authors or their peers. 
 
 * [Lecture notes and paper concepts in aardvark-concepts](https://github.com/aardvark-platform/aardvark-concepts/wiki)
-* [F# Tips&Tricks](https://github.com/aardvark-platform/aardvark.docs/wiki/F%23-Tips-&-Tricks)
 * [[Aardvark.Base] Aardvark.Base old Automatically Generated Documentation](https://rawgit.com/vrvis/aardvark.base/docs/docs/api/Aardvark.Base/index.html)
 * [[Aardvark.Rendering] Handling Keyboard Inputs with Active Patterns](Handling-Keyboard-Inputs-with-Active-Patterns)
 * [[Aardvark.Media] Aardvark.Media older API](Aardvark.Media-API)
