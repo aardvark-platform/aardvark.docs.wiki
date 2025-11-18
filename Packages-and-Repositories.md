@@ -31,6 +31,7 @@ Repository | Package | NuGet | License
 | | `Aardvark.Rendering.GL` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Rendering.GL.svg)](https://www.nuget.org/packages/Aardvark.Rendering.GL)
 | | `Aardvark.Rendering.Vulkan` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Rendering.Vulkan.svg)](https://www.nuget.org/packages/Aardvark.Rendering.Vulkan)
 | | `Aardvark.Rendering.Text` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Rendering.Text.svg)](https://www.nuget.org/packages/Aardvark.Rendering.Text)
+| | `Aardvark.Rendering.ImGui` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Rendering.ImGui.svg)](https://www.nuget.org/packages/Aardvark.Rendering.ImGui)
 | | `Aardvark.SceneGraph` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.SceneGraph.svg)](https://www.nuget.org/packages/Aardvark.SceneGraph)
 | | `Aardvark.SceneGraph.Assimp` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.SceneGraph.Assimp.svg)](https://www.nuget.org/packages/Aardvark.SceneGraph.Assimp)
 | | `Aardvark.Application` | [![NuGet version](https://img.shields.io/nuget/v/Aardvark.Application.svg)](https://www.nuget.org/packages/Aardvark.Application)
